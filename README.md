@@ -22,7 +22,15 @@ jekyll build --destination /tmp/inovatech-portal-preview
 ruby scripts/check_site.rb /tmp/inovatech-portal-preview
 ```
 
-Sem Jekyll instalado, o build roda em contêiner:
+Sem Ruby/Jekyll instalados, use os scripts em contêiner (podman, ou `PORTAL_ENGINE=docker`),
+que usam a imagem de `dev/Containerfile` com a gem `github-pages`:
+
+```bash
+bash scripts/servir.sh        # http://localhost:4000/portal/ com recarga automática
+bash scripts/checar.sh        # mesmas verificações do CI
+```
+
+Alternativa avulsa:
 `docker run --rm -v "$PWD":/srv/jekyll -v /tmp/preview:/out jekyll/jekyll:3.8 jekyll build -d /out/portal --baseurl /portal`.
 
 A última verificação usa Nokogiri e valida o HTML compilado: destinos locais,
