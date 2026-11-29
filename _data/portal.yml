@@ -19,8 +19,8 @@ projects:
   name: SGAE — Assistência Estudantil
   public_name: SGAE
   subtitle: Sistema de Gestão da Assistência Estudantil
-  description: Gestão, conformidade e rastreabilidade da concessão de 7 auxílios estudantis
-    da POLAE
+  description: Melhorando o sistema de assistência estudantil, possibilitando maior eficiência
+    e oportunidade para os alunos da instituição.
   residents: 3
   stage: Implantado no IFPI · Evolução contínua
   tone: active
@@ -35,8 +35,8 @@ projects:
   en:
     name: SGAE
     subtitle: Student Welfare Management System
-    description: Management, compliance and traceability of student financial aid
-      under the POLAE policy.
+    description: Improving the student aid system, enabling greater efficiency and opportunity
+      for the institution's students.
     stage: Deployed at IFPI · Continuous development
     stakeholder: Extension Directorate / Student Welfare
   image_alt:
@@ -77,8 +77,8 @@ projects:
   name: Conecta CATCE (Catraka)
   public_name: Conecta CATCE (Catraka)
   subtitle: Controle de Acesso e Comunicação com Famílias
-  description: Gestão de acesso e aplicativo de comunicação com responsáveis; integração
-    com a portaria em evolução.
+  description: Gestão de acesso de alunos e aplicativo de comunicação com responsáveis;
+    integração com a portaria em evolução.
   residents: 3
   stage: Implantado no IFPI · Evolução contínua
   tone: active
@@ -93,8 +93,8 @@ projects:
   en:
     name: Conecta CATCE (Catraka)
     subtitle: Campus Access and Guardian Communication
-    description: Access management and an official communication app for guardians;
-      turnstile integration remains under development.
+    description: Student access management and a communication app for guardians; gate
+      integration in progress.
     stage: Deployed at IFPI · Continuous development
     stakeholder: Campus Teresina Central Directorate
   image_alt:
@@ -106,8 +106,8 @@ projects:
   name: SPIA Maestro
   public_name: SPIA Maestro
   subtitle: Videomonitoramento e Inteligência em Segurança Pública
-  description: Automação de inteligência e despacho de alvos para videomonitoramento
-    em parceria com a SSP-PI
+  description: Automação de sistemas de videomonitoramento para identificação e recuperação
+    de veículos. Feito em parceria com a SSP-PI.
   residents: 4
   status: Em execução na SSP
   stage: Operacional na SSP-PI · Supervisão estadual
@@ -126,9 +126,8 @@ projects:
   en:
     name: SPIA Maestro
     subtitle: Video Monitoring and Public Safety Intelligence
-    description: Embedded backend services automating vehicle target verification,
-      real-time camera broadcast, and target revocation. Fellows develop under strict
-      authorization and state public safety confidentiality.
+    description: Automation of video monitoring systems to identify and recover vehicles.
+      Built in partnership with SSP-PI.
     stage: Operational at SSP-PI · State supervision
     stakeholder: State Department of Public Safety (SSP-PI)
   image_alt:
