@@ -722,10 +722,6 @@ a.hub-lang-option:hover { background: var(--azul-claro); color: var(--azul); }
   margin-top: 20px;
 }
 
-.hub-section-dark .hub-section-title { color: var(--superficie); }
-.hub-section-dark .hub-section-subtitle,
-.hub-section-dark .hub-section-head .hub-section-lead { color: var(--azul-claro); }
-
 .hub-section-lead {
   font-size: 1.1rem;
   line-height: 1.6;
@@ -1480,6 +1476,61 @@ a.hub-lang-option:hover { background: var(--azul-claro); color: var(--azul); }
 .hub-case-footer p {
   margin: 0;
   font-size: 12px;
+}
+
+/* Canais */
+.hub-section-channels { background: var(--azul-claro); }
+
+.hub-channels {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 325px));
+  justify-content: center;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hub-channel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 20px 20px;
+  background: var(--superficie);
+  border: 1px solid var(--linha);
+  border-radius: 8px;
+  text-align: center;
+}
+
+.hub-channel-icon { width: 56px; height: 56px; color: var(--azul); }
+
+.hub-channel h3 {
+  margin: 18px 0 10px;
+  color: var(--texto);
+  font-size: 19px;
+}
+
+.hub-channel p {
+  margin: 0 0 18px;
+  color: var(--texto-3);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.hub-channel-btn {
+  width: 100%;
+  margin-top: auto;
+  padding: 10px 14px;
+  background: var(--papel);
+  border: 1px solid var(--linha-forte);
+  color: var(--texto);
+  font-size: 14px;
+}
+
+.hub-channel-btn:hover { border-color: var(--azul); color: var(--azul); }
+
+@media (max-width: 1023px) {
+  .hub-channels { grid-template-columns: minmax(0, 420px); }
 }
 
 /* ==========================================================================

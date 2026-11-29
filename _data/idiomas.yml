@@ -73,22 +73,22 @@ pt:
   team_residents_link: Conhecer as equipes
   partners_title: Cooperação institucional
   partners_subtitle: Instituições que tornam tudo possível
-  contact_title: Canais institucionais de cooperação
+  contact_title: Canais de cooperação
   contact_lead: Apresente um desafio, converse sobre a continuidade das soluções ou
     apoie a formação de novos residentes. As propostas passam por avaliação e articulação
     institucional.
   contact_labels:
-  - Propor um desafio
+  - Propor um novo desafio
   - Apoiar operação e expansão
   - Apoiar novas bolsas
   contact_descriptions:
-  - Problema real, usuários e ponto focal para avaliar a demanda.
-  - Condições de infraestrutura, governança e adaptação a outros contextos.
-  - Articulação de novas oportunidades de formação e desenvolvimento.
+  - Proponha um desafio real para que possamos planejar e encontrar uma solução juntos.
+  - Apoie condições de infraestrutura, governança e sustentação dos serviços.
+  - Apoie novas oportunidades de formação e desenvolvimento para novos residentes.
   contact_actions:
   - Enviar proposta por e-mail
   - Conversar sobre sustentação
-  - Articular com Piauí Gov Tech
+  - Conversar com a Piauí Gov Tech
   contact_subjects:
   - INOVATECH - Proposta de demanda
   - INOVATECH - Operação e expansão
@@ -188,22 +188,22 @@ en:
   team_residents_link: Meet the teams
   partners_title: Institutional cooperation
   partners_subtitle: Institutions that make it all possible
-  contact_title: Institutional cooperation channels
-  contact_lead: Bring a challenge, discuss continuity and expansion, or support new
-    engineering fellowships. Proposals are subject to institutional assessment and
+  contact_title: Cooperation channels
+  contact_lead: Bring a challenge, discuss the continuity of the solutions or support the
+    training of new fellows. Proposals go through institutional assessment and
     coordination.
   contact_labels:
-  - Bring a public challenge
+  - Propose a new challenge
   - Support operations and expansion
   - Support new fellowships
   contact_descriptions:
-  - A real problem, users and a focal point to assess the proposal.
-  - Infrastructure, governance and adaptation to new institutional contexts.
-  - New opportunities for applied training and software development.
+  - Propose a real challenge so we can plan and find a solution together.
+  - Support infrastructure, governance and the sustainability of the services.
+  - Support new training and development opportunities for new fellows.
   contact_actions:
-  - Submit a proposal by email
-  - Discuss assisted operations
-  - Contact Piauí Gov Tech
+  - Send a proposal by email
+  - Talk about sustainability
+  - Talk to Piauí Gov Tech
   contact_subjects:
   - INOVATECH - Institutional challenge
   - INOVATECH - Operations and expansion
