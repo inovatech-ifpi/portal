@@ -71,7 +71,43 @@
             if (!nav.contains(event.target) && !toggle.contains(event.target)) closeMenu(false);
           });
           window.addEventListener('resize', function() {
-            if (window.matchMedia('(min-width: 1024px)').matches) closeMenu(false);
+            if (window.matchMedia('(min-width: 1200px)').matches) closeMenu(false);
+          });
+        }
+
+        // Header flutuante
+        var header = document.querySelector('.hub-header');
+        if (header) {
+          var headerTicking = false;
+          function updateHeader() {
+            header.classList.toggle('is-floating', window.scrollY > 8);
+            headerTicking = false;
+          }
+          window.addEventListener('scroll', function() {
+            if (headerTicking) return;
+            headerTicking = true;
+            window.requestAnimationFrame(updateHeader);
+          }, { passive: true });
+          updateHeader();
+        }
+
+        // Seletor de idioma. Captura para o Esc fechar só o seletor, sem fechar junto o menu mobile.
+        var langs = document.querySelectorAll('.hub-lang');
+        if (langs.length) {
+          document.addEventListener('keydown', function(event) {
+            if (event.key !== 'Escape') return;
+            langs.forEach(function(lang) {
+              if (!lang.open) return;
+              event.preventDefault();
+              event.stopImmediatePropagation();
+              lang.open = false;
+              lang.querySelector('summary').focus();
+            });
+          }, true);
+          document.addEventListener('click', function(event) {
+            langs.forEach(function(lang) {
+              if (lang.open && !lang.contains(event.target)) lang.open = false;
+            });
           });
         }
 

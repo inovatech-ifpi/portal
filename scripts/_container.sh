@@ -15,9 +15,8 @@ garantir_imagem() {
 }
 
 # Roda um comando no contêiner com o repositório montado em /srv/portal.
-# --userns=keep-id faz _site/ e .jekyll-cache/ pertencerem ao seu usuário. :z (minúsculo) é para o
-# SELinux: rótulo compartilhado, para checar.sh rodar com servir.sh ligado. Com :Z (privado), cada
-# contêiner novo tomava o repositório para si e o servidor passava a responder "not found".
+# --userns=keep-id faz _site/ e .jekyll-cache/ pertencerem ao seu usuário. Use :z, não :Z: com :Z
+# cada contêiner novo toma o repositório só para si e derruba o servir.sh ligado.
 no_container() {
   garantir_imagem
   local extra=()

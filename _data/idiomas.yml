@@ -10,6 +10,7 @@ pt:
   brand_label: INOVATECH — Página inicial
   navigation: Navegação institucional
   menu: Alternar menu de navegação
+  language: Idioma
   residency: Área da Residência
   collaborate: Colabore
   products: Soluções
@@ -126,6 +127,7 @@ en:
   brand_label: INOVATECH — Home
   navigation: Institutional navigation
   menu: Toggle navigation menu
+  language: Language
   residency: Residency area (PT)
   collaborate: Collaborate
   products: Solutions

@@ -13,42 +13,31 @@
         </button>
 
         <nav class="hub-nav" id="hubNavMenu" aria-label="{{ ui.navigation }}">
+          {% assign menu = site.data.navegacao.hub %}{% if lang == 'en' %}{% assign menu = site.data.navegacao.en %}{% endif %}
           <ul class="hub-nav-list">
-            {% if page.lang == 'en' %}
-              {% for item in site.data.navegacao.en %}
-                <li>
-                  <a class="hub-nav-link{% if page.url == item.url %} active{% endif %}" href="{{ item.url | relative_url }}">
-                    {{ item.title }}
-                  </a>
-                </li>
-              {% endfor %}
-            {% else %}
-              {% for item in site.data.navegacao.hub %}
-                <li>
-                  {% assign nav_active = false %}{% if page.url == item.url %}{% assign nav_active = true %}{% elsif item.url == '/residencia/' and residencia_area %}{% assign nav_active = true %}{% endif %}
-                  <a class="hub-nav-link{% if nav_active %} active{% endif %}" href="{{ item.url | relative_url }}"{% if nav_active %} aria-current="page"{% endif %}>
-                    {{ item.titulo }}
-                  </a>
-                </li>
-              {% endfor %}
-            {% endif %}
+            {% for item in menu %}
+              {% assign nav_active = false %}{% if page.url == item.url %}{% assign nav_active = true %}{% elsif item.url == '/residencia/' and residencia_area %}{% assign nav_active = true %}{% endif %}
+              <li><a class="hub-nav-link{% if nav_active %} active{% endif %}" href="{{ item.url | relative_url }}"{% if nav_active %} aria-current="page"{% endif %}>{{ item.titulo }}</a></li>
+            {% endfor %}
           </ul>
 
           <div class="hub-nav-actions">
-            <!-- Seletor de Idioma -->
-            <div class="hub-lang-switch mono" role="group" aria-label="{% if page.lang == 'en' %}Language options{% else %}Opções de idioma{% endif %}">
-              {% if page.lang == 'en' %}
-                <a class="lang-btn" href="{{ page.url_pt | default: '/' | relative_url }}" title="Switch to Portuguese">PT</a>
-                <span class="lang-sep" aria-hidden="true">/</span>
-                <span class="lang-btn active" aria-current="page">EN</span>
-              {% else %}
-                <span class="lang-btn active" aria-current="page">PT</span>
-                <span class="lang-sep" aria-hidden="true">/</span>
-                <a class="lang-btn" href="{{ page.url_en | default: '/en/' | relative_url }}" title="Switch to English">EN</a>
-              {% endif %}
-            </div>
+            <details class="hub-lang">
+              <summary class="hub-lang-toggle">
+                <svg class="hub-lang-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h8M8 3v2M10 5c0 4-2.5 7-6 9M6 9c1.2 2.2 3 4 5.5 5"/><path d="M12.5 21l4-10 4 10M14 17h5"/></svg>
+                <span class="sr-only">{{ ui.language }}: </span><span class="hub-lang-code">{% if lang == 'en' %}EN{% else %}PT{% endif %}</span>
+              </summary>
+              <ul class="hub-lang-menu">
+                {% if lang == 'en' %}
+                  <li><a class="hub-lang-option" href="{{ page.url_pt | default: '/' | relative_url }}" hreflang="pt-BR" lang="pt-BR">Português</a></li>
+                  <li><span class="hub-lang-option is-current" aria-current="true">English</span></li>
+                {% else %}
+                  <li><span class="hub-lang-option is-current" aria-current="true">Português</span></li>
+                  <li><a class="hub-lang-option" href="{{ page.url_en | default: '/en/' | relative_url }}" hreflang="en" lang="en">English</a></li>
+                {% endif %}
+              </ul>
+            </details>
 
-            <!-- CTA Propor Desafio -->
             <a class="hub-action-btn primary" href="{{ ui.home | append: '#' | append: ui.collaborate_anchor | relative_url }}">
               <span>{{ ui.collaborate }}</span>
             </a>

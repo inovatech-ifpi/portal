@@ -1,9 +1,4 @@
-{% comment %}
-  Cabeçalho único das seções da home: título grande (nome da seção, igual ao item de menu),
-  subtítulo e parágrafo. Subtítulo e texto são opcionais.
-  Uso: {% include secao-cabecalho.html id="products-heading" titulo=ui.products subtitulo=ui.solutions_title texto=ui.solutions_lead %}
-  O `id` vai no h2 e é o alvo do aria-labelledby da seção.
-{% endcomment %}
+{% comment %}id = alvo do aria-labelledby da seção; subtitulo e texto são opcionais.{% endcomment %}
 <header class="hub-section-head">
   <h2 id="{{ include.id }}" class="hub-section-title">{{ include.titulo }}</h2>
   {% if include.subtitulo %}<p class="hub-section-subtitle">{{ include.subtitulo }}</p>{% endif %}

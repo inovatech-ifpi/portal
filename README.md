@@ -104,7 +104,8 @@ do componente; uma regra nova não deve depender de vir "depois" para funcionar.
 - Links e botões soltos com área de toque de 44 × 44 px.
 - `aria-label` só em elemento com papel (`button`, `nav`, `section`, `role="group"`…); em `<div>`
   comum o leitor de tela ignora.
-- Teste com teclado (Tab, Enter, Esc no menu e no lightbox) e a 375, 1024 e 1440 px, em PT e EN.
+- Teste com teclado (Tab, Enter, Esc no menu, no seletor de idioma e no lightbox) e a 375, 1024,
+  1199 e 1440 px, em PT e EN. O menu completo aparece a partir de 1200 px; abaixo disso vira painel.
 
 ### O que não fazer
 
