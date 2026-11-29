@@ -15,7 +15,7 @@ pt:
   collaborate: Colabore
   products: Soluções
   stats_kicker: Resultados
-  method_kicker: Como trabalhamos
+  method_title: Como trabalhamos
   teams_kicker: Pessoas
   impact_title: O impacto
   case: Ver estudo de caso
@@ -41,19 +41,22 @@ pt:
     documental dos sistemas.
   period: Período de referência
   evidence: Consultar critérios e fontes
-  method_title: Do problema real à operação
-  method_lead: Entender o desafio, projetar com usuários, desenvolver e validar em
-    ciclos, implantar e documentar. A transferência formal exige evidências próprias
-    e a evolução continua em sprints.
+  method_subtitle: Do problema real à solução
+  method_lead: Entender o problema é a parte principal do processo, o que só é possível
+    com colaboração. Desenvolver e validar em ciclos torna tudo transparente e permite ser
+    mais eficiente enquanto torna o problema em algo que pode ser solucionado com
+    facilidade e agilidade.
+  method_intro: "Tudo parte de entender o problema:"
   method_steps:
-  - Descoberta e projeto
+  - Descoberta e planejamento
   - Desenvolvimento e validação
   - Implantação e evolução
+  method_loop: ciclos de 2 semanas
   method_details:
-  - Problema, usuários, backlog e arquitetura revisada.
+  - Identificar o problema, conhecer os usuários, e planejar a solução.
   - Incrementos demonstráveis, testes e revisão de código.
-  - Operação institucional, documentação e formalização da transferência.
-  method_link: Conhecer a metodologia completa
+  - Operação institucional, treinamento, documentação e formalização da transferência.
+  method_link: Conheça a metodologia completa
   teams_title: Pessoas que constroem tecnologia pública
   teams_lead: Bolsistas organizados em equipes, com acompanhamento dos instrutores
     e colaboração dos setores demandantes.
@@ -126,7 +129,7 @@ en:
   collaborate: Collaborate
   products: Solutions
   stats_kicker: Results
-  method_kicker: How we work
+  method_title: How we work
   teams_kicker: People
   impact_title: The impact
   case: View case study
@@ -152,18 +155,21 @@ en:
     handover.
   period: Reference period
   evidence: Read criteria and sources
-  method_title: From a real problem to operation
-  method_lead: Understand the challenge, design with users, build and validate in
-    cycles, deploy and document. Formal handover requires its own evidence; development
-    continues through sprints.
+  method_subtitle: From a real problem to the solution
+  method_lead: Understanding the problem is the core of the process, and it only happens
+    through collaboration. Developing and validating in cycles keeps everything
+    transparent and makes us more efficient, turning the problem into something that can
+    be solved with ease and agility.
+  method_intro: "It all starts with understanding the problem:"
   method_steps:
-  - Discovery and design
+  - Discovery and planning
   - Development and validation
   - Deployment and evolution
+  method_loop: 2-week cycles
   method_details:
-  - Problem, users, backlog and reviewed architecture.
+  - Identify the problem, get to know the users and plan the solution.
   - Demonstrable increments, testing and code review.
-  - Institutional operation, documentation and documentary handover.
+  - Institutional operation, training, documentation and formal handover.
   method_link: Read the full methodology (PT)
   teams_title: People building public technology
   teams_lead: Fellows work in teams with instructor guidance and collaboration from
