@@ -494,11 +494,6 @@ main.hub-main {
   border-bottom: 1px solid var(--linha);
 }
 
-.hub-section-stats {
-  background: #ffffff;
-  border-bottom: 1px solid var(--linha);
-  padding: 64px 0 80px;
-}
 
 .hub-section-dark {
   background: linear-gradient(135deg, var(--azul) 0%, var(--azul-escuro) 100%);
@@ -517,20 +512,43 @@ main.hub-main {
   color: #c4d7f8;
 }
 
+/* Cabeçalho único das seções da home (_includes/secao-cabecalho.html):
+   título grande com o nome da seção, subtítulo e parágrafo. */
 .hub-section-head {
-  max-width: 780px;
+  max-width: 1000px;
   margin-bottom: 48px;
 }
 
-.hub-section-head h2 {
+.hub-section-title {
+  margin: 0;
   font-family: var(--fonte-titulo);
-  font-size: clamp(1.85rem, 3.5vw, 2.5rem);
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.025em;
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  text-transform: none;
   color: var(--texto);
-  margin: 8px 0 16px;
 }
+
+.hub-section-title::after { display: none; }
+
+.hub-section-subtitle {
+  margin: 10px 0 0;
+  font-family: var(--fonte-corpo);
+  font-size: clamp(1.15rem, 2vw, 1.5rem);
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--texto);
+}
+
+.hub-section-head .hub-section-lead {
+  max-width: 780px;
+  margin-top: 20px;
+}
+
+.hub-section-dark .hub-section-title { color: var(--superficie); }
+.hub-section-dark .hub-section-subtitle,
+.hub-section-dark .hub-section-head .hub-section-lead { color: var(--azul-claro); }
 
 .hub-section-lead {
   font-size: 1.1rem;
@@ -1527,9 +1545,6 @@ body.hub-body :is(h1, h2, h3, h4) { font-weight: 800; }
 .hub-hero .hub-btn-outline, .hub-section-dark .hub-btn-outline { color: #fff; border-color: #bfcaf0; }
 .hub-section-dark .hub-btn-outline:hover { color: var(--azul-escuro); background: #fff; }
 .hub-kicker, .hub-stat-number, .hub-partner-category { color: var(--azul); }
-.hub-section-head h2 { text-transform: none; font-size: clamp(1.6rem, 3vw, 2.3rem); }
-.hub-section-dark .hub-section-head h2 { color: #fff; }
-.hub-section-dark .hub-kicker { color: #dae2f5; }
 .hub-stats-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); }
 .hub-partners-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
 .hub-squads-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
@@ -1584,11 +1599,8 @@ body.hub-body :is(h1, h2, h3, h4) { font-weight: 800; }
   color: #ffffff;
 }
 
-/* Subseções da home de 6 seções (A3): marcos, impacto e parceiros. */
-.hub-subsection { margin-top: 56px; padding-top: 40px; border-top: 1px solid var(--linha); scroll-margin-top: 104px; }
-.hub-subsection-title { margin: 0 0 12px; font-family: var(--fonte-titulo); font-size: clamp(1.3rem, 2.2vw, 1.6rem); line-height: 1.25; color: var(--texto); }
-.hub-subsection-lead { max-width: 780px; margin: 0 0 28px; color: var(--texto-2); }
-.hub-compare-col h4 { margin: 0 0 12px; font-size: 17px; }
+/* Impacto e parceiros. */
+.hub-compare-col h3 { margin: 0 0 12px; font-size: 17px; }
 .hub-partner-card .hub-partner-name { margin-top: 0; }
 .hub-milestones { margin: 20px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--linha); }
 .hub-milestone { display: grid; grid-template-columns: 110px minmax(0, 1fr) auto; gap: 8px 24px; align-items: baseline; margin: 0; padding: 18px 0; border-bottom: 1px solid var(--linha); }
@@ -1598,7 +1610,6 @@ body.hub-body :is(h1, h2, h3, h4) { font-weight: 800; }
 .hub-milestone-link { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 600; white-space: nowrap; }
 @media (max-width: 640px) {
   .hub-milestone { grid-template-columns: minmax(0, 1fr); }
-  .hub-subsection { margin-top: 40px; padding-top: 32px; }
 }
 
 /* Alvos de toque de 44 px (A9): links e botões soltos. Links dentro de frase ficam de fora. */

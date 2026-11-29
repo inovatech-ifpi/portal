@@ -15,13 +15,15 @@ garantir_imagem() {
 }
 
 # Roda um comando no contêiner com o repositório montado em /srv/portal.
-# --userns=keep-id faz _site/ e .jekyll-cache/ pertencerem ao seu usuário; :Z é para o SELinux.
+# --userns=keep-id faz _site/ e .jekyll-cache/ pertencerem ao seu usuário. :z (minúsculo) é para o
+# SELinux: rótulo compartilhado, para checar.sh rodar com servir.sh ligado. Com :Z (privado), cada
+# contêiner novo tomava o repositório para si e o servidor passava a responder "not found".
 no_container() {
   garantir_imagem
   local extra=()
   if [[ "$ENGINE" == "podman" ]]; then extra+=(--userns=keep-id); fi
   "$ENGINE" run --rm "${extra[@]}" "${PORTAL_RUN_ARGS[@]}" \
     -e HOME=/tmp -e JEKYLL_ENV="${JEKYLL_ENV:-development}" \
-    -v "$RAIZ":/srv/portal:Z -w /srv/portal \
+    -v "$RAIZ":/srv/portal:z -w /srv/portal \
     "$IMAGEM" "$@"
 }

@@ -79,10 +79,11 @@ do componente; uma regra nova não deve depender de vir "depois" para funcionar.
 
 ### Componentes de página
 
-- **Seção da home:** `section.hub-section > .hub-container > .hub-section-head` com
-  `p.hub-kicker` (mesmo nome do item de menu), `h2` e `p.hub-section-lead`. A home tem 6 seções;
-  conteúdo novo entra como `section.hub-subsection` dentro de uma delas, com `h3` e
-  `aria-labelledby`.
+- **Seção da home:** `section.hub-section > .hub-container`, aberta pelo include
+  `secao-cabecalho.html` (`h2.hub-section-title` com o nome da seção, igual ao item de menu;
+  `p.hub-section-subtitle` e `p.hub-section-lead` opcionais). O `id` passado ao include é o alvo
+  do `aria-labelledby` da seção. Ordem: Soluções → Impacto → Como trabalhamos → Pessoas →
+  Cooperação → Canais.
 - **Links de ação:** `a.hub-card-link` ("Ver estudo de caso →") e `a.hub-btn`. Menu e rótulos
   saem de `_data/navegacao.yml` e `_data/idiomas.yml` — toda chave nova existe em PT **e** EN.
 - **Ícones:** SVG de traço com `aria-hidden="true"`. Emoji não entra em menu, cabeçalho,

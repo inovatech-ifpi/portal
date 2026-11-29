@@ -16,7 +16,7 @@ pt:
   stats_kicker: Resultados
   method_kicker: Como trabalhamos
   teams_kicker: Pessoas
-  impact_kicker: Impacto · SGAE
+  impact_kicker: Impacto
   case: Ver estudo de caso
   fellows: residentes bolsistas
   solutions_title: Tecnologia aplicada a desafios públicos reais
@@ -64,6 +64,7 @@ pt:
   team_residents: Os 15 residentes bolsistas atuam em cinco equipes, com dedicação de 20 horas semanais.
   team_residents_link: Conhecer as equipes
   partners_title: Cooperação institucional
+  partners_subtitle: Instituições que tornam a residência possível
   contact_title: Canais institucionais de cooperação
   contact_lead: Apresente um desafio, converse sobre a continuidade das soluções ou
     apoie a formação de novos residentes. As propostas passam por avaliação e articulação
@@ -131,7 +132,7 @@ en:
   stats_kicker: Results
   method_kicker: How we work
   teams_kicker: People
-  impact_kicker: Impact · SGAE
+  impact_kicker: Impact
   case: View case study
   fellows: engineering fellows
   solutions_title: Technology for real public sector challenges
@@ -180,6 +181,7 @@ en:
   team_residents: The 15 engineering fellows work in five teams, 20 hours a week.
   team_residents_link: Meet the teams
   partners_title: Institutional cooperation
+  partners_subtitle: Institutions that make the residency possible
   contact_title: Institutional cooperation channels
   contact_lead: Bring a challenge, discuss continuity and expansion, or support new
     engineering fellowships. Proposals are subject to institutional assessment and

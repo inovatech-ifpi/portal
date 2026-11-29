@@ -40,6 +40,14 @@ url_en: /en/
   </p>
 </div>
 
+## {{ site.data.idiomas.pt.stats_title }}
+
+{{ site.data.idiomas.pt.stats_lead }}
+
+{% include indicadores.html %}
+
+<p class="hub-stats-single-footer">{{ site.data.idiomas.pt.period }} · {{ site.data.portal.facts.period }} · <a href="{{ '/evidencias/' | relative_url }}">{{ site.data.idiomas.pt.evidence }} →</a></p>
+
 ## Equipes e Projetos Oficiais
 
 <div class="teams">
