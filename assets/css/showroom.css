@@ -1080,6 +1080,8 @@
   transition: background 0.15s ease, transform 0.15s ease;
 }
 
+.hub-lightbox-close-icon { width: 20px; height: 20px; }
+
 .hub-lightbox-close:hover {
   background: rgba(255, 255, 255, 0.35);
   transform: scale(1.05);

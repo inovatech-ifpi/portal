@@ -37,8 +37,8 @@ A última verificação usa Nokogiri e valida o HTML compilado: destinos locais,
 âncoras, imagens e metadados. O workflow do PR executa as verificações e
 disponibiliza o artefato `portal-preview`, sem publicar a branch.
 
-Confira também menu, teclado e larguras de 320, 390, 860, 1024, 1197, 1280 e
-1440 pixels. A compilação e as capturas são artefatos de QA; não entram como
+Confira também menu, teclado e as larguras em volta dos pontos de quebra: 375, 640/641,
+1023/1024, 1199/1200 e 1440 pixels. A compilação e as capturas são artefatos de QA; não entram como
 fontes editoriais. A metodologia dos indicadores está em `/evidencias/` e
 `/en/evidencias/`. Implantação e marcos técnicos não certificam transferência
 documental concluída.
@@ -65,6 +65,7 @@ uma cor, ela entra como token, com nome em português e contraste conferido.
 | `--linha` / `--linha-forte` | bordas e divisórias | decorativo |
 | `--alerta` / `--alerta-claro` | avisos | 4,8:1 |
 | `--foco` | contorno de foco do teclado | — |
+| `--vidro-fundo` / `--vidro-desfoque` | vidro fosco sobre imagem ou conteúdo | texto `--texto` ≥ 8:1 sobre as fotos da home |
 
 Tipografia: `--fonte-titulo` (Montserrat 800) em títulos, `--fonte-corpo` (Plus Jakarta Sans) no
 texto e `--fonte-mono` (IBM Plex Mono) **só** para dados, datas e códigos. Verde, mono em menus e
@@ -77,6 +78,13 @@ Space Grotesk são da linguagem antiga e não voltam.
 `showroom.css` (portfólio) e `residencia.css` (páginas operacionais). Cada regra vai na camada
 do componente; uma regra nova não deve depender de vir "depois" para funcionar.
 
+### Pontos de quebra
+
+Três larguras, sempre com `max-width`: **640px** (celular), **1023px** (tablet: grades viram
+coluna, setas do método e do carrossel saem) e **1199px** (o menu vira painel). A única exceção é
+`1359px`, em que as setas do carrossel entram no card por falta de margem. Não crie largura nova:
+encaixe a regra numa dessas.
+
 ### Componentes de página
 
 - **Seção da home:** `section.hub-section > .hub-container`, aberta pelo include
@@ -84,6 +92,11 @@ do componente; uma regra nova não deve depender de vir "depois" para funcionar.
   `p.hub-section-subtitle` e `p.hub-section-lead` opcionais). O `id` passado ao include é o alvo
   do `aria-labelledby` da seção. Ordem: Soluções → Impacto → Como trabalhamos → Pessoas →
   Cooperação → Canais.
+- **Conteúdo da home:** textos em `_data/idiomas.yml`; projetos, impactos (`impacts`, um item por
+  slide do carrossel), parceiros e contatos em `_data/portal.yml`. Números como residentes e
+  orçamento vêm de `facts` e não se repetem em texto.
+- **Header:** faixa no topo; ao rolar, o script do rodapé põe `.is-floating` e ele vira cartão
+  flutuante com vidro fosco, sem mudar de altura.
 - **Links de ação:** `a.hub-card-link` ("Ver estudo de caso →") e `a.hub-btn`. Menu e rótulos
   saem de `_data/navegacao.yml` e `_data/idiomas.yml` — toda chave nova existe em PT **e** EN.
 - **Vidro fosco** (etiquetas e barras sobre imagem, header flutuante): `background: var(--vidro-fundo)`
@@ -91,8 +104,10 @@ do componente; uma regra nova não deve depender de vir "depois" para funcionar.
 - **Carrossel:** `.hub-carousel > .hub-carousel-track > .hub-carousel-slide`. Setas, pontos e
   `data-carousel` só entram com mais de um item; o script em `hub-footer.html` liga os controles.
 - **Ícones:** SVG de traço com `aria-hidden="true"`, copiados da [Lucide](https://lucide.dev)
-  (pacote `lucide-static`). Ícone novo entra na lista de "Créditos" no fim deste arquivo. Emoji não entra em menu, cabeçalho,
-  rodapé nem layouts (o `check_portal.rb` acusa).
+  (pacote `lucide-static`). Todos ficam em `_data/icones.yml` e entram com
+  `{% include icone.html nome="arrow-right" %}` (`class` para o tamanho, `traco` para a espessura). Ícone novo entra na lista de "Créditos" no fim
+  deste arquivo. Setas em texto (→, ↓) não entram em botões nem links da home. Emoji
+  não entra em menu, cabeçalho, rodapé nem layouts (o `check_portal.rb` acusa).
 
 ### Imagens
 
@@ -105,7 +120,8 @@ do componente; uma regra nova não deve depender de vir "depois" para funcionar.
 ### Acessibilidade
 
 - Contraste mínimo de 4,5:1 (3:1 para texto ≥ 24 px); confira texto sobre foto ou gradiente nas
-  duas pontas.
+  duas pontas. Verificadores automáticos (axe, Lighthouse) não decidem texto sobre imagem: meça
+  à mão o pior trecho do fundo.
 - Links e botões soltos com área de toque de 44 × 44 px.
 - `aria-label` só em elemento com papel (`button`, `nav`, `section`, `role="group"`…); em `<div>`
   comum o leitor de tela ignora.
@@ -125,8 +141,9 @@ do componente; uma regra nova não deve depender de vir "depois" para funcionar.
 
 ## Créditos
 
-Ícones vindos da [Lucide](https://lucide.dev): `handshake`, `sprout`, `piggy-bank`, `rocket`,
-`rotate-cw`, `languages`, `search`, `code`, `chevron-left` e `chevron-right`, sob a licença ISC:
+Ícones de `_data/icones.yml`, vindos da [Lucide](https://lucide.dev): `handshake`, `sprout`,
+`piggy-bank`, `rocket`, `rotate-cw`, `languages`, `search`, `code`, `chevron-left`, `chevron-right`,
+`arrow-right`, `arrow-down` e `x`, sob a licença ISC:
 
 > Copyright (c) 2026 Lucide Icons and Contributors
 >
@@ -141,8 +158,8 @@ do componente; uma regra nova não deve depender de vir "depois" para funcionar.
 > NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
 > PERFORMANCE OF THIS SOFTWARE.
 
-`search`, `code`, `chevron-left` e `chevron-right` derivam do projeto Feather e também seguem a
-licença MIT:
+`search`, `code`, `chevron-left`, `chevron-right`, `arrow-right`, `arrow-down` e `x` derivam do
+projeto Feather e também seguem a licença MIT:
 
 > The MIT License (MIT)
 >
