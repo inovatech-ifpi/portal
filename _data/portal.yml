@@ -476,6 +476,30 @@ leadership:
   role: Apoio de Tecnologia da Informação
   inst: IFPI Campus Teresina Central
   en: Information Technology Support
+impacts:
+- project: sgae
+  pt:
+    subtitle: Assistência estudantil com rastreabilidade
+    scale: "%budget% - cerca de %students% estudantes em %aid_types% modalidades"
+    problem: Planilhas gigantes, necessidade de revisão manual que durava horas e processo
+      suscetível a erros era a principal queixa do setor de auxílio estudantil do Instituto
+      Federal do Piauí antes do SGAE.
+    solution: Com o novo sistema, a solicitação, acompanhamento e prestação de contas se
+      tornou um fluxo automatizado muito menos suscetível a erros.
+    before: Planilhas gigantes e revisão manual
+    after: Fluxo automatizado e menos suscetível a erros
+    note: Escala do setor atendido; não representa economia medida.
+  en:
+    subtitle: Traceable student welfare management
+    scale: "%budget% - approximately %students% students in %aid_types% aid categories"
+    problem: Huge spreadsheets, manual reviews that took hours and an error-prone process
+      were the main complaint of the student aid office at the Federal Institute of Piauí
+      before SGAE.
+    solution: With the new system, applications, follow-up and accountability became an
+      automated workflow that is far less prone to errors.
+    before: Huge spreadsheets and manual review
+    after: Automated workflow, far less prone to errors
+    note: Scale of the stakeholder programme; not measured savings.
 facts:
   residents: 15
   weekly_hours: 20

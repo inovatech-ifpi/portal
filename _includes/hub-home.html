@@ -43,15 +43,44 @@
     </div>
     <div class="hub-solutions-more">
       <p class="hub-solutions-more-title">{{ ui.solutions_more_title }}</p>
-      <a class="hub-btn hub-solutions-more-btn" href="{{ ui.portfolio | relative_url }}">{{ ui.solutions_more_action }}</a>
+      <a class="hub-btn hub-btn-primary" href="{{ ui.portfolio | relative_url }}">{{ ui.solutions_more_action }}</a>
     </div>
   </div>
 </section>
 
 <section class="hub-section hub-section-alt" id="{{ ui.impact_anchor }}" aria-labelledby="impact-heading"><div class="hub-container">
-  {% include secao-cabecalho.html id="impact-heading" titulo=ui.impact_kicker subtitulo=ui.impact_title texto=ui.impact_lead %}
-  <div class="hub-compare-grid"><div class="hub-compare-col before"><h3>{{ ui.impact_before }}</h3><ul>{% for item in ui.impact_before_list %}<li>{{ item }}</li>{% endfor %}</ul></div><div class="hub-compare-col after"><h3>{{ ui.impact_after }}</h3><ul>{% for item in ui.impact_after_list %}<li>{{ item }}</li>{% endfor %}</ul></div></div>
-  <p class="hub-impact-scale">{% if lang == 'en' %}{{ facts.budget_en }} · approximately {{ facts.students }} students · {{ facts.aid_types }} aid categories{% else %}{{ facts.budget_pt }} · cerca de {{ facts.students }} estudantes · {{ facts.aid_types }} modalidades{% endif %}</p><p class="dim">{{ ui.impact_note }}</p>
+  {% include secao-cabecalho.html id="impact-heading" titulo=ui.impact_title subtitulo=ui.impact_subtitle %}
+  {% assign impacts = site.data.portal.impacts %}
+  <div class="hub-carousel"{% if impacts.size > 1 %} data-carousel{% endif %}>
+    <div class="hub-carousel-track"{% if impacts.size > 1 %} tabindex="0" role="group" aria-roledescription="carrossel" aria-labelledby="impact-heading"{% endif %}>
+      {% for impact in impacts %}
+        {% assign project = site.data.portal.projects | where: 'slug', impact.project | first %}
+        {% assign texto = impact[lang] %}
+        {% if lang == 'en' %}{% assign budget = facts.budget_en %}{% else %}{% assign budget = facts.budget_pt %}{% endif %}
+        <article class="hub-impact hub-carousel-slide" aria-labelledby="impacto-{{ impact.project }}"{% if impacts.size > 1 %} aria-roledescription="slide"{% endif %}>
+          <div class="hub-impact-text">
+            <h3 id="impacto-{{ impact.project }}" class="hub-impact-name">{{ project.public_name }}{% if impacts.size > 1 %}<span class="sr-only"> ({{ forloop.index }} {{ ui.carousel_of }} {{ impacts.size }})</span>{% endif %}</h3>
+            <p class="hub-impact-subtitle">{{ texto.subtitle }}</p>
+            <p class="hub-impact-scale">{{ texto.scale | replace: '%budget%', budget | replace: '%students%', facts.students | replace: '%aid_types%', facts.aid_types }}</p>
+            <p>{{ texto.problem }}</p>
+            <p>{{ texto.solution }}</p>
+            {% if texto.note %}<p class="hub-impact-note">{{ texto.note }}</p>{% endif %}
+          </div>
+          <div class="hub-impact-flow">
+            <p class="hub-impact-before">{{ texto.before }}</p>
+            <svg class="hub-impact-arrow" width="16" height="32" viewBox="0 0 16 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v27M2 23l6 6 6-6"/></svg>
+            <p class="hub-impact-after">{{ texto.after }}</p>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+    {% if impacts.size > 1 %}
+      <button class="hub-carousel-btn hub-carousel-prev" type="button" aria-label="{{ ui.carousel_prev }}" disabled><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <button class="hub-carousel-btn hub-carousel-next" type="button" aria-label="{{ ui.carousel_next }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+      <div class="hub-carousel-dots">{% for impact in impacts %}<button class="hub-carousel-dot" type="button" aria-label="{{ ui.carousel_go_to }} {{ forloop.index }}"{% if forloop.first %} aria-current="true"{% endif %}></button>{% endfor %}</div>
+    {% endif %}
+  </div>
+  <p class="hub-impact-more"><a class="hub-btn hub-btn-primary" href="{{ ui.portfolio | relative_url }}">{{ ui.impact_action }}</a></p>
 </div></section>
 
 <section class="hub-section" id="{{ ui.method_anchor }}" aria-labelledby="method-heading"><div class="hub-container">

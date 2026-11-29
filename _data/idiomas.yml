@@ -17,7 +17,7 @@ pt:
   stats_kicker: Resultados
   method_kicker: Como trabalhamos
   teams_kicker: Pessoas
-  impact_kicker: Impacto
+  impact_title: O impacto
   case: Ver estudo de caso
   fellows: residentes bolsistas
   solutions_title: Tecnologia e conhecimento solucionando desafios públicos reais
@@ -104,21 +104,12 @@ pt:
   image_dialog: Visualização ampliada
   image_hint: Ampliar
   english_showcase: Vitrine institucional em inglês
-  impact_title: Assistência estudantil com rastreabilidade
-  impact_lead: O SGAE reúne concessões, regras da POLAE e geração de folha de pagamento
-    em um fluxo documentado.
-  impact_before: Antes do sistema
-  impact_after: Com o SGAE
-  impact_before_list:
-  - Planilhas compartilhadas e conferência manual de acúmulos.
-  - Transcrição de dados bancários sujeita a erros.
-  - Rastreabilidade limitada entre concessão e pagamento.
-  impact_after_list:
-  - Validação de regras no fluxo de concessão.
-  - Folha gerada a partir de vínculos e registros de pagamento.
-  - Histórico de aprovações, suspensões e cancelamentos.
-  impact_note: Escala do setor atendido; não representa economia medida. Expansão
-    depende de avaliação institucional e particularidades locais.
+  impact_subtitle: Impactando vidas com soluções para problemas reais
+  impact_action: Conheça mais impactos
+  carousel_prev: Anterior
+  carousel_next: Próximo
+  carousel_go_to: Ir para o item
+  carousel_of: de
 en:
   home: "/en/"
   portfolio: "/en/portfolio/"
@@ -137,7 +128,7 @@ en:
   stats_kicker: Results
   method_kicker: How we work
   teams_kicker: People
-  impact_kicker: Impact
+  impact_title: The impact
   case: View case study
   fellows: engineering fellows
   solutions_title: Technology and knowledge solving real public challenges
@@ -223,18 +214,9 @@ en:
   image_dialog: Image preview
   image_hint: Enlarge
   english_showcase: Institutional showcase in English
-  impact_title: Traceable student welfare management
-  impact_lead: SGAE brings benefit allocation, POLAE rules and payroll generation
-    into a documented workflow.
-  impact_before: Before the system
-  impact_after: With SGAE
-  impact_before_list:
-  - Shared spreadsheets and manual checks for conflicting benefits.
-  - Manual transcription of banking details prone to errors.
-  - Limited traceability between benefit allocation and payment.
-  impact_after_list:
-  - Rule validation during benefit allocation.
-  - Payroll generated from benefit links and payment records.
-  - History of approvals, suspensions and cancellations.
-  impact_note: Scale of the stakeholder programme; not measured savings. Expansion
-    requires institutional assessment and local adaptation.
+  impact_subtitle: Changing lives with solutions to real problems
+  impact_action: See more impact
+  carousel_prev: Previous
+  carousel_next: Next
+  carousel_go_to: Go to item
+  carousel_of: of

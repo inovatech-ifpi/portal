@@ -111,6 +111,41 @@
           });
         }
 
+        // Carrossel
+        document.querySelectorAll('[data-carousel]').forEach(function(carousel) {
+          var track = carousel.querySelector('.hub-carousel-track');
+          var slides = track.querySelectorAll('.hub-carousel-slide');
+          var prev = carousel.querySelector('.hub-carousel-prev');
+          var next = carousel.querySelector('.hub-carousel-next');
+          var dots = carousel.querySelectorAll('.hub-carousel-dot');
+          var current = 0;
+          function goTo(index) {
+            index = Math.max(0, Math.min(slides.length - 1, index));
+            track.scrollTo({ left: slides[index].offsetLeft - slides[0].offsetLeft });
+          }
+          function update() {
+            var step = slides[1].offsetLeft - slides[0].offsetLeft;
+            current = step > 0 ? Math.min(slides.length - 1, Math.round(track.scrollLeft / step)) : 0;
+            prev.disabled = current === 0;
+            next.disabled = current === slides.length - 1;
+            dots.forEach(function(dot, i) {
+              if (i === current) dot.setAttribute('aria-current', 'true');
+              else dot.removeAttribute('aria-current');
+            });
+            slides.forEach(function(slide, i) { slide.inert = i !== current; });
+          }
+          prev.addEventListener('click', function() { goTo(current - 1); });
+          next.addEventListener('click', function() { goTo(current + 1); });
+          dots.forEach(function(dot, i) { dot.addEventListener('click', function() { goTo(i); }); });
+          var ticking = false;
+          track.addEventListener('scroll', function() {
+            if (ticking) return;
+            ticking = true;
+            window.requestAnimationFrame(function() { update(); ticking = false; });
+          }, { passive: true });
+          update();
+        });
+
         // Image preview with keyboard navigation and focus return.
         var lightbox = document.getElementById('hubLightbox');
         var lightboxImg = document.getElementById('hubLightboxImg');
