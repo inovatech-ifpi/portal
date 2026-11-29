@@ -2,14 +2,22 @@
 {% assign ui = site.data.idiomas[lang] %}
 {% assign facts = site.data.portal.facts %}
 <section class="hub-hero" id="inicio" aria-labelledby="hero-title">
-  <div class="hub-hero-bg" aria-hidden="true">{% include imagem.html src="/assets/img/portfolio/foto-encontro-abertura.jpg" alt="" class="hub-hero-img" sizes="100vw" loading="eager" fetchpriority="high" %}<div class="hub-hero-overlay"></div></div>
-  <div class="hub-container"><div class="hub-hero-content">
-    <div class="hub-hero-badge">{{ ui.hero_badge }}</div>
-    <h1 id="hero-title" class="hub-hero-title">{{ ui.hero_title }}</h1>
-    <p class="hub-hero-sub">{{ ui.hero_lead }}</p>
-    <div class="hub-hero-proof"><span>{{ facts.systems }} {{ ui.deployed }}</span><span>{{ facts.work_items }} {{ ui.completed }}</span><span>{{ ui.event }} · {{ facts.showcase_date }}</span></div>
-    <div class="hub-hero-ctas"><a href="#{{ ui.products_anchor }}" class="hub-btn hub-btn-primary">{{ ui.hero_action }} ↓</a><a href="#{{ ui.collaborate_anchor }}" class="hub-btn hub-btn-outline">{{ ui.collaborate }} →</a></div>
-  </div></div>
+  <div class="hub-container hub-hero-inner">
+    <div class="hub-hero-card">
+      <div class="hub-hero-media">{% include imagem.html src="/assets/img/portfolio/foto-encontro-abertura.jpg" alt="" class="hub-hero-img" sizes="(min-width: 1220px) 1172px, 100vw" loading="eager" fetchpriority="high" %}</div>
+      <p class="hub-hero-tag">{{ ui.hero_image_label }} · {{ facts.showcase_date }}</p>
+      <div class="hub-hero-content">
+        <p class="hub-hero-kicker">{{ ui.hero_badge }}</p>
+        <h1 id="hero-title" class="hub-hero-title">{{ ui.hero_title }}</h1>
+        <p class="hub-hero-lead">{{ ui.hero_lead }}</p>
+        <a href="#{{ ui.products_anchor }}" class="hub-btn hub-hero-cta">{{ ui.hero_action }} <span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+    <dl class="hub-hero-stats">
+      <div class="hub-hero-stat"><dt>{{ ui.hero_projects }}</dt><dd>{{ site.data.portal.projects.size }}</dd></div>
+      <div class="hub-hero-stat"><dt>{{ ui.hero_residents }}</dt><dd>{{ facts.residents }}</dd></div>
+    </dl>
+  </div>
 </section>
 
 <section class="hub-section" id="{{ ui.products_anchor }}" aria-labelledby="products-heading">

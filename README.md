@@ -92,7 +92,7 @@ do componente; uma regra nova não deve depender de vir "depois" para funcionar.
 ### Imagens
 
 1. Coloque o JPG/PNG em `assets/img/` (até 450 KB).
-2. Rode `bash scripts/otimizar-imagens.sh` (precisa de `cwebp`: `brew install webp`).
+2. Rode `bash scripts/otimizar-imagens.sh` (usa `cwebp` + `sips` no macOS ou ImageMagick no Linux; `--tudo` refaz todas).
 3. Use o include, nunca `<img>` direto nem `![]()`:
    `{% include imagem.html src="/assets/img/pasta/foto.jpg" alt="Descrição do que se vê" sizes="(min-width: 1100px) 570px, 90vw" %}`.
 4. `alt` descreve o que aparece, sem nomes de pessoas; imagem decorativa usa `alt=""`.

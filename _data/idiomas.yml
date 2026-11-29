@@ -23,15 +23,15 @@ pt:
   solutions_title: Tecnologia aplicada a desafios públicos reais
   solutions_lead: Três sistemas implantados no IFPI e uma frente estadual com a SSP-PI.
     Cada projeto conecta formação profissional, usuários reais e necessidades institucionais.
-  hero_badge: RESIDÊNCIA INOVATECH · IFPI & PIAUÍ GOV TECH
-  hero_title: Formação aplicada. Soluções públicas em produção.
-  hero_lead: Residentes bolsistas desenvolvem software para instituições públicas,
-    acompanhados por instrutores do IFPI. Do problema real à implantação, cada projeto
-    reúne aprendizado, engenharia e colaboração com quem vai usar a solução.
-  hero_action: Conhecer as soluções
-  deployed: sistemas implantados no IFPI
-  completed: itens concluídos na Fase 1
-  event: Encontro institucional
+  hero_badge: Residência INOVATECH
+  hero_title: Inovação <br> feita para todos
+  hero_lead: Em parceria com Piauí Gov Tech e IFPI, a residência INOVATECH junta estudantes
+    do estado do Piauí e transforma ideias em soluções públicas com impacto profundo na
+    sociedade.
+  hero_action: Conheça as soluções!
+  hero_image_label: Encontro INOVATECH
+  hero_projects: Projetos
+  hero_residents: Residentes
   stats_title: Resultados da Fase 1
   stats_lead: Atividade técnica, implantação e marcos são indicadores distintos. Estes
     números descrevem o ciclo histórico da Fase 1, sem certificar a transferência
@@ -141,15 +141,15 @@ en:
   solutions_lead: Three systems deployed at IFPI and one state public safety track
     with SSP-PI. Each project connects professional training, real users and institutional
     needs.
-  hero_badge: INOVATECH TECH RESIDENCY · IFPI & PIAUÍ GOV TECH
-  hero_title: Applied learning. Public solutions in production.
-  hero_lead: Engineering fellows build software for public institutions with guidance
-    from IFPI instructors. From discovery to deployment, each project combines learning,
-    engineering and collaboration with its users.
+  hero_badge: INOVATECH Residency
+  hero_title: Innovation and ideas made for everyone
+  hero_lead: In partnership with Piauí Gov Tech and IFPI, the INOVATECH residency brings
+    together students from the state of Piauí and turns ideas into public solutions with
+    deep impact on society.
   hero_action: Explore the solutions
-  deployed: systems deployed at IFPI
-  completed: completed Phase 1 work items
-  event: Institutional showcase
+  hero_image_label: INOVATECH showcase
+  hero_projects: Projects
+  hero_residents: Fellows
   stats_title: Phase 1 results
   stats_lead: Technical activity, deployment and milestones are distinct indicators.
     These figures describe the historical Phase 1 cycle and do not certify documentary
