@@ -57,9 +57,10 @@ pt:
   - Incrementos demonstráveis, testes e revisão de código.
   - Operação institucional, treinamento, documentação e formalização da transferência.
   method_link: Conheça a metodologia completa
-  teams_title: Pessoas que constroem tecnologia pública
-  teams_lead: Bolsistas organizados em equipes, com acompanhamento dos instrutores
-    e colaboração dos setores demandantes.
+  teams_title: Pessoas que constroem tecnologia para todos
+  teams_lead: Bolsistas organizados em equipes com acompanhamento dos instrutores e
+    colaboração dos setores demandantes atuam em problemas da sociedade. <strong>A mudança
+    só é possível trabalhando em conjunto.</strong>
   team_page: "/equipe/"
   team_link: Conhecer a equipe completa
   team_title: Equipe da Residência INOVATECH
@@ -71,7 +72,7 @@ pt:
   team_residents: Os 15 residentes bolsistas atuam em cinco equipes, com dedicação de 20 horas semanais.
   team_residents_link: Conhecer as equipes
   partners_title: Cooperação institucional
-  partners_subtitle: Instituições que tornam a residência possível
+  partners_subtitle: Instituições que tornam tudo possível
   contact_title: Canais institucionais de cooperação
   contact_lead: Apresente um desafio, converse sobre a continuidade das soluções ou
     apoie a formação de novos residentes. As propostas passam por avaliação e articulação
@@ -171,9 +172,10 @@ en:
   - Demonstrable increments, testing and code review.
   - Institutional operation, training, documentation and formal handover.
   method_link: Read the full methodology (PT)
-  teams_title: People building public technology
-  teams_lead: Fellows work in teams with instructor guidance and collaboration from
-    stakeholder departments.
+  teams_title: People building technology for everyone
+  teams_lead: Fellows organized in teams, guided by instructors and working with
+    stakeholder departments, tackle problems that matter to society. <strong>Change is
+    only possible when we work together.</strong>
   team_page: "/en/team/"
   team_link: Meet the full team
   team_title: INOVATECH Residency team
@@ -185,7 +187,7 @@ en:
   team_residents: The 15 engineering fellows work in five teams, 20 hours a week.
   team_residents_link: Meet the teams
   partners_title: Institutional cooperation
-  partners_subtitle: Institutions that make the residency possible
+  partners_subtitle: Institutions that make it all possible
   contact_title: Institutional cooperation channels
   contact_lead: Bring a challenge, discuss continuity and expansion, or support new
     engineering fellowships. Proposals are subject to institutional assessment and

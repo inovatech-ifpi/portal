@@ -692,7 +692,7 @@ a.hub-lang-option:hover { background: var(--azul-claro); color: var(--azul); }
 
 /* Cabeçalho de seção (_includes/secao-cabecalho.html) */
 .hub-section-head {
-  max-width: 1000px;
+  max-width: 1100px;
   margin-bottom: 48px;
 }
 
@@ -719,7 +719,6 @@ a.hub-lang-option:hover { background: var(--azul-claro); color: var(--azul); }
 }
 
 .hub-section-head .hub-section-lead {
-  max-width: 780px;
   margin-top: 20px;
 }
 
@@ -1131,129 +1130,133 @@ a.hub-lang-option:hover { background: var(--azul-claro); color: var(--azul); }
   margin-top: 16px;
 }
 
-/* ==========================================================================
-   SEÇÃO 5: PESSOAS & SQUADS
-   ========================================================================== */
-
-.hub-squads-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-  gap: 24px;
-  margin-bottom: 48px;
+/* Pessoas */
+.hub-squads {
+  --pessoas-gap: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--pessoas-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.hub-squad-card {
-  background: #ffffff;
+.hub-squad {
+  flex: 0 1 calc((100% - 4 * var(--pessoas-gap)) / 5);
+  padding: 10px 10px 16px;
+  background: var(--superficie);
   border: 1px solid var(--linha);
   border-radius: 10px;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
+  text-align: center;
 }
 
-.hub-squad-photo-wrap {
-  position: relative;
-  height: 180px;
-  overflow: hidden;
-  background: #0d1730;
+.hub-squad .img-otimizada,
+.hub-squad-img {
+  display: block;
+  width: 100%;
 }
 
 .hub-squad-img {
-  width: 100%;
-  height: 100%;
+  aspect-ratio: 204 / 180;
   object-fit: cover;
+  border-radius: 6px;
 }
 
-.hub-squad-overlay {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-}
-
-.hub-squad-badge {
-  background: var(--azul-escuro);
-  color: var(--azul-luz);
-  padding: 3px 8px;
-  border-radius: 4px;
-  font-size: 11px;
-  font-weight: 600;
-}
-
-.hub-squad-info {
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-}
-
-.hub-squad-title {
-  font-family: var(--fonte-titulo);
-  font-size: 17px;
-  font-weight: 700;
+.hub-squad h3 {
+  margin: 14px 0 10px;
   color: var(--texto);
-  margin: 0 0 6px;
+  font-size: 16px;
 }
 
-.hub-squad-focus {
-  font-size: 13px;
-  color: var(--texto-2);
-  margin: 0 0 16px;
+.hub-squad p {
+  margin: 0;
+  color: var(--texto-3);
+  font-size: 14px;
   line-height: 1.45;
 }
 
-.hub-squad-roster {
-  font-size: 12.5px;
-  border-top: 1px dashed var(--linha);
-  padding-top: 12px;
-  margin-top: auto;
+.hub-squads-link { margin: 40px 0 0; text-align: center; }
+
+@media (max-width: 1023px) {
+  .hub-squad { flex-basis: calc((100% - 2 * var(--pessoas-gap)) / 3); }
 }
 
-.hub-roster-list {
-  list-style: none;
-  padding: 0;
-  margin: 6px 0 0;
+@media (max-width: 640px) {
+  .hub-squad { flex-basis: calc((100% - var(--pessoas-gap)) / 2); }
+}
+
+/* Cooperação */
+.hub-partners {
+  --parceiros-gap: 16px;
   display: flex;
-  flex-direction: column;
-  gap: 3px;
-  color: var(--texto);
-  font-weight: 500;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--parceiros-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.hub-leadership-block {
-  background: var(--papel);
+.hub-partner {
+  display: flex;
+  flex: 0 1 calc((100% - var(--parceiros-gap)) / 2);
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+  background: var(--superficie);
   border: 1px solid var(--linha);
   border-radius: 10px;
-  padding: 28px;
 }
 
-.hub-leadership-head h3 {
-  font-size: 13px;
-  color: var(--texto-3);
-  margin: 0 0 20px;
-  letter-spacing: 0.05em;
-}
+.hub-partner:last-child:nth-child(odd) { flex-basis: min(400px, 100%); }
 
-.hub-leadership-grid {
+.hub-partner-logo {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 16px;
+  flex: none;
+  place-items: center;
+  width: 120px;
+  height: 140px;
+  padding: 16px;
+  background: var(--papel);
+  border-radius: 8px;
 }
 
-.hub-leader-card {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  font-size: 14px;
+.hub-partner-logo .img-otimizada,
+.hub-partner-logo-img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
 }
 
-.leader-role {
-  font-size: 12px;
-  color: var(--azul);
-  font-weight: 600;
+.hub-partner-logo-img {
+  width: auto;
+  height: auto;
+  object-fit: contain;
 }
 
-.leader-inst {
-  font-size: 11.5px;
+.hub-partner h3 {
+  margin: 0 0 6px;
+  color: var(--texto);
+  font-size: 18px;
+  line-height: 1.3;
+}
+
+.hub-partner p {
+  margin: 0;
+  color: var(--texto-3);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+@media (max-width: 1023px) {
+  .hub-partner,
+  .hub-partner:last-child:nth-child(odd) { flex-basis: 100%; max-width: 640px; }
+}
+
+@media (max-width: 640px) {
+  .hub-partner { align-items: flex-start; gap: 14px; padding: 14px; }
+  .hub-partner-logo { width: 72px; height: 84px; padding: 10px; }
 }
 
 /* ==========================================================================
@@ -1477,63 +1480,6 @@ a.hub-lang-option:hover { background: var(--azul-claro); color: var(--azul); }
 .hub-case-footer p {
   margin: 0;
   font-size: 12px;
-}
-
-/* ==========================================================================
-   SEÇÃO 7: PARCEIROS
-   ========================================================================== */
-
-.hub-partners-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 20px;
-}
-
-.hub-partner-card {
-  background: #ffffff;
-  border: 1px solid var(--linha);
-  border-radius: 10px;
-  padding: 24px;
-  display: flex;
-  flex-direction: column;
-}
-
-.hub-partner-category {
-  font-size: 11px;
-  color: var(--azul);
-  font-weight: 600;
-  margin-bottom: 8px;
-}
-
-.hub-partner-name {
-  font-family: var(--fonte-titulo);
-  font-size: 17px;
-  font-weight: 700;
-  color: var(--texto);
-  margin: 0 0 8px;
-}
-
-.hub-partner-detail {
-  font-size: 13px;
-  color: var(--texto-2);
-  line-height: 1.5;
-  margin: 0 0 16px;
-  flex: 1;
-}
-
-.hub-partner-logo-box {
-  height: 52px;
-  display: flex;
-  align-items: center;
-  border-top: 1px dashed var(--linha);
-  padding-top: 12px;
-}
-
-.hub-partner-logo {
-  max-height: 56px;
-  max-width: 170px;
-  width: auto;
-  object-fit: contain;
 }
 
 /* ==========================================================================
@@ -1817,10 +1763,8 @@ body.hub-body :is(h1, h2, h3, h4) { font-weight: 800; }
 .hub-hero-badge { color: #fff; background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.35); }
 .hub-section-dark .hub-btn-outline { color: #fff; border-color: #bfcaf0; }
 .hub-section-dark .hub-btn-outline:hover { color: var(--azul-escuro); background: #fff; }
-.hub-kicker, .hub-stat-number, .hub-partner-category { color: var(--azul); }
+.hub-kicker, .hub-stat-number { color: var(--azul); }
 .hub-stats-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); }
-.hub-partners-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
-.hub-squads-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
 .hub-stat-stamp, .hub-stats-single-footer { font-size: 13px; }
 .hub-stat-stamp { color: var(--texto-3); }
 .hub-page-hero, .hub-section-dark { background: var(--azul-escuro); }
@@ -1851,7 +1795,6 @@ body.hub-body :is(h1, h2, h3, h4) { font-weight: 800; }
   color: #ffffff;
 }
 
-.hub-partner-card .hub-partner-name { margin-top: 0; }
 .hub-milestones { margin: 20px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--linha); }
 .hub-milestone { display: grid; grid-template-columns: 110px minmax(0, 1fr) auto; gap: 8px 24px; align-items: baseline; margin: 0; padding: 18px 0; border-bottom: 1px solid var(--linha); }
 .hub-milestone-date { color: var(--texto-3); }
@@ -1880,5 +1823,4 @@ body.hub-body :is(h1, h2, h3, h4) { font-weight: 800; }
 .hub-team-person span { color: var(--azul); font-size: 13.5px; font-weight: 600; }
 .hub-team-person .hub-team-detail { color: var(--texto-3); font-weight: 400; }
 .hub-team-residents { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--linha); }
-.hub-team-cta { margin: 24px 0 0; }
 

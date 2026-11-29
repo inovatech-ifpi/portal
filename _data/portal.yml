@@ -404,37 +404,35 @@ factory_steps:
   desc: Sprints quinzenais de evolução contínua guiadas pelas prioridades dos setores
     que operam os sistemas em produção.
 partners:
-- name: IFPI — Instituto Federal do Piauí
-  category: Realização & Formação
-  detail: Campus Teresina Central · Coordenação acadêmica, infraestrutura de laboratórios
-    e corpo de instrutores.
+- name: Instituto Federal do Piauí (IFPI)
   logo: "/assets/img/marcas/logo-ifpi.png"
-  en: Academic coordination, laboratories and instructor guidance at Campus Teresina
-    Central.
-- name: Piauí Gov Tech / ETIPI
-  category: Parceria Estratégica
-  detail: Governo do Estado do Piauí · Articulação de desafios públicos, fomento a
-    bolsas e transformação digital estadual.
+  pt: Campus Teresina Central. Coordenação acadêmica, infraestrutura de laboratórios e
+    corpo de instrutores.
+  en: Campus Teresina Central. Academic coordination, laboratory infrastructure and
+    instructors.
+- name: PiauíGovTech / ETIPI
   logo: "/assets/img/marcas/logo-piauigovtech.png"
-  en: State partnerships, fellowship support and digital transformation.
-- name: FAIFPI — Fundação de Apoio do IFPI
-  category: Gestão de Bolsas
-  detail: Fundação de apoio do IFPI · Participa da gestão administrativa e financeira
-    das bolsas da residência.
+  pt: Governo do Estado do Piauí. Articulação de desafios públicos, fomento a bolsas e
+    transformação digital.
+  en: Government of the State of Piauí. Public challenges, fellowship funding and digital
+    transformation.
+- name: Fundação de Apoio do IFPI (FAIFPI)
   logo: "/assets/img/marcas/logo-faifpi.png"
-  en: IFPI support foundation · Administrative and financial management of the fellowships.
-- name: SSP-PI — Secretaria da Segurança Pública
-  category: Operação Governamental
-  detail: Parceria institucional na evolução de sistemas sob condução técnica da Secretaria.
-    Conteúdo operacional confidencial sob sigilo legal.
+  pt: Fundação de apoio do IFPI. Participa da gestão administrativa e financeira das
+    bolsas da residência.
+  en: IFPI support foundation. Takes part in the administrative and financial management
+    of the fellowships.
+- name: Secretaria de Segurança Pública do Estado do Piauí (SSP-PI)
   logo:
-  en: Institutional cooperation under SSP-PI technical supervision.
-- name: Defensoria Pública & Ministério Público
-  category: Diálogos Institucionais
-  detail: Articulações e prospecções em andamento com DPE-PI e MPPI para novos ciclos
-    de soluções de impacto.
+  pt: Parceria institucional que viabiliza o videomonitoramento e a condução técnica da
+    Secretaria.
+  en: Institutional partnership that enables video monitoring under the Secretariat's
+    technical leadership.
+- name: Defensoria Pública e Ministério Público
   logo:
-  en: Institutional outreach underway with DPE-PI and MPPI.
+  pt: Articulações e prospecções em andamento com DPE-PI e MPPI para novos ciclos de
+    soluções de impacto.
+  en: Ongoing outreach with DPE-PI and MPPI for new cycles of impact solutions.
 leadership:
 - name: Prof. Franciéric Alves de Araújo
   grupo: coordenacao
