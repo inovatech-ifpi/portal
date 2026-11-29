@@ -20,9 +20,12 @@ pt:
   impact_kicker: Impacto
   case: Ver estudo de caso
   fellows: residentes bolsistas
-  solutions_title: Tecnologia aplicada a desafios públicos reais
+  solutions_title: Tecnologia e conhecimento solucionando desafios públicos reais
   solutions_lead: Três sistemas implantados no IFPI e uma frente estadual com a SSP-PI.
-    Cada projeto conecta formação profissional, usuários reais e necessidades institucionais.
+    Cada projeto soluciona problemas internos de uma instituição. Isso torna possível
+    conectar formação profissional, usuários reais e necessidades institucionais.
+  solutions_more_title: Isso não é tudo!
+  solutions_more_action: Conheça todas as soluções
   hero_badge: Residência INOVATECH
   hero_title: Inovação <br> feita para todos
   hero_lead: Em parceria com Piauí Gov Tech e IFPI, a residência INOVATECH junta estudantes
@@ -137,12 +140,14 @@ en:
   impact_kicker: Impact
   case: View case study
   fellows: engineering fellows
-  solutions_title: Technology for real public sector challenges
-  solutions_lead: Three systems deployed at IFPI and one state public safety track
-    with SSP-PI. Each project connects professional training, real users and institutional
-    needs.
+  solutions_title: Technology and knowledge solving real public challenges
+  solutions_lead: Three systems deployed at IFPI and one state track with SSP-PI.
+    Each project solves internal problems of an institution. This makes it possible
+    to connect professional training, real users and institutional needs.
+  solutions_more_title: That's not all!
+  solutions_more_action: See all solutions
   hero_badge: INOVATECH Residency
-  hero_title: Innovation and ideas made for everyone
+  hero_title: Innovation made for everyone
   hero_lead: In partnership with Piauí Gov Tech and IFPI, the INOVATECH residency brings
     together students from the state of Piauí and turns ideas into public solutions with
     deep impact on society.

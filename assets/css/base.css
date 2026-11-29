@@ -20,6 +20,9 @@
   --fonte-titulo: "Montserrat", system-ui, sans-serif;
   --fonte-corpo: "Plus Jakarta Sans", system-ui, sans-serif;
   --fonte-mono: "IBM Plex Mono", ui-monospace, monospace;
+  /* Vidro fosco: usar os dois juntos (background + backdrop-filter). */
+  --vidro-fundo: color-mix(in srgb, var(--superficie) 70%, transparent);
+  --vidro-desfoque: blur(10px);
 }
 
 /* Fontes servidas pelo próprio portal (sem domínios externos no caminho crítico).

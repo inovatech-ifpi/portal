@@ -1296,7 +1296,7 @@ body.has-lightbox-open {
 }
 
 /* Ajustes de identidade do showroom. */
-.hub-products-grid > *, .hub-case-grid > *, .hub-case-text, .hub-case-media { min-width: 0; }
+.hub-case-grid > *, .hub-case-text, .hub-case-media { min-width: 0; }
 .hub-stats-ribbon { grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); }
 .hub-colabore-action, .hub-case-action-btn { max-width: 100%; }
 .hub-case-action-btn, .hub-colabore-card .hub-btn { white-space: normal; overflow-wrap: anywhere; }

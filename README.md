@@ -86,6 +86,8 @@ do componente; uma regra nova não deve depender de vir "depois" para funcionar.
   Cooperação → Canais.
 - **Links de ação:** `a.hub-card-link` ("Ver estudo de caso →") e `a.hub-btn`. Menu e rótulos
   saem de `_data/navegacao.yml` e `_data/idiomas.yml` — toda chave nova existe em PT **e** EN.
+- **Vidro fosco** (etiquetas e barras sobre imagem, header flutuante): `background: var(--vidro-fundo)`
+  com `backdrop-filter: var(--vidro-desfoque)` (e o prefixo `-webkit-`).
 - **Ícones:** SVG de traço com `aria-hidden="true"`. Emoji não entra em menu, cabeçalho,
   rodapé nem layouts (o `check_portal.rb` acusa).
 

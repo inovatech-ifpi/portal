@@ -23,14 +23,27 @@
 <section class="hub-section" id="{{ ui.products_anchor }}" aria-labelledby="products-heading">
   <div class="hub-container">
     {% include secao-cabecalho.html id="products-heading" titulo=ui.products subtitulo=ui.solutions_title texto=ui.solutions_lead %}
-    <div class="hub-products-grid">
+    <div class="hub-solutions-grid">
       {% for project in site.data.portal.projects %}
         {% assign label = project %}{% if lang == 'en' %}{% assign label = project.en %}{% endif %}
-        <article class="hub-product-card {{ project.tone }}" id="produto-{{ project.slug }}">
-          <div class="hub-product-media">{% assign img_alt = project.image_alt[lang] %}{% include imagem.html src=project.thumb alt=img_alt class="hub-product-img" sizes="(min-width: 1100px) 290px, (min-width: 700px) 45vw, 90vw" %}<div class="hub-product-badge-bar"><span class="hub-chip">{{ project.code }}</span></div></div>
-          <div class="hub-product-content"><div class="hub-product-meta">{{ label.stakeholder }}</div><h3 class="hub-product-title">{{ project.public_name }}</h3><p class="hub-product-subtitle"><strong>{{ label.subtitle }}</strong></p><p class="hub-product-stage"><span class="hub-status-dot" aria-hidden="true"></span>{{ label.stage }}</p>{% if project.media_note %}<p class="hub-product-note">{{ project.media_note[lang] }}</p>{% endif %}<div class="hub-product-footer"><span class="hub-team-pill">{{ project.residents }} {{ ui.fellows }}</span><a href="{{ ui.portfolio | relative_url }}#{{ project.slug }}" class="hub-card-link">{{ ui.case }} →</a></div></div>
+        <article class="hub-solution" id="produto-{{ project.slug }}">
+          <div class="hub-solution-media">
+            {% assign img_alt = project.image_alt[lang] %}{% include imagem.html src=project.thumb alt=img_alt class="hub-solution-img" sizes="(min-width: 1200px) 320px, (min-width: 640px) 380px, 90vw" %}
+            <span class="hub-solution-team">{{ project.residents }} {{ ui.fellows }}</span>
+          </div>
+          <div class="hub-solution-body">
+            <div class="hub-solution-head"><h3 class="hub-solution-title">{{ project.public_name }}</h3><span class="hub-solution-code mono">{{ project.code }}</span></div>
+            <p class="hub-solution-subtitle">{{ label.subtitle }}</p>
+            <p class="hub-solution-desc">{{ label.description }}</p>
+            {% if project.media_note %}<p class="hub-solution-note">{{ project.media_note[lang] }}</p>{% endif %}
+            <a class="hub-card-link hub-solution-link" href="{{ ui.portfolio | relative_url }}#{{ project.slug }}">{{ ui.case }}<span class="sr-only">: {{ project.public_name }}</span>&nbsp;→</a>
+          </div>
         </article>
       {% endfor %}
+    </div>
+    <div class="hub-solutions-more">
+      <p class="hub-solutions-more-title">{{ ui.solutions_more_title }}</p>
+      <a class="hub-btn hub-solutions-more-btn" href="{{ ui.portfolio | relative_url }}">{{ ui.solutions_more_action }}</a>
     </div>
   </div>
 </section>
