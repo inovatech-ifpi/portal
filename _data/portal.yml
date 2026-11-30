@@ -4,15 +4,15 @@ brand_subtitle: residência técnica · IFPI THE Central
 cycle:
   label: residência 2026 · fase 2
   start: 11/05/2026
-  end: 30/10/2026
-  total_weeks: 25
-  current_week: 25
-  current_period: 26–30/10
+  end: 11/12/2026
+  total_weeks: 31
+  current_week: 30
+  current_period: 30–04/12
   current_phase: Fase 2 — evolução em sprints
-  current_focus: 'Sprint E3 concluída com entrega de relatórios e correlações no SGAE;
-    Sprint 0 iniciada na Caderneta TEA e planejamento da Sprint E4'
-  current_sprint_label: Sprint E3 (19–30/10)
-  current_sprint_link: "/sprint-e3/"
+  current_focus: 'Abertura da Sprint E6 (30/11–11/12): consolidação das entregas de 2026,
+    preparação para uso assistido em dezembro e avanço da Caderneta TEA'
+  current_sprint_label: Sprint E6 (30/11–11/12)
+  current_sprint_link: "/sprint-e6/"
 projects:
 - code: D02
   slug: sgae
@@ -229,6 +229,27 @@ milestones:
   status: prazo encerrado
   tone: closed
   deliverable: Continuidade da evolução com entrega em produção, documentação e evidências
+- code: E4
+  name: Sprint de evolução 4
+  date: 13/11
+  status: prazo encerrado
+  tone: closed
+  deliverable: Evolução dos sistemas IFPI em produção (SGAE, Flix e Conecta) e transição
+    gradual de residentes para a Caderneta TEA
+- code: E5
+  name: Sprint de evolução 5
+  date: 27/11
+  status: prazo encerrado
+  tone: closed
+  deliverable: Avanço de relatórios/orçamento no SGAE, correções no Conecta e apresentação
+    da Caderneta TEA à Coordenação do Pacto pelas Crianças
+- code: E6
+  name: Sprint de evolução 6
+  date: 11/12
+  status: em andamento
+  tone: current
+  deliverable: Última sprint cheia de 2026 — consolidar incrementos em produção, apoiar
+    início de uso assistido em dezembro e avançar na transferência documental
 weeks:
 - number: 1–5
   period: 11/05–12/06
@@ -330,14 +351,46 @@ weeks:
 - number: '25'
   period: 26–30/10
   focus: 'Sprint E3: entrega em produção, documentação atualizada e review de sprint'
+  state: done
+  link: "/sprint-e3/"
+- number: '26'
+  period: 02–06/11
+  focus: 'Sprint E4: abertura pós-feriado de Finados, fechamento da integração do Clerk
+    no Flix e transição gradual para a Caderneta TEA'
+  state: done
+- number: '27'
+  period: 09–13/11
+  focus: 'Sprint E4: evolução do SGAE e Conecta CATCE, e estruturação inicial da Caderneta
+    TEA'
+  state: done
+- number: '28'
+  period: 16–20/11
+  focus: 'Sprint E5: entregas de gestão orçamentária no SGAE e setup técnico web/mobile
+    na Caderneta TEA'
+  state: done
+- number: '29'
+  period: 23–27/11
+  focus: 'Sprint E5: declaração em PDF no SGAE, ajustes do painel Conecta e apresentação
+    da Caderneta TEA no Pacto pelas Crianças (25/11)'
+  state: done
+- number: '30'
+  period: 30–04/12
+  focus: 'Sprint E6: retomada do ritmo semanal, planejamento da última sprint cheia de
+    2026 e alinhamento de uso em dezembro'
   state: current
-  link: "/sprint-e3/"
+  link: "/sprint-e6/"
+- number: '31'
+  period: 07–11/12
+  focus: 'Sprint E6: validação em produção, documentação atualizada, evidências de fechamento
+    do ano e review'
+  state: upcoming
+  link: "/sprint-e6/"
 deadlines:
-- date: 30/10
-  title: Review da Sprint E3
-  detail: demonstração em produção, README/runbook atualizados e registro da retrospectiva,
-    evidências e pendências no GitHub
-  link: "/sprint-e3/"
+- date: 11/12
+  title: Review da Sprint E6
+  detail: demonstração em produção, README/runbook atualizados, evidências de fechamento
+    de 2026 e situação da transferência documental registradas no GitHub
+  link: "/sprint-e6/"
 contacts:
 - name: Prof. Aislan
   role: Instrutor — Assistência Estudantil e Flix (técnico)
