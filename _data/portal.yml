@@ -106,8 +106,7 @@ projects:
   name: SPIA Maestro
   public_name: SPIA Maestro
   subtitle: Videomonitoramento e Inteligência em Segurança Pública
-  description: Automação de sistemas de videomonitoramento para identificação e recuperação
-    de veículos. Feito em parceria com a SSP-PI.
+  description: Parceria institucional em segurança pública sob condução técnica da SSP-PI. Conteúdo operacional restrito.
   residents: 4
   status: Em execução na SSP
   stage: Operacional na SSP-PI · Supervisão estadual
@@ -126,8 +125,7 @@ projects:
   en:
     name: SPIA Maestro
     subtitle: Video Monitoring and Public Safety Intelligence
-    description: Automation of video monitoring systems to identify and recover vehicles.
-      Built in partnership with SSP-PI.
+    description: Institutional public safety partnership under SSP-PI technical supervision. Operational details are confidential.
     stage: Operational at SSP-PI · State supervision
     stakeholder: State Department of Public Safety (SSP-PI)
   image_alt:
@@ -476,10 +474,8 @@ partners:
     of the fellowships.
 - name: Secretaria de Segurança Pública do Estado do Piauí (SSP-PI)
   logo:
-  pt: Parceria institucional que viabiliza o videomonitoramento e a condução técnica da
-    Secretaria.
-  en: Institutional partnership that enables video monitoring under the Secretariat's
-    technical leadership.
+  pt: Parceria institucional na evolução de sistemas sob condução técnica da Secretaria. Conteúdo operacional confidencial sob sigilo legal.
+  en: Institutional cooperation on systems under the Secretariat's technical supervision. Operational content is confidential under legal secrecy.
 - name: Defensoria Pública e Ministério Público
   logo:
   pt: Articulações e prospecções em andamento com DPE-PI e MPPI para novos ciclos de
@@ -534,10 +530,9 @@ impacts:
     problem: Planilhas gigantes, necessidade de revisão manual que durava horas e processo
       suscetível a erros era a principal queixa do setor de auxílio estudantil do Instituto
       Federal do Piauí antes do SGAE.
-    solution: Com o novo sistema, a solicitação, acompanhamento e prestação de contas se
-      tornou um fluxo automatizado muito menos suscetível a erros.
+    solution: Com o SGAE, a concessão de auxílios, a validação das regras da POLAE, a geração da folha de pagamento e a auditoria passaram a operar em um fluxo rastreável e menos suscetível a erros.
     before: Planilhas gigantes e revisão manual
-    after: Fluxo automatizado e menos suscetível a erros
+    after: Fluxo rastreável de concessão, folha e auditoria
     note: Escala do setor atendido; não representa economia medida.
   en:
     subtitle: Traceable student welfare management
@@ -545,10 +540,9 @@ impacts:
     problem: Huge spreadsheets, manual reviews that took hours and an error-prone process
       were the main complaint of the student aid office at the Federal Institute of Piauí
       before SGAE.
-    solution: With the new system, applications, follow-up and accountability became an
-      automated workflow that is far less prone to errors.
+    solution: With SGAE, benefit allocation, POLAE rule validation, payroll generation and auditing now run in a traceable workflow that is far less prone to errors.
     before: Huge spreadsheets and manual review
-    after: Automated workflow, far less prone to errors
+    after: Traceable workflow for allocation, payroll and auditing
     note: Scale of the stakeholder programme; not measured savings.
 facts:
   residents: 15
