@@ -545,6 +545,7 @@ impacts:
     after: Traceable workflow for allocation, payroll and auditing
     note: Scale of the stakeholder programme; not measured savings.
 facts:
+  projects: 7  # 4 sistemas no IFPI (SGAE, Flix, Conecta CATCE, Catraka) + 3 frentes estaduais (SPIA Maestro, Caderneta TEA, Plataforma Estadual de IA); mesma contagem do pitch à ETIPI (01/12/2026)
   residents: 15
   weekly_hours: 20
   tracks: 5

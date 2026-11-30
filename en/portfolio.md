@@ -2,7 +2,7 @@
 layout: hub
 title: "International Showcase & Tech Portfolio"
 permalink: /en/portfolio/
-description: "Three systems deployed at IFPI and the state public safety track SPIA Maestro, combining applied learning and institutional cooperation."
+description: "Seven projects: four systems at IFPI and three tracks with the State Government, combining applied learning and institutional cooperation."
 lang: en
 url_pt: /portfolio/
 ---

@@ -14,7 +14,7 @@
       </div>
     </div>
     <dl class="hub-hero-stats">
-      <div class="hub-hero-stat"><dt>{{ ui.hero_projects }}</dt><dd>{{ site.data.portal.projects.size }}</dd></div>
+      <div class="hub-hero-stat"><dt>{{ ui.hero_projects }}</dt><dd>{{ facts.projects | default: site.data.portal.projects.size }}</dd></div>
       <div class="hub-hero-stat"><dt>{{ ui.hero_residents }}</dt><dd>{{ facts.residents }}</dd></div>
     </dl>
   </div>
