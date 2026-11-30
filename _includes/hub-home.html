@@ -2,61 +2,159 @@
 {% assign ui = site.data.idiomas[lang] %}
 {% assign facts = site.data.portal.facts %}
 <section class="hub-hero" id="inicio" aria-labelledby="hero-title">
-  <div class="hub-hero-bg" aria-hidden="true">{% include imagem.html src="/assets/img/portfolio/foto-encontro-abertura.jpg" alt="" class="hub-hero-img" sizes="100vw" loading="eager" fetchpriority="high" %}<div class="hub-hero-overlay"></div></div>
-  <div class="hub-container"><div class="hub-hero-content">
-    <div class="hub-hero-badge">{{ ui.hero_badge }}</div>
-    <h1 id="hero-title" class="hub-hero-title">{{ ui.hero_title }}</h1>
-    <p class="hub-hero-sub">{{ ui.hero_lead }}</p>
-    <div class="hub-hero-proof"><span>{{ facts.systems }} {{ ui.deployed }}</span><span>{{ facts.work_items }} {{ ui.completed }}</span><span>{{ ui.event }} · {{ facts.showcase_date }}</span></div>
-    <div class="hub-hero-ctas"><a href="#{{ ui.products_anchor }}" class="hub-btn hub-btn-primary">{{ ui.hero_action }} ↓</a><a href="#{{ ui.collaborate_anchor }}" class="hub-btn hub-btn-outline">{{ ui.collaborate }} →</a></div>
-  </div></div>
+  <div class="hub-container hub-hero-inner">
+    <div class="hub-hero-card">
+      <div class="hub-hero-media">{% include imagem.html src="/assets/img/portfolio/foto-encontro-abertura.jpg" alt="" class="hub-hero-img" sizes="(min-width: 1220px) 1172px, 100vw" loading="eager" fetchpriority="high" %}</div>
+      <p class="hub-hero-tag">{{ ui.hero_image_label }} · {{ facts.showcase_date }}</p>
+      <div class="hub-hero-content">
+        <p class="hub-hero-kicker">{{ ui.hero_badge }}</p>
+        <h1 id="hero-title" class="hub-hero-title">{{ ui.hero_title }}</h1>
+        <p class="hub-hero-lead">{{ ui.hero_lead }}</p>
+        <a href="#{{ ui.products_anchor }}" class="hub-btn hub-hero-cta">{{ ui.hero_action }}{% include icone.html nome="arrow-down" %}</a>
+      </div>
+    </div>
+    <dl class="hub-hero-stats">
+      <div class="hub-hero-stat"><dt>{{ ui.hero_projects }}</dt><dd>{{ site.data.portal.projects.size }}</dd></div>
+      <div class="hub-hero-stat"><dt>{{ ui.hero_residents }}</dt><dd>{{ facts.residents }}</dd></div>
+    </dl>
+  </div>
 </section>
 
 <section class="hub-section" id="{{ ui.products_anchor }}" aria-labelledby="products-heading">
   <div class="hub-container">
-    <div class="hub-section-head"><p class="hub-kicker">{{ ui.products }}</p><h2 id="products-heading">{{ ui.solutions_title }}</h2><p class="hub-section-lead">{{ ui.solutions_lead }}</p></div>
-    <div class="hub-products-grid">
+    {% include secao-cabecalho.html id="products-heading" titulo=ui.products subtitulo=ui.solutions_title texto=ui.solutions_lead %}
+    <div class="hub-solutions-grid">
       {% for project in site.data.portal.projects %}
         {% assign label = project %}{% if lang == 'en' %}{% assign label = project.en %}{% endif %}
-        <article class="hub-product-card {{ project.tone }}" id="produto-{{ project.slug }}">
-          <div class="hub-product-media">{% assign img_alt = project.image_alt[lang] %}{% include imagem.html src=project.thumb alt=img_alt class="hub-product-img" sizes="(min-width: 1100px) 290px, (min-width: 700px) 45vw, 90vw" %}<div class="hub-product-badge-bar"><span class="hub-chip">{{ project.code }}</span></div></div>
-          <div class="hub-product-content"><div class="hub-product-meta">{{ label.stakeholder }}</div><h3 class="hub-product-title">{{ project.public_name }}</h3><p class="hub-product-subtitle"><strong>{{ label.subtitle }}</strong></p><p class="hub-product-stage"><span class="hub-status-dot" aria-hidden="true"></span>{{ label.stage }}</p>{% if project.media_note %}<p class="hub-product-note">{{ project.media_note[lang] }}</p>{% endif %}<div class="hub-product-footer"><span class="hub-team-pill">{{ project.residents }} {{ ui.fellows }}</span><a href="{{ ui.portfolio | relative_url }}#{{ project.slug }}" class="hub-card-link">{{ ui.case }} →</a></div></div>
+        <article class="hub-solution" id="produto-{{ project.slug }}">
+          <div class="hub-solution-media">
+            {% assign img_alt = project.image_alt[lang] %}{% include imagem.html src=project.thumb alt=img_alt class="hub-solution-img" sizes="(min-width: 1200px) 320px, (min-width: 640px) 380px, 90vw" %}
+            <span class="hub-solution-team">{{ project.residents }} {{ ui.fellows }}</span>
+          </div>
+          <div class="hub-solution-body">
+            <div class="hub-solution-head"><h3 class="hub-solution-title">{{ project.public_name }}</h3><span class="hub-solution-code mono">{{ project.code }}</span></div>
+            <p class="hub-solution-subtitle">{{ label.subtitle }}</p>
+            <p class="hub-solution-desc">{{ label.description }}</p>
+            {% if project.media_note %}<p class="hub-solution-note">{{ project.media_note[lang] }}</p>{% endif %}
+            <a class="hub-card-link hub-solution-link" href="{{ ui.portfolio | relative_url }}#{{ project.slug }}">{{ ui.case }}<span class="sr-only">: {{ project.public_name }}</span>{% include icone.html nome="arrow-right" %}</a>
+          </div>
         </article>
       {% endfor %}
+    </div>
+    <div class="hub-solutions-more">
+      <p class="hub-solutions-more-title">{{ ui.solutions_more_title }}</p>
+      <a class="hub-card-link" href="{{ ui.portfolio | relative_url }}">{{ ui.solutions_more_action }}{% include icone.html nome="arrow-right" %}</a>
     </div>
   </div>
 </section>
 
-<section class="hub-section hub-section-stats" id="indicadores" aria-labelledby="stats-heading"><div class="hub-container">
-  <div class="hub-section-head"><p class="hub-kicker">{{ ui.stats_kicker }}</p><h2 id="stats-heading">{{ ui.stats_title }}</h2><p class="hub-section-lead">{{ ui.stats_lead }}</p></div>
-  {% include indicadores.html %}
-  <p class="hub-stats-single-footer">{{ ui.period }} · {{ facts.period }} · <a href="{{ ui.home | append: 'evidencias/' | relative_url }}">{{ ui.evidence }} →</a></p>
+<section class="hub-section hub-section-alt" id="{{ ui.impact_anchor }}" aria-labelledby="impact-heading"><div class="hub-container">
+  {% include secao-cabecalho.html id="impact-heading" titulo=ui.impact_title subtitulo=ui.impact_subtitle %}
+  {% assign impacts = site.data.portal.impacts %}
+  <div class="hub-carousel"{% if impacts.size > 1 %} data-carousel{% endif %}>
+    <div class="hub-carousel-track"{% if impacts.size > 1 %} tabindex="0" role="group" aria-roledescription="carrossel" aria-labelledby="impact-heading"{% endif %}>
+      {% for impact in impacts %}
+        {% assign project = site.data.portal.projects | where: 'slug', impact.project | first %}
+        {% assign texto = impact[lang] %}
+        {% if lang == 'en' %}{% assign budget = facts.budget_en %}{% else %}{% assign budget = facts.budget_pt %}{% endif %}
+        <article class="hub-impact hub-carousel-slide" aria-labelledby="impacto-{{ impact.project }}"{% if impacts.size > 1 %} aria-roledescription="slide"{% endif %}>
+          <div class="hub-impact-text">
+            <h3 id="impacto-{{ impact.project }}" class="hub-impact-name">{{ project.public_name }}{% if impacts.size > 1 %}<span class="sr-only"> ({{ forloop.index }} {{ ui.carousel_of }} {{ impacts.size }})</span>{% endif %}</h3>
+            <p class="hub-impact-subtitle">{{ texto.subtitle }}</p>
+            <p class="hub-impact-scale">{{ texto.scale | replace: '%budget%', budget | replace: '%students%', facts.students | replace: '%aid_types%', facts.aid_types }}</p>
+            <p>{{ texto.problem }}</p>
+            <p>{{ texto.solution }}</p>
+            {% if texto.note %}<p class="hub-impact-note">{{ texto.note }}</p>{% endif %}
+          </div>
+          <div class="hub-impact-flow">
+            <p class="hub-impact-before">{{ texto.before }}</p>
+            <svg class="hub-impact-arrow" width="16" height="32" viewBox="0 0 16 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v27M2 23l6 6 6-6"/></svg>
+            <p class="hub-impact-after">{{ texto.after }}</p>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+    {% if impacts.size > 1 %}
+      <button class="hub-carousel-btn hub-carousel-prev" type="button" aria-label="{{ ui.carousel_prev }}" disabled>{% include icone.html nome="chevron-left" class="hub-carousel-icon" %}</button>
+      <button class="hub-carousel-btn hub-carousel-next" type="button" aria-label="{{ ui.carousel_next }}">{% include icone.html nome="chevron-right" class="hub-carousel-icon" %}</button>
+      <div class="hub-carousel-dots">{% for impact in impacts %}<button class="hub-carousel-dot" type="button" aria-label="{{ ui.carousel_go_to }} {{ forloop.index }}"{% if forloop.first %} aria-current="true"{% endif %}></button>{% endfor %}</div>
+    {% endif %}
+  </div>
+  <p class="hub-impact-more"><a class="hub-card-link" href="{{ ui.portfolio | relative_url }}">{{ ui.impact_action }}{% include icone.html nome="arrow-right" %}</a></p>
 </div></section>
 
-<section class="hub-section hub-section-alt" id="{{ ui.method_anchor }}" aria-labelledby="method-heading"><div class="hub-container">
-  <div class="hub-section-head"><p class="hub-kicker">{{ ui.method_kicker }}</p><h2 id="method-heading">{{ ui.method_title }}</h2><p class="hub-section-lead">{{ ui.method_lead }}</p></div>
-  <div class="hub-process-summary">{% for title in ui.method_steps %}<article class="hub-process-step"><h3>{{ title }}</h3><p>{{ ui.method_details[forloop.index0] }}</p></article>{% endfor %}</div>
-  <a href="{{ '/metodologia/' | relative_url }}" class="hub-card-link">{{ ui.method_link }} →</a>
-  <section class="hub-subsection" id="{{ ui.impact_anchor }}" aria-labelledby="impact-heading">
-    <p class="hub-kicker">{{ ui.impact_kicker }}</p>
-    <h3 id="impact-heading" class="hub-subsection-title">{{ ui.impact_title }}</h3>
-    <p class="hub-subsection-lead">{{ ui.impact_lead }}</p>
-    <div class="hub-compare-grid"><div class="hub-compare-col before"><h4>{{ ui.impact_before }}</h4><ul>{% for item in ui.impact_before_list %}<li>{{ item }}</li>{% endfor %}</ul></div><div class="hub-compare-col after"><h4>{{ ui.impact_after }}</h4><ul>{% for item in ui.impact_after_list %}<li>{{ item }}</li>{% endfor %}</ul></div></div>
-    <p class="hub-impact-scale">{% if lang == 'en' %}{{ facts.budget_en }} · approximately {{ facts.students }} students · {{ facts.aid_types }} aid categories{% else %}{{ facts.budget_pt }} · cerca de {{ facts.students }} estudantes · {{ facts.aid_types }} modalidades{% endif %}</p><p class="dim">{{ ui.impact_note }}</p>
-  </section>
+<section class="hub-section" id="{{ ui.method_anchor }}" aria-labelledby="method-heading"><div class="hub-container">
+  {% include secao-cabecalho.html id="method-heading" titulo=ui.method_title subtitulo=ui.method_subtitle texto=ui.method_lead %}
+  <p class="hub-steps-intro">{{ ui.method_intro }}</p>
+  <ol class="hub-steps">
+    {% for title in ui.method_steps %}
+      <li class="hub-step">
+        <div class="hub-step-head" aria-hidden="true">
+          {% case forloop.index %}
+            {% when 1 %}{% include icone.html nome="search" class="hub-step-icon" traco="1.75" %}
+            {% when 2 %}{% include icone.html nome="code" class="hub-step-icon" traco="1.75" %}
+            {% else %}{% include icone.html nome="rocket" class="hub-step-icon" traco="1.75" %}
+          {% endcase %}
+          <span class="hub-step-num">0{{ forloop.index }}</span>
+        </div>
+        <h3>{{ title }}</h3>
+        <p>{{ ui.method_details[forloop.index0] }}</p>
+        {% if forloop.index == 2 %}
+          <p class="hub-step-loop">{% include icone.html nome="rotate-cw" class="hub-step-loop-icon" traco="1.5" %}{{ ui.method_loop }}</p>
+          <svg class="hub-step-arrow hub-step-arrow-in" viewBox="0 0 165 90" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2C20 62 78 88 156 78M148 71l8 7-8 7"/></svg>
+          <svg class="hub-step-arrow hub-step-arrow-loop" viewBox="0 0 120 106" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M66 99C114 90 122 18 76 4 42-6 14 22 9 54M3 46l6 9 7-8"/></svg>
+          <svg class="hub-step-arrow hub-step-arrow-out" viewBox="0 0 140 95" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9C64-2 120 22 126 88M119 81l7 8 7-8"/></svg>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ol>
+  <p class="hub-steps-link"><a href="{{ '/metodologia/' | relative_url }}" class="hub-card-link">{{ ui.method_link }}{% include icone.html nome="arrow-right" %}</a></p>
 </div></section>
 
-<section class="hub-section" id="equipes" aria-labelledby="teams-heading"><div class="hub-container">
-  <div class="hub-section-head"><p class="hub-kicker">{{ ui.teams_kicker }}</p><h2 id="teams-heading">{{ ui.teams_title }}</h2><p class="hub-section-lead">{{ ui.teams_lead }}</p></div>
-  <div class="hub-squads-grid">{% for project in site.data.portal.projects %}<article class="hub-squad-card"><div class="hub-squad-photo-wrap">{% assign squad = site.data.squads | where: 'code', project.code | first %}{% assign img_alt = squad.alt[lang] | default: project.public_name %}{% include imagem.html src=squad.photo alt=img_alt class="hub-squad-img" sizes="(min-width: 1100px) 273px, (min-width: 900px) 23vw, (min-width: 600px) 50vw, 100vw" %}</div><div class="hub-squad-info"><h3>{{ project.public_name }}</h3><p>{{ project.residents }} {{ ui.fellows }} · {{ facts.weekly_hours }} h/{% if lang == 'en' %}week{% else %}semana{% endif %}</p></div></article>{% endfor %}</div>
-  <p class="hub-team-cta"><a class="hub-card-link" href="{{ ui.team_page | relative_url }}">{{ ui.team_link }} →</a></p>
-  <section class="hub-subsection" id="parceiros" aria-labelledby="partners-heading">
-    <h3 id="partners-heading" class="hub-subsection-title">{{ ui.partners_title }}</h3>
-    <div class="hub-partners-grid">{% for partner in site.data.portal.partners %}<article class="hub-partner-card"><h4 class="hub-partner-name">{{ partner.name }}</h4><p>{{ partner[lang] | default: partner.detail }}</p>{% if partner.logo %}{% include imagem.html src=partner.logo alt=partner.name class="hub-partner-logo" sizes="240px" %}{% endif %}</article>{% endfor %}</div>
-  </section>
+<section class="hub-section hub-section-alt" id="equipes" aria-labelledby="teams-heading"><div class="hub-container">
+  {% include secao-cabecalho.html id="teams-heading" titulo=ui.teams_kicker subtitulo=ui.teams_title texto=ui.teams_lead %}
+  <ul class="hub-squads">
+    {% for project in site.data.portal.projects %}
+      {% assign squad = site.data.squads | where: 'code', project.code | first %}{% assign img_alt = squad.alt[lang] | default: project.public_name %}
+      <li class="hub-squad">
+        {% include imagem.html src=squad.photo alt=img_alt class="hub-squad-img" sizes="(min-width: 1200px) 210px, (min-width: 640px) 30vw, 45vw" %}
+        <h3>{{ project.public_name }}</h3>
+        <p>{{ project.residents }} {{ ui.fellows }}<br>{{ facts.weekly_hours }} h/{% if lang == 'en' %}week{% else %}semana{% endif %}</p>
+      </li>
+    {% endfor %}
+  </ul>
+  <p class="hub-squads-link"><a class="hub-card-link" href="{{ ui.team_page | relative_url }}">{{ ui.team_link }}{% include icone.html nome="arrow-right" %}</a></p>
 </div></section>
 
-<section class="hub-section hub-section-dark" id="{{ ui.collaborate_anchor }}" aria-labelledby="cooperation-heading"><div class="hub-container">
-  <div class="hub-section-head"><h2 id="cooperation-heading">{{ ui.contact_title }}</h2><p class="hub-section-lead">{{ ui.contact_lead }}</p></div>
-  <div class="hub-colabore-grid">{% for contact in site.data.portal.public_contacts %}<article class="hub-colabore-card"><h3>{{ ui.contact_labels[forloop.index0] }}</h3><p>{{ ui.contact_descriptions[forloop.index0] }}</p><a class="hub-btn hub-btn-sm hub-btn-outline" href="mailto:{{ contact.email }}?subject={{ ui.contact_subjects[forloop.index0] | uri_escape }}">{{ ui.contact_actions[forloop.index0] }}</a></article>{% endfor %}</div>
+<section class="hub-section" id="parceiros" aria-labelledby="partners-heading"><div class="hub-container">
+  {% include secao-cabecalho.html id="partners-heading" titulo=ui.partners_title subtitulo=ui.partners_subtitle %}
+  <ul class="hub-partners">
+    {% for partner in site.data.portal.partners %}
+      <li class="hub-partner">
+        {% if partner.logo %}<div class="hub-partner-logo">{% include imagem.html src=partner.logo alt="" class="hub-partner-logo-img" sizes="100px" %}</div>{% endif %}
+        <div class="hub-partner-text">
+          <h3>{{ partner.name }}</h3>
+          <p>{{ partner[lang] }}</p>
+        </div>
+      </li>
+    {% endfor %}
+  </ul>
+</div></section>
+
+<section class="hub-section hub-section-channels" id="{{ ui.collaborate_anchor }}" aria-labelledby="cooperation-heading"><div class="hub-container">
+  {% include secao-cabecalho.html id="cooperation-heading" titulo=ui.contact_title texto=ui.contact_lead %}
+  <ul class="hub-channels">
+    {% for contact in site.data.portal.public_contacts %}
+      <li class="hub-channel">
+        {% case forloop.index %}
+          {% when 1 %}{% include icone.html nome="handshake" class="hub-channel-icon" traco="1.25" %}
+          {% when 2 %}{% include icone.html nome="sprout" class="hub-channel-icon" traco="1.25" %}
+          {% else %}{% include icone.html nome="piggy-bank" class="hub-channel-icon" traco="1.25" %}
+        {% endcase %}
+        <h3>{{ ui.contact_labels[forloop.index0] }}</h3>
+        <p>{{ ui.contact_descriptions[forloop.index0] }}</p>
+        <a class="hub-btn hub-channel-btn" href="mailto:{{ contact.email }}?subject={{ ui.contact_subjects[forloop.index0] | uri_escape }}">{{ ui.contact_actions[forloop.index0] }}</a>
+      </li>
+    {% endfor %}
+  </ul>
 </div></section>

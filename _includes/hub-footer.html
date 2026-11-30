@@ -28,7 +28,7 @@
       <div class="hub-lightbox-backdrop" data-lightbox-close></div>
       <div class="hub-lightbox-dialog">
         <button type="button" class="hub-lightbox-close" data-lightbox-close aria-label="{{ ui.close_image }}">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          {% include icone.html nome="x" class="hub-lightbox-close-icon" traco="2.5" %}
         </button>
         <figure class="hub-lightbox-figure">
           <img id="hubLightboxImg" class="hub-lightbox-img" alt="">
@@ -71,9 +71,80 @@
             if (!nav.contains(event.target) && !toggle.contains(event.target)) closeMenu(false);
           });
           window.addEventListener('resize', function() {
-            if (window.matchMedia('(min-width: 1024px)').matches) closeMenu(false);
+            if (window.matchMedia('(min-width: 1200px)').matches) closeMenu(false);
           });
         }
+
+        // Header flutuante
+        var header = document.querySelector('.hub-header');
+        if (header) {
+          var headerTicking = false;
+          function updateHeader() {
+            header.classList.toggle('is-floating', window.scrollY > 8);
+            headerTicking = false;
+          }
+          window.addEventListener('scroll', function() {
+            if (headerTicking) return;
+            headerTicking = true;
+            window.requestAnimationFrame(updateHeader);
+          }, { passive: true });
+          updateHeader();
+        }
+
+        // Seletor de idioma. Captura para o Esc fechar só o seletor, sem fechar junto o menu mobile.
+        var langs = document.querySelectorAll('.hub-lang');
+        if (langs.length) {
+          document.addEventListener('keydown', function(event) {
+            if (event.key !== 'Escape') return;
+            langs.forEach(function(lang) {
+              if (!lang.open) return;
+              event.preventDefault();
+              event.stopImmediatePropagation();
+              lang.open = false;
+              lang.querySelector('summary').focus();
+            });
+          }, true);
+          document.addEventListener('click', function(event) {
+            langs.forEach(function(lang) {
+              if (lang.open && !lang.contains(event.target)) lang.open = false;
+            });
+          });
+        }
+
+        // Carrossel
+        document.querySelectorAll('[data-carousel]').forEach(function(carousel) {
+          var track = carousel.querySelector('.hub-carousel-track');
+          var slides = track.querySelectorAll('.hub-carousel-slide');
+          var prev = carousel.querySelector('.hub-carousel-prev');
+          var next = carousel.querySelector('.hub-carousel-next');
+          var dots = carousel.querySelectorAll('.hub-carousel-dot');
+          var current = 0;
+          function goTo(index) {
+            index = Math.max(0, Math.min(slides.length - 1, index));
+            track.scrollTo({ left: slides[index].offsetLeft - slides[0].offsetLeft });
+          }
+          function update() {
+            var step = slides[1].offsetLeft - slides[0].offsetLeft;
+            current = step > 0 ? Math.min(slides.length - 1, Math.round(track.scrollLeft / step)) : 0;
+            prev.disabled = current === 0;
+            next.disabled = current === slides.length - 1;
+            dots.forEach(function(dot, i) {
+              if (i === current) dot.setAttribute('aria-current', 'true');
+              else dot.removeAttribute('aria-current');
+            });
+            slides.forEach(function(slide, i) { slide.inert = i !== current; });
+          }
+          prev.addEventListener('click', function() { goTo(current - 1); });
+          next.addEventListener('click', function() { goTo(current + 1); });
+          dots.forEach(function(dot, i) { dot.addEventListener('click', function() { goTo(i); }); });
+          var ticking = false;
+          track.addEventListener('scroll', function() {
+            if (ticking) return;
+            ticking = true;
+            window.requestAnimationFrame(function() { update(); ticking = false; });
+          }, { passive: true });
+          update();
+        });
 
         // Image preview with keyboard navigation and focus return.
         var lightbox = document.getElementById('hubLightbox');

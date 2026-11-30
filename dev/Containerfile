@@ -1,0 +1,12 @@
+# Ambiente local do portal: mesmo Jekyll e plugins do GitHub Pages (gem github-pages),
+# mais webrick (jekyll serve) e nokogiri (scripts/check_site.rb).
+# Construído automaticamente por scripts/servir.sh e scripts/checar.sh na primeira execução.
+FROM docker.io/library/ruby:3.3-slim
+
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends build-essential git \
+ && rm -rf /var/lib/apt/lists/*
+
+RUN gem install --no-document github-pages webrick nokogiri
+
+WORKDIR /srv/portal

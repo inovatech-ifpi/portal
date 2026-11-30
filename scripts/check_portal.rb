@@ -65,6 +65,14 @@ projects = portal_data.fetch("projects")
 errors << "contagem de residentes diverge dos projetos" unless projects.sum { |project| project.fetch("residents") } == facts.fetch("residents")
 errors << "contagem de frentes diverge dos projetos" unless projects.length == facts.fetch("tracks")
 slugs = projects.map { |project| project.fetch("slug") }
+portal_data.fetch("impacts", []).each do |impact|
+  errors << "impacto de projeto inexistente: #{impact['project']}" unless slugs.include?(impact.fetch("project"))
+  %w[pt en].each do |lang|
+    %w[subtitle scale problem solution before after].each do |field|
+      errors << "impacto #{impact['project']} sem #{lang}.#{field}" if impact.dig(lang, field).to_s.strip.empty?
+    end
+  end
+end
 errors << "slugs duplicados nos projetos" unless slugs.uniq.length == slugs.length
 portal_data.fetch("indicators").each do |indicator|
   errors << "indicador sem fato canônico: #{indicator['fact']}" unless facts.key?(indicator.fetch("fact"))
