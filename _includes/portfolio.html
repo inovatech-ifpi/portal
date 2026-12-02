@@ -25,7 +25,7 @@
   {% assign project = site.data.portal.projects | where: 'slug', case.project | first %}
   {% assign label = project %}{% if lang == 'en' %}{% assign label = project.en %}{% endif %}
   {% assign t = case[lang] %}
-  <section class="hub-folio-case hub-folio-case--{{ case.project }}{% cycle '', ' hub-folio-case--claro' %}" id="{{ case.project }}" aria-labelledby="caso-{{ case.project }}">
+  <section class="hub-folio-case hub-folio-case--{{ case.project }}{% cycle ' hub-folio-case--claro', '' %}" id="{{ case.project }}" aria-labelledby="caso-{{ case.project }}">
     <div class="hub-container">
       <div class="hub-folio-card">
         <div class="hub-folio-card-media">
