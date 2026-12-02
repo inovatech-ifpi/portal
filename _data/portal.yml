@@ -548,7 +548,6 @@ impacts:
 # Marcadores nos textos: %residents% %stage% %stack% (do projeto), %students% %aid_types% %budget% %budget_total% (de facts), %sprint%.
 cases:
 - project: sgae
-  handover: true
   pt:
     metrics:
     - prefix: R$
@@ -558,7 +557,6 @@ cases:
       label: Alunos
     - value: '%aid_types%'
       label: Auxílios
-    stakeholder: Diretoria de Extensão / Coordenação de Assistência Estudantil · IFPI Central
     problem:
       text:
       - A assistência estudantil administra <strong>%aid_types% modalidades de auxílios financeiros</strong> regulamentados pela POLAE (Resolução 35/2021). O programa atende cerca de <strong>%students% estudantes em vulnerabilidade social</strong>, com orçamento anual de <strong>%budget_total%</strong>.
@@ -572,39 +570,20 @@ cases:
         text: compilação instantânea de remessas a partir de vínculos homologados, com histórico de aprovação, suspensão e cancelamento.
       - title: Segurança e LGPD
         text: controle rigoroso de acesso com autenticação institucional, validação de dados bancários e proteção a dados pessoais.
-    scale:
-      text: A POLAE é a política pública unificada de assistência estudantil em toda a rede do IFPI. O SGAE foi arquitetado sobre esse alicerce universal, permitindo avaliar sua replicação em outros campi do IFPI, com levantamento de particularidades locais, governança e infraestrutura adequadas.
-    tags:
-    - POLAE Resolução 35/2021
-    - Máquina de Estados Auditável
-    - Motor Anti-Acúmulo
-    - Proteção LGPD
-    - Adaptação entre Campi
-    specs:
+    info:
     - label: Demandante
-      value: Coordenação de Assistência Estudantil
-    - label: Operação
-      value: Produção Ativa · IFPI Central
-    - label: Arquitetura
-      value: '%stack%'
-    - label: Governança
-      value: Portaria 783/2026-GAB/REI/IFPI
-    stats:
-    - label: Orçamento
-      value: '%budget%'
-    - label: Estudantes
-      value: ~%students% beneficiários
-    - label: Auxílios
-      value: '%aid_types% categorias POLAE'
-    - label: Equipe
-      value: '%residents% residentes bolsistas'
+      value: Coordenação de Assistência Estudantil · IFPI Central
+    - label: Portaria
+      value: 783/2026-GAB/REI/IFPI
+    - label: Escalabilidade
+      value: A POLAE vale para toda a rede; outros campi do IFPI podem adotar o SGAE após avaliar particularidades locais e infraestrutura.
     actions:
       contacts:
       - coordination
       - technical
       subject: '[SGAE] Solicitação de Homologação / Expansão Multi-Campus'
-      primary: Solicitar Homologação / Expansão Multi-Campus →
-      secondary: Conversar sobre Governança
+      primary: Solicitar expansão em outro campus
+      secondary: Conversar sobre governança
   en:
     metrics:
     - prefix: BRL
@@ -614,7 +593,6 @@ cases:
       label: Students
     - value: '%aid_types%'
       label: Aid types
-    stakeholder: Directorate of Student Welfare · Federal Institute of Piauí (IFPI)
     problem:
       text:
       - The campus student welfare department administers <strong>%aid_types% categories of financial aid</strong> under the POLAE regulatory policy (Resolution 35/2021). The program distributes <strong>%budget_total% annually</strong> across approximately <strong>%students% student beneficiaries</strong>.
@@ -628,41 +606,21 @@ cases:
         text: monthly payroll disbursement manifests are compiled automatically from validated records, capturing approval, suspension, and rejection history.
       - title: LGPD Data Protection
         text: banking and personal data are strictly protected under Brazil's General Data Protection Law (LGPD), with role-based access control and complete audit logging.
-    scale:
-      text: POLAE is the student welfare policy across IFPI. Replication in other IFPI campuses requires assessment of local needs, institutional governance, infrastructure and potential integrations.
-    tags:
-    - POLAE Resolution 35/2021
-    - Auditable State Machine
-    - Automated Anti-Conflict Engine
-    - LGPD Data Protection
-    - Multi-Campus Federation
-    specs:
+    info:
     - label: Stakeholder
-      value: Student Welfare Directorate · IFPI
-    - label: Status
-      value: Live in Production · IFPI Central
-    - label: Core Stack
-      value: '%stack%'
-    - label: Governance
-      value: Institutional Decree 783/2026-GAB
-    stats:
-    - label: Budget
-      value: '%budget%'
-    - label: Beneficiaries
-      value: ~%students% students
-    - label: Grants
-      value: '%aid_types% POLAE categories'
-    - label: Fellow Squad
-      value: '%residents% engineering fellows'
+      value: Student Welfare Directorate · IFPI Central
+    - label: Ordinance
+      value: 783/2026-GAB/REI/IFPI
+    - label: Scalability
+      value: POLAE applies across IFPI; other campuses can adopt SGAE after assessing local needs and infrastructure.
     actions:
       contacts:
       - coordination
       - technical
       subject: '[SGAE] Multi-Campus Rollout Inquiry'
-      primary: Request Multi-Campus Rollout →
-      secondary: POLAE Regulatory Specs & Governance
+      primary: Request rollout at another campus
+      secondary: Discuss governance
 - project: conecta
-  handover: true
   pt:
     name: Conecta CATCE
     kicker: Catraka
@@ -673,7 +631,6 @@ cases:
       label: Portaria em Evolução
     - value: GOV.BR
       label: Design System Oficial
-    stakeholder: Direção-Geral do Campus Teresina Central · Apoio DTI
     problem:
       text:
       - O Campus Central já utilizava um controle proprietário em aplicação desktop nas portarias. Suas limitações de integração dificultavam conectar a gestão de acessos a outras aplicações institucionais.
@@ -687,39 +644,24 @@ cases:
         text: aplicativo móvel para famílias com vinculação segura de alunos, comunicados, atendimento e mural de avisos oficiais. As notificações de movimentação dependem da integração com a portaria, em evolução com a DTI.
       - title: Design System GOV.BR
         text: interface construída em rigorosa conformidade com os padrões oficiais de usabilidade e identidade visual do Governo Federal.
-    scale:
-      text: A segurança física das portarias e a comunicação assertiva com famílias são desafios compartilhados pela rede federal de educação.
-    tags:
-    - Design System GOV.BR Oficial
-    - Integração IoT Catracas Físicas
-    - Notificações condicionadas à integração
-    - Vínculo Seguro SUAP
-    - Trilha de Presença Auditável
-    specs:
+    info:
     - label: Demandante
-      value: Direção-Geral · IFPI Central
-    - label: Operação
-      value: Implantado · Formalização em andamento
-    - label: Arquitetura
-      value: '%stack%'
-    - label: Padrão Visual
-      value: Padrão Digital de Governo (GOV.BR)
-    stats:
-    - label: Padrão visual
-      value: Padrão Digital GOV.BR
+      value: Direção-Geral do Campus Teresina Central · Apoio DTI
     - label: Público
       value: Pais, responsáveis e alunos
-    - label: Integração
-      value: Portaria física e SUAP
-    - label: Equipe
-      value: '%residents% residentes bolsistas'
+    - label: Escalabilidade
+      value: Controle de portaria e comunicação com famílias são desafios comuns na rede federal; outros campi podem avaliar a implantação.
+    impact:
+      solution: Com o Conecta CATCE, as famílias passaram a receber comunicados oficiais e a falar com o campus por um canal digital próprio, e a gestão de acesso ganhou uma base aberta para integrar a portaria aos sistemas do IFPI.
+      before: Controle de acesso fechado e nenhum canal com as famílias
+      after: App para responsáveis e portaria pronta para integração
     actions:
       contacts:
       - coordination
       - technical
       subject: '[Conecta CATCE] Implantação no Campus'
-      primary: Avaliar Implantação no Campus →
-      secondary: Conversar sobre Integrações
+      primary: Avaliar implantação no campus
+      secondary: Conversar sobre integrações
   en:
     name: Conecta CATCE
     kicker: Catraka
@@ -730,7 +672,6 @@ cases:
       label: Turnstile Integration in Progress
     - value: GOV.BR
       label: Official Federal Standard
-    stakeholder: General Campus Directorate · IFPI Central Campus
     problem:
       text:
       - The campus already used a proprietary desktop application for access control. Its integration limitations made it difficult to connect gatehouse management to other institutional applications.
@@ -744,39 +685,24 @@ cases:
         text: mobile application for parents featuring verified student linkages, official bulletins and a direct institutional service channel. Entry/exit notifications depend on turnstile integration, which remains under development.
       - title: Design System GOV.BR
         text: complete visual and interaction compliance with the official Brazilian Federal Design System standards.
-    scale:
-      text: Access management and communication with guardians are shared challenges across federal education campuses.
-    tags:
-    - Official GOV.BR Design System
-    - Turnstile IoT Integration
-    - Movement Alerts in Development
-    - Secure SUAP Federation
-    - Tamper-Proof Access Trail
-    specs:
+    info:
     - label: Stakeholder
-      value: General Campus Directorate · IFPI
-    - label: Status
-      value: Deployed · Documentary handover in progress
-    - label: Core Stack
-      value: '%stack%'
-    - label: Visual Standard
-      value: Federal Design System (GOV.BR)
-    stats:
-    - label: Design Standard
-      value: GOV.BR Design System
+      value: General Campus Directorate · IFPI Central Campus · IT support
     - label: Audience
-      value: Parents & Students
-    - label: Integration
-      value: IoT Gates & SUAP
-    - label: Fellow Squad
-      value: '%residents% engineering fellows'
+      value: Parents, guardians and students
+    - label: Scalability
+      value: Gate control and guardian communication are shared challenges across federal campuses, which can assess deployment.
+    impact:
+      solution: With Conecta CATCE, families now receive official bulletins and reach the campus through a dedicated digital channel, and access management gained an open foundation to connect the gatehouse to IFPI systems.
+      before: Closed access control and no channel to families
+      after: Guardian app and a gatehouse ready for integration
     actions:
       contacts:
       - coordination
       - technical
       subject: '[Conecta CATCE] Campus Deployment Inquiry'
-      primary: Deploy at Your Institution →
-      secondary: Discuss Integrations
+      primary: Deploy at your institution
+      secondary: Discuss integrations
 - project: spia
   pt:
     metrics:
@@ -786,52 +712,36 @@ cases:
       label: Trilha Criptográfica LGPD
     - value: Sigilo Legal
       label: Protocolo SSP-PI
-    stakeholder: Secretaria da Segurança Pública do Estado do Piauí (SSP-PI) · via Piauí Gov Tech
     problem:
-      title: O Contexto e a Missão Institucional
+      title: O contexto e a missão institucional
       text:
       - O SPIA é o sistema estadual de monitoramento eletrônico da Segurança Pública do Piauí. O projeto Maestro atua na automação de processos de inteligência e despacho de informações de segurança.
+      - Por razões legais e estratégicas da SSP-PI, arquiteturas internas, servidores, centrais e integrantes permanecem sob estrito sigilo.
     solution:
-      title: A Contribuição da Residência
+      title: A contribuição da residência
       intro: '%residents% residentes da Residência INOVATECH atuam no desenvolvimento evolutivo da infraestrutura do Maestro, sob a supervisão técnica direta e as rígidas diretrizes de confidencialidade da Secretaria da Segurança Pública:'
       items:
       - Desenvolvimento contínuo de serviços de alta disponibilidade e auditoria.
       - Integração segura com as bases operacionais sob rigoroso controle de autorização e conformidade com a LGPD.
       - Trilhas ininterruptas de auditoria operacional para garantia de transparência na atuação policial.
-    scale:
-      title: Rigor Formativo e Sigilo Legal
-      text: Os residentes vivenciam o desenvolvimento de software sob requisitos de criticidade real, onde a consistência dos dados é questão de segurança pública. Por razões legais e estratégicas da SSP-PI, arquiteturas internas, servidores, centrais e integrantes permanecem sob estrito sigilo.
-    tags:
-    - Segurança Pública Estadual
-    - Monitoramento Inteligente
-    - Trilha de Auditoria Imutável
-    - Autorização e LGPD Estritas
-    - Microsserviços de Alta Vazão
-    specs:
+    info:
     - label: Demandante
-      value: Secretaria de Segurança Pública (SSP-PI)
+      value: Secretaria da Segurança Pública do Piauí (SSP-PI) · via Piauí Gov Tech
     - label: Operação
-      value: Operação Assistida em Infraestrutura SSP-PI
-    - label: Arquitetura
-      value: '%stack%'
+      value: Operação assistida na infraestrutura da SSP-PI
     - label: Conformidade
-      value: Sigilo de Segurança Pública & LGPD
-    stats:
-    - label: Infraestrutura
-      value: Secretaria de Segurança Pública
-    - label: Regulamento
-      value: Sigilo de Segurança Pública
-    - label: Critério
-      value: Confiabilidade e auditoria
-    - label: Equipe
-      value: '%residents% residentes bolsistas'
+      value: Sigilo de segurança pública e LGPD
+    impact:
+      solution: Os residentes contribuem para serviços estaduais de segurança pública com requisitos reais de disponibilidade e auditoria, sob supervisão técnica da SSP-PI.
+      before: Formação restrita a projetos sem requisitos críticos
+      after: Desenvolvimento sob supervisão estadual, com auditoria e LGPD
     actions:
       contacts:
       - state
       - coordination
       subject: '[SPIA Maestro] Cooperação Institucional em GovTech'
-      primary: Cooperação Institucional em GovTech →
-      secondary: Conversar sobre Cooperação
+      primary: Cooperação institucional em GovTech
+      secondary: Conversar sobre cooperação
   en:
     metrics:
     - value: Availability
@@ -840,54 +750,37 @@ cases:
       label: Cryptographic LGPD Trail
     - value: State Clearance
       label: Public Safety Secrecy
-    stakeholder: State Department of Public Safety (SSP-PI) · via Piauí Gov Tech
     problem:
-      title: The Mission-Critical Context
+      title: The mission-critical context
       text:
       - SPIA is the State of Piauí's statewide electronic surveillance and smart license plate recognition network. The Maestro initiative focuses on automating intelligence flows and high-consequence data dispatching.
+      - Due to state legal and strategic security mandates, internal architectures, servers, and personnel rosters remain strictly classified.
     solution:
-      title: Fellow Contributions
+      title: The fellows' contribution
       intro: '%residents% INOVATECH fellows develop high-throughput backend services under state engineering supervision and strict confidentiality protocols:'
       items:
       - Continuous development of high-availability backend microservices.
       - Secure integration with state police intelligence datasets under rigorous role-based authorization and LGPD compliance.
       - Comprehensive operational audit trails guaranteeing algorithmic and institutional transparency.
-    scale:
-      title: High-Consequence Engineering & Legal Confidentiality
-      text: Fellows experience software engineering under mission-critical conditions where data accuracy is paramount. Due to state legal and strategic security mandates, internal architectures, servers, and personnel rosters remain strictly classified.
-    tags:
-    - State Public Safety Network
-    - Automated Computer Vision Intel
-    - Immutable Audit Trail
-    - Strict Role-Based Security & LGPD
-    - High-Throughput Microservices
-    specs:
+    info:
     - label: Stakeholder
-      value: State Department of Public Safety (SSP-PI)
+      value: State Department of Public Safety (SSP-PI) · via Piauí Gov Tech
     - label: Status
-      value: Assisted Operation in Police Cloud
-    - label: Architecture
-      value: Mission-Critical Microservices · Event-Driven
-    - label: Standard
-      value: Legal Classification & LGPD Privacy Standard
-    stats:
-    - label: Environment
-      value: State Police Infrastructure
-    - label: Policy
-      value: State Confidentiality Statute
-    - label: Standard
-      value: High-consequence data consistency
-    - label: Fellow Squad
-      value: '%residents% engineering fellows'
+      value: Assisted operation on SSP-PI infrastructure
+    - label: Compliance
+      value: Public safety confidentiality and LGPD
+    impact:
+      solution: Fellows contribute to state public safety services with real availability and audit requirements, under SSP-PI technical supervision.
+      before: Training limited to non-critical projects
+      after: Development under state supervision, with auditing and LGPD
     actions:
       contacts:
       - state
       - coordination
       subject: '[SPIA Maestro] GovTech Cooperation Inquiry'
-      primary: Institutional GovTech Partnership →
-      secondary: Governance & Security Protocols
+      primary: Institutional GovTech partnership
+      secondary: Discuss cooperation
 - project: flix
-  handover: true
   pt:
     metrics:
     - value: Multi-Campus
@@ -896,7 +789,6 @@ cases:
       label: Autonomia para Gestores
     - value: Low-Bandwidth
       label: Otimizado para Mobile
-    stakeholder: Reitoria do IFPI · Validação com Reitoria e Comunicação Social
     problem:
       text:
       - O Instituto Federal produz um volume expressivo de projetos de pesquisa, extensões comunitárias, aulas abertas e iniciativas institucionais. Contudo, essa produção ficava dispersa em diferentes canais de redes sociais, diretórios de arquivos e sistemas acadêmicos fechados.
@@ -910,39 +802,24 @@ cases:
         text: interface simplificada para servidores e coordenadores organizarem playlists, tags e visibilidade pública com autonomia no cadastro de conteúdos.
       - title: Acessibilidade e Desempenho
         text: layout otimizado para conexões variáveis e navegação acessível em smartphones e computadores públicos.
-    scale:
-      text: 'O catálogo foi concebido para integração de toda a rede: cada campus do Instituto Federal pode gerenciar sua própria série de cursos e pesquisas dentro de um repositório federado.'
-    tags:
-    - Catálogo Streaming Sob Demanda
-    - Gestão de Conteúdo para Servidores
-    - Trilhos Temáticos & Séries
-    - Otimização Low-Bandwidth
-    - Repositório Federado
-    specs:
+    info:
     - label: Demandante
-      value: Reitoria & Comunicação Social
-    - label: Operação
-      value: Produção Ativa · IFPI
-    - label: Arquitetura
-      value: '%stack%'
-    - label: Audiência
-      value: Comunidade Acadêmica e Sociedade
-    stats:
+      value: Reitoria do IFPI · Comunicação Social
     - label: Público
-      value: Comunidade acadêmica e externa
-    - label: Escopo
-      value: Toda a rede IFPI
-    - label: Formato
-      value: Catálogo streaming sob demanda
-    - label: Equipe
-      value: '%residents% residentes bolsistas'
+      value: Comunidade acadêmica e sociedade
+    - label: Escalabilidade
+      value: Cada campus pode gerir sua própria série de cursos e pesquisas no mesmo catálogo, com governança editorial definida.
+    impact:
+      solution: Com o Projeto Flix, cursos, projetos e conteúdos do IFPI ganharam uma porta de entrada única, com cadastro feito pelos próprios gestores.
+      before: Conteúdo espalhado em redes sociais e sistemas fechados
+      after: Catálogo único, navegável por campus e área
     actions:
       contacts:
       - coordination
       - technical
       subject: '[IFPI Flix] Interesse em Demonstração e Federação'
-      primary: Solicitar Demonstração do Catálogo →
-      secondary: Conversar sobre Expansão
+      primary: Solicitar demonstração do catálogo
+      secondary: Conversar sobre expansão
   en:
     metrics:
     - value: Multi-Campus
@@ -951,7 +828,6 @@ cases:
       label: Direct Faculty Curation
     - value: Low-Bandwidth
       label: Optimized for Mobile
-    stakeholder: Office of the University President (Reitoria), IFPI
     problem:
       text:
       - Public vocational and higher-education institutions generate extraordinary educational, scientific, and cultural media assets. However, this content remains scattered across disparate social media accounts, internal file servers, and administrative portals.
@@ -965,68 +841,61 @@ cases:
         text: enables department managers to curate playlists, tag video assets, and configure public visibility with autonomy in content registration.
       - title: Low-Bandwidth Optimization
         text: responsive streaming performance tailored for rural and low-connectivity mobile networks.
-    scale:
-      text: The catalog was designed for IFPI’s network. Expansion requires editorial governance, infrastructure and alignment with existing platforms.
-    tags:
-    - On-Demand Educational Streaming
-    - Content Management for Staff
-    - Curated Series & Micro-Courses
-    - Low-Bandwidth Encoding
-    - Federated Repository
-    specs:
+    info:
     - label: Stakeholder
-      value: President's Office & Media · IFPI
-    - label: Status
-      value: Live in Production · Scope Validated
-    - label: Core Stack
-      value: '%stack%'
+      value: IFPI President's Office · Media
     - label: Audience
-      value: Academic Community & Society
-    stats:
-    - label: Audience
-      value: Public & Academic
-    - label: Scope
-      value: Federal Network-wide
-    - label: Format
-      value: On-demand streaming
-    - label: Fellow Squad
-      value: '%residents% engineering fellows'
+      value: Academic community and society
+    - label: Scalability
+      value: Each campus can manage its own series of courses and research in the same catalog, with defined editorial governance.
+    impact:
+      solution: With Projeto Flix, IFPI courses, projects and content gained a single entry point, curated by the managers themselves.
+      before: Content scattered across social media and closed systems
+      after: A single catalog, browsable by campus and field
     actions:
       contacts:
       - coordination
       - technical
       subject: '[IFPI Flix] Catalog Demo Inquiry'
-      primary: Request a Platform Demo →
-      secondary: Discuss Expansion
+      primary: Request a platform demo
+      secondary: Discuss expansion
 - project: caderneta-tea
   pt:
-    stakeholder: ETIPI · via Piauí Gov Tech
     problem:
-      title: O Desafio
+      title: O desafio
       text:
       - Apoiar a jornada de cuidado de crianças com Transtorno do Espectro Autista, do rastreio estruturado ao acompanhamento longitudinal, conectando Família, Escola e Equipe de Saúde num único registro. A tecnologia é apoio à decisão e à assistência, não mecanismo de diagnóstico.
     solution:
-      title: A Contribuição da Residência
+      title: A contribuição da residência
       intro: '%residents% residentes do INOVATECH desenvolvem o produto a partir do protótipo idealizado por estudantes de medicina, em fase inicial (Sprint 0): preparação do ambiente técnico, modelo de dados com dados sintéticos e levantamento de campo na rede de atendimento.'
-    stats:
+    info:
+    - label: Demandante
+      value: ETIPI · via Piauí Gov Tech
     - label: Estágio
       value: Sprint 0 · protótipo com dados fictícios
-    - label: Equipe
-      value: '%residents% residentes bolsistas'
+    impact:
+      title: O impacto esperado
+      solution: A proposta é reunir Família, Escola e Equipe de Saúde em um único registro do desenvolvimento da criança. O produto está em fase inicial e o impacto ainda não foi medido.
+      before: Informações do cuidado dispersas entre família, escola e saúde
+      after: Registro único e longitudinal de apoio ao cuidado
   en:
-    stakeholder: ETIPI · via Piauí Gov Tech
     problem:
-      title: The Challenge
+      title: The challenge
       text:
       - Support the care journey of children with Autism Spectrum Disorder, from structured screening to longitudinal follow-up, connecting families, schools and healthcare teams in a single record. The technology supports care and decision-making; it does not diagnose.
     solution:
-      title: The Fellowship Contribution
+      title: The fellowship contribution
       intro: '%residents% INOVATECH fellows are building the product from a prototype designed by medical students. The work is at an early stage (Sprint 0): technical setup, a data model with synthetic data, and field research within the care network.'
-    stats:
+    info:
+    - label: Stakeholder
+      value: ETIPI · via Piauí Gov Tech
     - label: Stage
       value: Sprint 0 · prototype with fictitious data
-    - label: Squad
-      value: '%residents% engineering fellows'
+    impact:
+      title: The expected impact
+      solution: The goal is to bring families, schools and healthcare teams into a single record of the child's development. The product is at an early stage and its impact has not been measured yet.
+      before: Care information scattered across family, school and health
+      after: A single longitudinal record that supports care
 facts:
   projects: 7  # 4 sistemas no IFPI (SGAE, Flix, Conecta CATCE, Catraka) + 3 frentes estaduais (SPIA Maestro, Caderneta TEA, Plataforma Estadual de IA); mesma contagem do pitch à ETIPI (01/12/2026)
   residents: 15

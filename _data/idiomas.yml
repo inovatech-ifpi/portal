@@ -112,11 +112,12 @@ pt:
   carousel_of: de
   portfolio_title: Soluções para desafios públicos reais
   portfolio_tracks: Frentes
-  portfolio_stakeholder: "Demandante Institucional:"
-  portfolio_problem: O Gargalo Público
-  portfolio_solution: A Solução de Engenharia
-  portfolio_scale: Escalabilidade em Rede
-  portfolio_specs: Ficha Técnica & Arquitetura
+  portfolio_problem: O problema
+  portfolio_solution: A solução
+  portfolio_impact: O impacto
+  portfolio_info: Informações
+  portfolio_details: Ver solução e ficha técnica
+  portfolio_specs: Ficha técnica
   portfolio_cta_anchor: proximo-ciclo
   portfolio_cta_kicker: Oportunidades & Expansão
   portfolio_cta_title: Como cooperar com o INOVATECH
@@ -240,11 +241,12 @@ en:
   carousel_of: of
   portfolio_title: Solutions for real public challenges
   portfolio_tracks: State tracks
-  portfolio_stakeholder: "Institutional Stakeholder:"
-  portfolio_problem: The Public Sector Bottleneck
-  portfolio_solution: The Engineered Solution
-  portfolio_scale: Scalability Beyond Campus
-  portfolio_specs: Technical Specifications & Architecture
+  portfolio_problem: The problem
+  portfolio_solution: The solution
+  portfolio_impact: The impact
+  portfolio_info: Details
+  portfolio_details: See solution and tech details
+  portfolio_specs: Tech stack
   portfolio_cta_anchor: engagement
   portfolio_cta_kicker: Global Engagement Models
   portfolio_cta_title: Collaborate with INOVATECH

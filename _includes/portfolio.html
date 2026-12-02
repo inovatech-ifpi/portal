@@ -25,9 +25,9 @@
   {% assign project = site.data.portal.projects | where: 'slug', case.project | first %}
   {% assign label = project %}{% if lang == 'en' %}{% assign label = project.en %}{% endif %}
   {% assign t = case[lang] %}
-  <section class="hub-folio-case{% cycle '', ' hub-folio-case--claro' %}" id="{{ case.project }}" aria-labelledby="caso-{{ case.project }}">
+  <section class="hub-folio-case hub-folio-case--{{ case.project }}{% cycle '', ' hub-folio-case--claro' %}" id="{{ case.project }}" aria-labelledby="caso-{{ case.project }}">
     <div class="hub-container">
-      <div class="hub-folio-card hub-folio-card--{{ case.project }}">
+      <div class="hub-folio-card">
         <div class="hub-folio-card-media">
           {% assign img_alt = project.image_alt[lang] %}
           <button type="button" class="hub-lightbox-trigger hub-folio-card-zoom" data-lightbox-src="{{ project.image | relative_url }}" aria-label="{{ ui.image_hint }}: {{ img_alt }}">
@@ -53,63 +53,61 @@
         </div>
       </div>
 
-      <div class="hub-case-card">
-        <p class="hub-case-demandante mono"><strong>{{ ui.portfolio_stakeholder }}</strong> {{ t.stakeholder }}</p>
-        {% if case.handover %}<p class="dim">{{ project.handover[lang] }} · {{ facts.checked_at }}</p>{% endif %}
-        <div class="hub-case-text">
-          <div class="hub-case-block">
-            <h3>{{ t.problem.title | default: ui.portfolio_problem }}</h3>
-            {% for paragraph in t.problem.text %}<p>{% include portfolio-texto.html t=paragraph %}</p>{% endfor %}
-          </div>
-
-          <div class="hub-case-block">
-            <h3>{{ t.solution.title | default: ui.portfolio_solution }}</h3>
-            <p>{% include portfolio-texto.html t=t.solution.intro %}</p>
-            {% if t.solution.items %}
-              <ul>
-                {% for item in t.solution.items %}<li>{% if item.title %}<strong>{{ item.title }}:</strong> {{ item.text }}{% else %}{{ item }}{% endif %}</li>{% endfor %}
-              </ul>
-            {% endif %}
-          </div>
-
-          {% if t.scale %}
-            <div class="hub-case-block">
-              <h3>{{ t.scale.title | default: ui.portfolio_scale }}</h3>
-              <p>{{ t.scale.text }}</p>
-            </div>
-          {% endif %}
-
-          {% if t.tags %}
-            <div class="hub-rule-pills">
-              {% for tag in t.tags %}<span class="hub-rule-pill"><span class="pill-dot" aria-hidden="true"></span> {{ tag }}</span>{% endfor %}
-            </div>
-          {% endif %}
-
-          {% if t.specs %}
-            <div class="hub-tech-specs">
-              <div class="hub-tech-specs-title mono">{{ ui.portfolio_specs }}</div>
-              <div class="hub-tech-specs-grid">
-                {% for spec in t.specs %}
-                  <div class="hub-spec-item">
-                    <span class="hub-spec-label">{{ spec.label }}</span>
-                    <span class="hub-spec-value">{% include portfolio-texto.html t=spec.value %}</span>
-                  </div>
-                {% endfor %}
-              </div>
-            </div>
-          {% endif %}
-
-          <div class="hub-case-card-stats mono">
-            {% for stat in t.stats %}<div><span>{{ stat.label }}:</span> {% include portfolio-texto.html t=stat.value %}</div>{% endfor %}
-          </div>
+      {% assign home_impact = site.data.portal.impacts | where: 'project', case.project | first %}
+      {% assign impact = t.impact | default: home_impact[lang] %}
+      <div class="hub-folio-body">
+        <div class="hub-folio-block">
+          <h3>{{ t.problem.title | default: ui.portfolio_problem }}</h3>
+          {% for paragraph in t.problem.text %}<p>{% include portfolio-texto.html t=paragraph %}</p>{% endfor %}
         </div>
+
+        {% if impact %}
+          <div class="hub-folio-block hub-folio-block--split">
+            <div>
+              <h3>{{ impact.title | default: ui.portfolio_impact }}</h3>
+              <p>{{ impact.solution }}</p>
+            </div>
+            <div class="hub-impact-flow hub-folio-flow">
+              <p class="hub-impact-before">{{ impact.before }}</p>
+              <svg class="hub-impact-arrow" width="16" height="32" viewBox="0 0 16 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v27M2 23l6 6 6-6"/></svg>
+              <p class="hub-impact-after">{{ impact.after }}</p>
+            </div>
+          </div>
+        {% endif %}
+
+        <details class="hub-folio-details">
+          <summary>{% include icone.html nome="chevron-right" class="hub-folio-details-icon" %}{{ ui.portfolio_details }}</summary>
+          <div class="hub-folio-block hub-folio-block--split">
+            <div>
+              <h3>{{ t.solution.title | default: ui.portfolio_solution }}</h3>
+              <p>{% include portfolio-texto.html t=t.solution.intro %}</p>
+              {% if t.solution.items %}
+                <ul>
+                  {% for item in t.solution.items %}<li>{% if item.title %}<strong>{{ item.title }}:</strong> {{ item.text }}{% else %}{{ item }}{% endif %}</li>{% endfor %}
+                </ul>
+              {% endif %}
+            </div>
+
+            <aside class="hub-folio-info" aria-label="{{ ui.portfolio_info }} · {{ project.public_name }}">
+              <h4>{{ ui.portfolio_info }}</h4>
+              <dl>
+                {% for item in t.info %}<div><dt>{{ item.label }}</dt><dd>{% include portfolio-texto.html t=item.value %}</dd></div>{% endfor %}
+              </dl>
+              <h4>{{ ui.portfolio_specs }}</h4>
+              <ul class="hub-folio-stack">
+                {% assign stack = project.stack | split: ' · ' %}
+                {% for item in stack %}<li>{{ item }}</li>{% endfor %}
+              </ul>
+            </aside>
+          </div>
+        </details>
 
         {% if t.actions %}
           {% assign emails = '' | split: '' %}
           {% for id in t.actions.contacts %}{% assign contact = site.data.portal.public_contacts | where: 'id', id | first %}{% assign emails = emails | push: contact.email %}{% endfor %}
-          <div class="hub-case-actions">
-            <a href="mailto:{{ emails | join: ',' }}?subject={{ t.actions.subject | uri_escape }}" class="hub-case-action-btn primary mono"><span>{{ t.actions.primary }}</span></a>
-            <a href="#{{ ui.portfolio_cta_anchor }}" class="hub-case-action-btn secondary mono"><span>{{ t.actions.secondary }}</span></a>
+          <div class="hub-folio-actions">
+            <a href="mailto:{{ emails | join: ',' }}?subject={{ t.actions.subject | uri_escape }}" class="hub-folio-action">{{ t.actions.primary }}</a>
+            <a href="#{{ ui.portfolio_cta_anchor }}" class="hub-folio-action">{{ t.actions.secondary }}</a>
           </div>
         {% endif %}
       </div>

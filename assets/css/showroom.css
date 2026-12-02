@@ -136,11 +136,11 @@
   color: var(--on-card);
 }
 
-.hub-folio-card--sgae { --card: var(--surface-sgae); --on-card: var(--on-surface-sgae); --card-container: var(--surface-sgae-container); --on-card-container: var(--on-surface-sgae-container); }
-.hub-folio-card--conecta { --card: var(--surface-conecta); --on-card: var(--on-surface-conecta); --card-container: var(--surface-conecta-container); --on-card-container: var(--on-surface-conecta-container); }
-.hub-folio-card--spia { --card: var(--surface-spia); --on-card: var(--on-surface-spia); --card-container: var(--surface-spia-container); --on-card-container: var(--on-surface-spia-container); }
-.hub-folio-card--flix { --card: var(--surface-flix); --on-card: var(--on-surface-flix); --card-container: var(--surface-flix-container); --on-card-container: var(--on-surface-flix-container); }
-.hub-folio-card--caderneta-tea { --card: var(--surface-caderneta-tea); --on-card: var(--on-surface-caderneta-tea); --card-container: var(--surface-caderneta-tea-container); --on-card-container: var(--on-surface-caderneta-tea-container); }
+.hub-folio-case--sgae { --card: var(--surface-sgae); --on-card: var(--on-surface-sgae); --card-container: var(--surface-sgae-container); --on-card-container: var(--on-surface-sgae-container); --card-high: var(--surface-sgae-high); --card-outline: var(--outline-sgae); }
+.hub-folio-case--conecta { --card: var(--surface-conecta); --on-card: var(--on-surface-conecta); --card-container: var(--surface-conecta-container); --on-card-container: var(--on-surface-conecta-container); --card-high: var(--surface-conecta-high); --card-outline: var(--outline-conecta); }
+.hub-folio-case--spia { --card: var(--surface-spia); --on-card: var(--on-surface-spia); --card-container: var(--surface-spia-container); --on-card-container: var(--on-surface-spia-container); --card-high: var(--surface-spia-high); --card-outline: var(--outline-spia); }
+.hub-folio-case--flix { --card: var(--surface-flix); --on-card: var(--on-surface-flix); --card-container: var(--surface-flix-container); --on-card-container: var(--on-surface-flix-container); --card-high: var(--surface-flix-high); --card-outline: var(--outline-flix); }
+.hub-folio-case--caderneta-tea { --card: var(--surface-caderneta-tea); --on-card: var(--on-surface-caderneta-tea); --card-container: var(--surface-caderneta-tea-container); --on-card-container: var(--on-surface-caderneta-tea-container); --card-high: var(--surface-caderneta-tea-high); --card-outline: var(--outline-caderneta-tea); }
 
 .hub-folio-card-media {
   position: relative;
@@ -272,13 +272,127 @@
   line-height: 1.3;
 }
 
-.hub-folio-case .hub-case-card { margin: 32px 0 0; }
+/* Corpo do caso: problema e impacto abertos; solução e Informações no "Ver detalhes"; ações abaixo */
+.hub-folio-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  max-width: 64rem;
+  margin: 2.5rem auto 0;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.hub-folio-block--split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 20rem;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.hub-folio-block h3 {
+  margin: 0 0 0.5rem;
+  font-family: var(--fonte-titulo);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.hub-folio-body p { margin: 0; }
+.hub-folio-body p + p { margin-top: 1rem; }
+.hub-folio-block ul:not(.hub-folio-stack) { margin: 0.5rem 0 0; padding-left: 1.5rem; }
+
+.hub-folio-details { border-top: 1px solid var(--linha); }
+
+.hub-folio-details summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 1rem 0 0;
+  color: var(--card);
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.hub-folio-details summary::-webkit-details-marker { display: none; }
+.hub-folio-details summary:hover { text-decoration: underline; }
+.hub-folio-details summary:focus-visible { outline: 3px solid var(--card); outline-offset: 2px; border-radius: 0.25rem; }
+.hub-folio-details-icon { width: 1.125rem; height: 1.125rem; transition: transform 0.2s ease; }
+.hub-folio-details[open] .hub-folio-details-icon { transform: rotate(90deg); }
+.hub-folio-details[open] > summary { margin-bottom: 1.5rem; }
+
+.hub-folio-info {
+  padding: 1.25rem;
+  border: 1px solid var(--card);
+  border-radius: 0.5rem;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+}
+
+.hub-folio-info h4 {
+  margin: 0 0 0.625rem;
+  color: var(--card);
+  font-size: 1rem;
+}
+
+.hub-folio-info dl {
+  display: grid;
+  gap: 0.625rem;
+  margin: 0 0 1rem;
+}
+
+.hub-folio-info dt { color: var(--texto); font-size: 0.875rem; font-weight: 600; }
+.hub-folio-info dd { margin: 0; }
+
+.hub-folio-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hub-folio-stack li {
+  padding: 0.125rem 0.625rem;
+  border: 1px solid var(--card);
+  border-radius: 999px;
+  color: var(--card);
+  font-size: 0.8125rem;
+}
+
+.hub-folio-flow { align-self: center; }
+.hub-folio-flow p { max-width: 17.5rem; }
+
+.hub-folio-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.hub-folio-action {
+  padding: 0.625rem 1rem;
+  background: var(--card);
+  border-radius: 0.25rem;
+  color: var(--on-card);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.hub-folio-action:hover { background: var(--card-container); color: var(--on-card-container); }
+.hub-folio-action:focus-visible { outline: 3px solid var(--card); outline-offset: 2px; }
 
 @media (max-width: 1023px) {
   .hub-folio-case { padding: 64px 0; }
   .hub-folio-card { grid-template-columns: 1fr; min-height: 0; }
   .hub-folio-card-media { min-height: 280px; }
   .hub-folio-card-body { padding: 0 4px 4px; }
+  .hub-folio-block--split { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 640px) {
@@ -289,6 +403,8 @@
   .hub-folio-card-metric { min-width: 0; flex: 1 1 auto; padding: 8px 12px; }
   .hub-folio-card-metric dd { font-size: 13px; }
   .hub-folio-card-metric dt { font-size: 14px; }
+  .hub-folio-body { gap: 1.5rem; margin-top: 1.5rem; font-size: 1rem; }
+  .hub-folio-block h3 { font-size: 1.25rem; }
 }
 
 .hub-showroom-body {
