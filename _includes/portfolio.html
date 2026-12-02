@@ -111,7 +111,7 @@
           {% for id in t.actions.contacts %}{% assign contact = site.data.portal.public_contacts | where: 'id', id | first %}{% assign emails = emails | push: contact.email %}{% endfor %}
           <div class="hub-folio-actions">
             <a href="mailto:{{ emails | join: ',' }}?subject={{ t.actions.subject | uri_escape }}" class="hub-folio-action">{{ t.actions.primary }}</a>
-            <a href="#{{ ui.portfolio_cta_anchor }}" class="hub-folio-action">{{ t.actions.secondary }}</a>
+            <a href="#{{ ui.collaborate_anchor }}" class="hub-folio-action">{{ t.actions.secondary }}</a>
           </div>
         {% endif %}
       </div>
@@ -119,22 +119,4 @@
   </section>
 {% endfor %}
 
-<div class="hub-container hub-container--showroom hub-showroom-body">
-  <section class="hub-showroom-cta-box" id="{{ ui.portfolio_cta_anchor }}">
-    <div class="hub-showroom-cta-head">
-      <p class="hub-kicker">{{ ui.portfolio_cta_kicker }}</p>
-      <h2>{{ ui.portfolio_cta_title }}</h2>
-      <p class="hub-section-lead">{{ ui.portfolio_cta_lead }}</p>
-    </div>
-    <div class="hub-colabore-grid" style="margin-top: 32px;">
-      {% for card in ui.portfolio_cta_cards %}
-        <div class="hub-colabore-card hub-colabore-card--light">
-          <div class="hub-colabore-num mono">0{{ forloop.index }}</div>
-          <h3>{{ card.title }}</h3>
-          <p>{{ card.text }}</p>
-        </div>
-      {% endfor %}
-    </div>
-    <div class="hub-showroom-contacts">{% include contatos.html %}</div>
-  </section>
-</div>
+{% include canais.html %}

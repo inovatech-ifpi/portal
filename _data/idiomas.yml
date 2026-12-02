@@ -118,17 +118,6 @@ pt:
   portfolio_info: Informações
   portfolio_details: Ver solução e ficha técnica
   portfolio_specs: Ficha técnica
-  portfolio_cta_anchor: proximo-ciclo
-  portfolio_cta_kicker: Oportunidades & Expansão
-  portfolio_cta_title: Como cooperar com o INOVATECH
-  portfolio_cta_lead: "A primeira fase comprovou o método, a velocidade e o rigor técnico das entregas. O ciclo atual abre oportunidades para três modalidades de engajamento institucional:"
-  portfolio_cta_cards:
-  - title: Apresentar Demanda Institucional
-    text: Órgão público aporta um desafio real, acesso a usuários-chave e ponto focal técnico. A proposta passa por avaliação de escopo, capacidade e formalização institucional antes da mobilização de residentes e instrutores.
-  - title: Apoiar Continuidade e Escala
-    text: Parcerias para operação assistida e ampliação de impacto das soluções implantadas (SGAE, Flix, Conecta), com mensuração de resultados reais em produção em outros campi e órgãos.
-  - title: Financiar Nova Turma
-    text: "Replicação do programa de residência para novas secretarias e pastas de governo: diagnóstico de competências, formação orientada a produtos prioritários e entregas auditáveis."
 en:
   home: "/en/"
   portfolio: "/en/portfolio/"
@@ -247,14 +236,3 @@ en:
   portfolio_info: Details
   portfolio_details: See solution and tech details
   portfolio_specs: Tech stack
-  portfolio_cta_anchor: engagement
-  portfolio_cta_kicker: Global Engagement Models
-  portfolio_cta_title: Collaborate with INOVATECH
-  portfolio_cta_lead: "Phase 1 proved that the public residency model builds real, production-ready software on schedule and within budget. We invite international and institutional partners to engage across three tracks:"
-  portfolio_cta_cards:
-  - title: Institutional Challenge Sponsor
-    text: Bring a public sector challenge, users and a focal point. Scope, capacity and institutional agreements are assessed before mobilising fellows and instructors.
-  - title: Assisted Operations Partner
-    text: Provide infrastructure, cloud credits, or operational support to scale SGAE, Flix, or Conecta across federal networks, state agencies, and municipal governments.
-  - title: Fund a Fellowship Cohort
-    text: Support new engineering fellowships through institutional coordination, applied learning and documented project milestones.
