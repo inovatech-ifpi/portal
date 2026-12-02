@@ -76,7 +76,7 @@
   display: flex;
   align-items: center;
   gap: 16px;
-  background: #ffffff;
+  background: var(--superficie);
   border: 1px solid var(--linha);
   border-radius: 8px;
   padding: 12px 20px;
@@ -92,14 +92,14 @@
 }
 
 .hub-showroom-nav a {
-  color: var(--azul-escuro);
+  color: var(--link-cor);
   text-decoration: none;
   white-space: nowrap;
   font-weight: 600;
 }
 
 .hub-showroom-nav a:hover {
-  color: var(--azul);
+  color: var(--link-hover);
   text-decoration: underline;
 }
 
@@ -111,21 +111,21 @@
 /* Base do Card de Produto */
 .hub-case-card {
   position: relative;
-  background: #ffffff;
+  background: var(--superficie);
   border: 1px solid var(--linha);
   border-radius: 16px;
   padding: 40px;
   margin-bottom: 56px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 4px 20px rgba(8, 15, 38, 0.08);
   transition: box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
 .hub-case-card:hover {
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.07);
+  box-shadow: 0 8px 30px rgba(8, 15, 38, 0.14);
 }
 
 .hub-case-card-restricted {
-  border-left: 5px solid var(--azul);
+  border-left: 5px solid var(--link-cor);
 }
 
 .hub-case-card-head {
@@ -144,29 +144,29 @@
 
 .badge-code {
   background: var(--azul-claro);
-  color: var(--azul-escuro);
+  color: var(--texto);
   padding: 3px 10px;
   border-radius: 99px;
   letter-spacing: 0.04em;
-  border: 1px solid rgba(22, 36, 89, 0.12);
+  border: 1px solid var(--linha-forte);
 }
 
 .badge-status {
   background: var(--azul-claro);
-  color: var(--azul);
+  color: var(--link-cor);
   padding: 3px 10px;
   border-radius: 99px;
   letter-spacing: 0.04em;
-  border: 1px solid rgba(38, 57, 130, 0.15);
+  border: 1px solid var(--linha-forte);
 }
 
 .badge-status-restricted {
-  background: #fef3c7;
-  color: #92400e;
+  background: var(--alerta-claro);
+  color: var(--alerta);
   padding: 3px 10px;
   border-radius: 99px;
   letter-spacing: 0.04em;
-  border: 1px solid rgba(180, 83, 9, 0.2);
+  border: 1px solid color-mix(in srgb, var(--alerta) 35%, transparent);
 }
 
 .hub-case-card-head h2 {
@@ -181,7 +181,7 @@
 
 .hub-case-demandante {
   font-size: 13.5px;
-  color: #4b5563;
+  color: var(--texto-3);
   margin-bottom: 24px;
   border-bottom: 1px solid var(--linha);
   padding-bottom: 16px;
@@ -225,7 +225,7 @@
 .hub-case-block p {
   font-size: 16px;
   line-height: 1.68;
-  color: #334155;
+  color: var(--texto-2);
   margin: 0 0 12px;
 }
 
@@ -234,7 +234,7 @@
   padding-left: 20px;
   font-size: 15.5px;
   line-height: 1.68;
-  color: #334155;
+  color: var(--texto-2);
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -247,11 +247,11 @@
 .hub-case-block code {
   font-family: var(--fonte-mono);
   font-size: 0.88em;
-  background: #f1f5f9;
-  color: #0f172a;
+  background: var(--papel);
+  color: var(--texto);
   padding: 2px 6px;
   border-radius: 4px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--linha);
 }
 
 /* Ribbon de Métricas do Produto */
@@ -259,7 +259,7 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
   gap: 12px;
-  background: #f8fafc;
+  background: var(--papel);
   border: 1px solid var(--linha);
   border-radius: 10px;
   padding: 14px 18px;
@@ -276,7 +276,7 @@
   font-family: var(--fonte-mono);
   font-size: 18px;
   font-weight: 700;
-  color: var(--azul-escuro);
+  color: var(--link-cor);
 }
 
 .hub-metric-lbl {
@@ -943,28 +943,28 @@
 }
 
 .hub-case-action-btn.primary {
-  background: var(--azul-escuro);
-  color: #ffffff;
-  border: 1px solid var(--azul-escuro);
+  background: var(--cta-bg);
+  color: var(--cta-fg);
+  border: 1px solid var(--cta-bg);
 }
 
 .hub-case-action-btn.primary:hover {
-  background: var(--azul);
-  border-color: var(--azul);
-  color: #ffffff;
+  background: var(--cta-hover);
+  border-color: var(--cta-hover);
+  color: var(--cta-fg);
   transform: translateY(-1px);
 }
 
 .hub-case-action-btn.secondary {
-  background: #ffffff;
-  color: var(--texto-2);
-  border: 1px solid #cbd5e1;
+  background: var(--papel);
+  color: var(--texto);
+  border: 1px solid var(--linha-forte);
 }
 
 .hub-case-action-btn.secondary:hover {
-  background: #f1f5f9;
+  background: var(--azul-claro);
   color: var(--texto);
-  border-color: #94a3b8;
+  border-color: var(--link-cor);
 }
 
 /* Ações em Card Streaming Dark */
@@ -1199,14 +1199,14 @@ body.has-lightbox-open {
 
 /* Modificador de Card Claro para Colabore no Portfólio */
 .hub-colabore-card.hub-colabore-card--light {
-  background: #ffffff;
+  background: var(--superficie);
   color: var(--texto-2);
   border: 1px solid var(--linha);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 2px 8px rgba(8, 15, 38, 0.08);
 }
 
 .hub-colabore-card.hub-colabore-card--light .hub-colabore-num {
-  color: var(--azul);
+  color: var(--kicker-cor);
 }
 
 .hub-colabore-card.hub-colabore-card--light h3 {
@@ -1325,3 +1325,31 @@ body.has-lightbox-open {
 /* Texto secundário nos cards escuros (auditoria final: 2,76 → acima de 4,5:1). */
 .hub-case-card--streaming .dim,
 .hub-case-card--assurance .dim { color: var(--azul-luz); }
+
+/* Adaptações do Showroom para o modo escuro Deep Tech */
+:root[data-theme="dark"] .hub-case-card--assurance {
+  background: linear-gradient(160deg, #161d4a 0%, #0e1430 100%);
+  border-color: #2a3578;
+  border-left-color: #6db6ff;
+}
+:root[data-theme="dark"] .hub-case-card--assurance .hub-product-metrics {
+  background: #0e1430;
+  border-color: #2a3578;
+}
+:root[data-theme="dark"] .hub-case-card--assurance .hub-metric-val,
+:root[data-theme="dark"] .hub-case-card--assurance .hub-tech-specs-title {
+  color: #6db6ff;
+}
+:root[data-theme="dark"] .hub-case-card--assurance .hub-case-action-btn.primary {
+  background: #f2c230;
+  border-color: #f2c230;
+  color: #0e1430;
+}
+:root[data-theme="dark"] .hub-case-card--assurance .hub-case-action-btn.secondary {
+  background: #1a2456;
+  border-color: #3e53a4;
+  color: #ffffff;
+}
+:root[data-theme="dark"] .hub-showroom-cta-box {
+  border-color: #3e53a4;
+}

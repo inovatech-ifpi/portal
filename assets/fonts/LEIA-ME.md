@@ -6,7 +6,7 @@ As declarações `@font-face` ficam em `assets/css/base.css`.
 
 | Família | Pesos | Licença |
 |---|---|---|
-| Montserrat | 800 | SIL Open Font License 1.1 — `OFL-montserrat.txt` |
+| Montserrat | 300, 800 | SIL Open Font License 1.1 — `OFL-montserrat.txt` |
 | Plus Jakarta Sans | 400–700 (variável) | SIL Open Font License 1.1 — `OFL-plusjakartasans.txt` |
 | IBM Plex Mono | 400, 500, 600 | SIL Open Font License 1.1 — `OFL-ibmplexmono.txt` |
 

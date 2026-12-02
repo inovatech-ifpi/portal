@@ -460,27 +460,41 @@ partners:
     corpo de instrutores.
   en: Campus Teresina Central. Academic coordination, laboratory infrastructure and
     instructors.
-- name: PiauíGovTech / ETIPI
+- name: Piauí Gov Tech
   logo: "/assets/img/marcas/logo-piauigovtech.png"
-  pt: Governo do Estado do Piauí. Articulação de desafios públicos, fomento a bolsas e
-    transformação digital.
-  en: Government of the State of Piauí. Public challenges, fellowship funding and digital
-    transformation.
+  pt: Associação de tecnologia e inovação signatária do acordo de PD&I. Articulação de
+    desafios públicos, ecossistema e execução da parceria.
+  en: Technology and innovation partner signing the R&D agreement. Public challenge
+    articulation, ecosystem outreach and partnership execution.
+- name: ETIPI — Empresa de Tecnologia da Informação do Piauí
+  logo: "/assets/img/marcas/logo-etipi.png"
+  pt: Empresa pública estadual de TI. Fomento às bolsas da residência, infraestrutura
+    estadual de IA e demandas em saúde digital e governo.
+  en: State IT public company. Fellowship funding, state AI infrastructure and public
+    tracks in digital health and government.
 - name: Fundação de Apoio do IFPI (FAIFPI)
   logo: "/assets/img/marcas/logo-faifpi.png"
   pt: Fundação de apoio do IFPI. Participa da gestão administrativa e financeira das
     bolsas da residência.
   en: IFPI support foundation. Takes part in the administrative and financial management
     of the fellowships.
-- name: Secretaria de Segurança Pública do Estado do Piauí (SSP-PI)
-  logo:
-  pt: Parceria institucional na evolução de sistemas sob condução técnica da Secretaria. Conteúdo operacional confidencial sob sigilo legal.
-  en: Institutional cooperation on systems under the Secretariat's technical supervision. Operational content is confidential under legal secrecy.
-- name: Defensoria Pública e Ministério Público
-  logo:
-  pt: Articulações e prospecções em andamento com DPE-PI e MPPI para novos ciclos de
-    soluções de impacto.
-  en: Ongoing outreach with DPE-PI and MPPI for new cycles of impact solutions.
+- name: Secretaria da Segurança Pública do Estado do Piauí (SSP-PI)
+  logo: "/assets/img/marcas/logo-ssp-pi.png"
+  pt: Parceria institucional na evolução de sistemas sob condução técnica da Secretaria.
+    Conteúdo operacional confidencial sob sigilo legal.
+  en: Institutional cooperation on systems under the Secretariat's technical supervision.
+    Operational content is confidential under legal secrecy.
+- name: Defensoria Pública do Estado do Piauí (DPE-PI)
+  logo: "/assets/img/marcas/logo-dpe-pi.png"
+  pt: Articulações e prospecções em andamento para novos ciclos de soluções digitais
+    de impacto social.
+  en: Ongoing outreach and scoping for new cycles of social-impact digital solutions.
+- name: Ministério Público do Estado do Piauí (MPPI)
+  logo: "/assets/img/marcas/logo-mppi.png"
+  pt: Prospecções conduzidas em parceria com a Piauí Gov Tech para futuras demandas
+    institucionais.
+  en: Outreach conducted in partnership with Piauí Gov Tech for upcoming institutional
+    tracks.
 leadership:
 - name: Prof. Franciéric Alves de Araújo
   grupo: coordenacao

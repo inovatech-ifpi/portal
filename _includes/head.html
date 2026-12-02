@@ -1,6 +1,19 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#263982">
+    <meta name="theme-color" content="#0E1430">
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('inovatech-theme');
+          if (t !== 'light' && t !== 'dark') t = 'dark';
+          document.documentElement.setAttribute('data-theme', t);
+          if (t === 'light') {
+            var m = document.querySelector('meta[name="theme-color"]');
+            if (m) m.setAttribute('content', '#FAF8F5');
+          }
+        } catch (e) {}
+      })();
+    </script>
     <link rel="icon" type="image/png" sizes="32x32" href="{{ '/assets/img/marcas/favicon-32.png' | relative_url }}">
     <link rel="apple-touch-icon" href="{{ '/assets/img/marcas/apple-touch-icon.png' | relative_url }}">
     <title>{{ page.title | escape }} · INOVATECH</title>

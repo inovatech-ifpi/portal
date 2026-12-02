@@ -23,7 +23,7 @@
 
 .kicker {
   margin: 0 0 6px;
-  color: var(--azul);
+  color: var(--kicker-cor);
   font-family: var(--fonte-mono);
   font-size: 12px;
   letter-spacing: 0.04em;
@@ -47,7 +47,7 @@
   display: flex;
   justify-content: space-between;
   margin-bottom: 6px;
-  color: var(--azul-escuro);
+  color: var(--texto);
   font-size: 12px;
 }
 
@@ -60,15 +60,15 @@
 .progress-cell {
   height: 10px;
   border-radius: 2px;
-  background: #e1e3dc;
+  background: var(--linha);
 }
 
 .progress-cell.done {
-  background: var(--azul);
+  background: var(--link-cor);
 }
 
 .progress-cell.current {
-  outline: 2px solid var(--azul-escuro);
+  outline: 2px solid var(--texto);
   outline-offset: 1px;
   background: var(--azul-luz);
 }
@@ -85,7 +85,7 @@
   gap: 14px;
   margin: 22px 0 28px;
   padding: 15px 17px;
-  border: 1px solid #ecd3ae;
+  border: 1px solid color-mix(in srgb, var(--alerta) 35%, transparent);
   border-left: 4px solid var(--alerta);
   background: var(--alerta-claro);
 }
@@ -94,15 +94,15 @@
   flex: 0 0 auto;
   padding: 3px 8px;
   background: var(--alerta);
-  color: #fff;
+  color: var(--cta-fg);
   font-size: 10.5px;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.05em;
 }
 
 .alert p {
   margin: 0;
-  color: #6b4310;
+  color: var(--texto);
   font-size: 14.5px;
 }
 
@@ -143,7 +143,7 @@
   padding: 2px 8px;
   border-radius: 2px;
   background: var(--azul-claro);
-  color: var(--azul-escuro);
+  color: var(--texto);
   font-family: var(--fonte-mono);
   font-size: 10px;
   letter-spacing: 0.04em;
@@ -185,12 +185,12 @@
 }
 
 .milestone.current {
-  border-left: 4px solid var(--azul);
+  border-left: 4px solid var(--link-cor);
   background: var(--azul-claro);
 }
 
 .milestone-date {
-  color: var(--azul-escuro);
+  color: var(--texto);
   font-size: 13px;
   font-weight: 600;
 }
@@ -214,7 +214,7 @@
 }
 
 .deadline-date {
-  color: var(--azul-escuro);
+  color: var(--texto);
   font-size: 12.5px;
   font-weight: 600;
 }
@@ -242,13 +242,13 @@
 .week-list li.current {
   margin: 3px 0;
   padding: 11px 10px;
-  border: 1px solid #c4d0ea;
+  border: 1px solid var(--linha-forte);
   background: var(--azul-claro);
   opacity: 1;
 }
 
 .week-number {
-  color: var(--azul-escuro);
+  color: var(--texto);
   font-weight: 600;
 }
 
@@ -292,7 +292,7 @@
 .checklist li::before {
   position: absolute;
   left: 2px;
-  color: var(--azul);
+  color: var(--link-cor);
   content: "□";
   font-family: var(--fonte-mono);
   font-weight: 700;
@@ -323,7 +323,7 @@
 
 /* Subnavegação e ajustes do layout. */
 /* Área da Residência no visual do hub (A1). */
-.res-subnav { background: var(--azul-escuro); color: #dae2f5; }
+.res-subnav { background: var(--rodape); color: #dae2f5; border-bottom: 1px solid var(--linha); }
 .res-subnav-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px; }
 .res-subnav-list { display: flex; gap: 4px; margin: 0; padding: 0; list-style: none; overflow-x: auto; scrollbar-width: thin; }
 .res-subnav-list li { margin: 0; flex: 0 0 auto; }
@@ -335,9 +335,9 @@
 .res-main h1 { font-family: var(--fonte-titulo); }
 .res-main .kicker { font-family: var(--fonte-corpo); font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
 .res-main .page-description { color: var(--texto-3); }
-.res-body .progress-cell { background: #dce2ec; }
-.res-body .progress-cell.current { background: #9fb0dd; }
-.res-body .week-list li.current { border-color: #c4d0ea; }
+.res-body .progress-cell { background: var(--linha); }
+.res-body .progress-cell.current { background: var(--azul-luz); }
+.res-body .week-list li.current { border-color: var(--linha-forte); }
 @media (max-width: 640px) {
   .res-subnav-inner { padding-left: 0; padding-right: 0; }
   .res-subnav-list { padding: 0 8px; width: 100%; }

@@ -89,6 +89,20 @@
     src: /assets/img/otimizadas/marcas/inovatech-logo-branca-960.webp
   - w: 1600
     src: /assets/img/otimizadas/marcas/inovatech-logo-branca-1600.webp
+/assets/img/marcas/logo-dpe-pi.png:
+  width: 150
+  height: 136
+  webp:
+  - w: 150
+    src: /assets/img/otimizadas/marcas/logo-dpe-pi-150.webp
+/assets/img/marcas/logo-etipi.png:
+  width: 732
+  height: 355
+  webp:
+  - w: 480
+    src: /assets/img/otimizadas/marcas/logo-etipi-480.webp
+  - w: 732
+    src: /assets/img/otimizadas/marcas/logo-etipi-732.webp
 /assets/img/marcas/logo-faifpi.png:
   width: 326
   height: 293
@@ -115,6 +129,12 @@
     src: /assets/img/otimizadas/marcas/logo-inovatech-oficial-480.webp
   - w: 600
     src: /assets/img/otimizadas/marcas/logo-inovatech-oficial-600.webp
+/assets/img/marcas/logo-mppi.png:
+  width: 295
+  height: 59
+  webp:
+  - w: 295
+    src: /assets/img/otimizadas/marcas/logo-mppi-295.webp
 /assets/img/marcas/logo-piauigovtech.png:
   width: 511
   height: 145
@@ -123,6 +143,14 @@
     src: /assets/img/otimizadas/marcas/logo-piauigovtech-480.webp
   - w: 511
     src: /assets/img/otimizadas/marcas/logo-piauigovtech-511.webp
+/assets/img/marcas/logo-ssp-pi.png:
+  width: 600
+  height: 169
+  webp:
+  - w: 480
+    src: /assets/img/otimizadas/marcas/logo-ssp-pi-480.webp
+  - w: 600
+    src: /assets/img/otimizadas/marcas/logo-ssp-pi-600.webp
 /assets/img/marcas/marcas-ifpi-govtech.png:
   width: 641
   height: 118

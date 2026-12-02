@@ -1,5 +1,6 @@
     <!-- Rodapé Institucional Expandido -->
     <footer class="hub-footer" role="contentinfo">
+      <div class="inovatech-filete" aria-hidden="true"></div>
       <div class="hub-container hub-footer-top">
         <div class="hub-footer-brand-col">
           {% include imagem.html src="/assets/img/marcas/inovatech-logo-branca.png" alt="INOVATECH" class="hub-footer-official-logo" sizes="280px" %}
@@ -39,6 +40,31 @@
 
     <script>
       (function() {
+        // Alternância de tema (Deep Tech <-> Claro Editorial) com persistência
+        var themeBtn = document.getElementById('themeToggle');
+        var themeLabel = document.getElementById('themeLabel');
+        var themeMeta = document.querySelector('meta[name="theme-color"]');
+        function syncThemeUi(theme) {
+          var isDark = theme !== 'light';
+          if (themeBtn) {
+            themeBtn.setAttribute('aria-pressed', String(isDark));
+            if (themeLabel) {
+              themeLabel.textContent = isDark ? themeBtn.getAttribute('data-label-dark') : themeBtn.getAttribute('data-label-light');
+            }
+          }
+          if (themeMeta) themeMeta.setAttribute('content', isDark ? '#0E1430' : '#FAF8F5');
+        }
+        syncThemeUi(document.documentElement.getAttribute('data-theme') || 'dark');
+        if (themeBtn) {
+          themeBtn.addEventListener('click', function() {
+            var current = document.documentElement.getAttribute('data-theme') || 'dark';
+            var next = current === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', next);
+            syncThemeUi(next);
+            try { localStorage.setItem('inovatech-theme', next); } catch (e) {}
+          });
+        }
+
         // Menu Mobile Toggle
         var toggle = document.getElementById('hubMenuToggle');
         var nav = document.getElementById('hubNavMenu');

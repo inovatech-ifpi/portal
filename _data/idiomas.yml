@@ -25,12 +25,36 @@ pt:
   solutions_more_title: Isso não é tudo!
   solutions_more_action: Conheça todas as soluções
   hero_badge: Residência INOVATECH
+  hero_kicker_loc: Residência INOVATECH · IFPI Teresina Central
   hero_title: Inovação <br> feita para todos
+  hero_title_line1: Inovação
+  hero_title_line2: feita para todos
   hero_lead: Em parceria entre IFPI e Piauí Gov Tech, a residência INOVATECH reúne bolsistas no Piauí para transformar demandas reais em soluções públicas em produção.
   hero_action: Conheça as soluções!
+  hero_secondary_action: Ver impacto real
   hero_image_label: Encontro INOVATECH
   hero_projects: Projetos
   hero_residents: Residentes
+  theme_toggle_aria: Alternar entre modo escuro Deep Tech e modo claro Editorial
+  theme_dark: Deep Tech
+  theme_light: Claro Editorial
+  bento_label: Indicadores consolidados da residência
+  bento_phase1_kicker: Fase 1 concluída
+  bento_phase1_label: Itens de trabalho concluídos
+  bento_phase1_meta: 12/05–14/08/2026 · Auditado
+  bento_prs_kicker: Engenharia em squads
+  bento_prs_label: PRs integrados com revisão
+  bento_prs_meta: 3 repositórios IFPI
+  bento_milestones_kicker: Marcos técnicos
+  bento_milestones_label: Entregas no prazo
+  bento_milestones_meta: M1 · Gate · M2 · M3 · Homologação
+  bento_cycle_kicker: Ciclo vigente · Fase 2
+  bento_cycle_week: Semana
+  bento_cycle_of: de
+  bento_cycle_meta: Sprints quinzenais em produção
+  impact_before_label: Antes
+  impact_after_label: Depois
+  confidential_badge: Frente confidencial · SSP-PI
   stats_title: Resultados da Fase 1
   stats_lead: Atividade técnica, implantação e marcos são indicadores distintos. Estes
     números descrevem o ciclo histórico da Fase 1, sem certificar a transferência
@@ -136,12 +160,36 @@ en:
   solutions_more_title: That's not all!
   solutions_more_action: See all solutions
   hero_badge: INOVATECH Residency
+  hero_kicker_loc: INOVATECH Residency · IFPI Teresina Central
   hero_title: Innovation made for everyone
+  hero_title_line1: Innovation
+  hero_title_line2: made for everyone
   hero_lead: In partnership between IFPI and Piauí Gov Tech, the INOVATECH residency brings together fellows in Piauí to turn real institutional challenges into public software in production.
   hero_action: Explore the solutions
+  hero_secondary_action: See real impact
   hero_image_label: INOVATECH showcase
   hero_projects: Projects
   hero_residents: Fellows
+  theme_toggle_aria: Toggle between Deep Tech dark mode and Editorial light mode
+  theme_dark: Deep Tech
+  theme_light: Editorial Light
+  bento_label: Consolidated residency metrics
+  bento_phase1_kicker: Phase 1 completed
+  bento_phase1_label: Completed work items
+  bento_phase1_meta: May 12–Aug 14, 2026 · Audited
+  bento_prs_kicker: Squad engineering
+  bento_prs_label: Merged pull requests
+  bento_prs_meta: 3 IFPI repositories
+  bento_milestones_kicker: Technical milestones
+  bento_milestones_label: Delivered on schedule
+  bento_milestones_meta: M1 · Gate · M2 · M3 · Acceptance
+  bento_cycle_kicker: Current cycle · Phase 2
+  bento_cycle_week: Week
+  bento_cycle_of: of
+  bento_cycle_meta: Biweekly production sprints
+  impact_before_label: Before
+  impact_after_label: After
+  confidential_badge: Confidential track · SSP-PI
   stats_title: Phase 1 results
   stats_lead: Technical activity, deployment and milestones are distinct indicators.
     These figures describe the historical Phase 1 cycle and do not certify documentary

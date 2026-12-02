@@ -2,7 +2,8 @@
     <header class="hub-header" role="banner">
       <div class="hub-container hub-nav-container">
         <a class="hub-brand" href="{{ ui.home | relative_url }}" aria-label="{{ ui.brand_label }}">
-          {% include imagem.html src="/assets/img/marcas/logo-inovatech-oficial.png" alt="INOVATECH — Residência em Inovação Tecnológica" class="hub-official-logo" sizes="230px" loading="eager" %}
+          {% include imagem.html src="/assets/img/marcas/inovatech-logo-branca.png" alt="INOVATECH — Residência em Inovação Tecnológica" class="hub-official-logo logo-dark" sizes="230px" loading="eager" %}
+          {% include imagem.html src="/assets/img/marcas/logo-inovatech-oficial.png" alt="INOVATECH — Residência em Inovação Tecnológica" class="hub-official-logo logo-light" sizes="230px" loading="eager" %}
         </a>
 
         <!-- Botão Menu Mobile -->
@@ -22,6 +23,11 @@
           </ul>
 
           <div class="hub-nav-actions">
+            <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="true" aria-label="{{ ui.theme_toggle_aria }}" data-label-dark="{{ ui.theme_dark }}" data-label-light="{{ ui.theme_light }}">
+              <span class="theme-dot" aria-hidden="true"></span>
+              <span id="themeLabel">{{ ui.theme_dark }}</span>
+            </button>
+
             <details class="hub-lang">
               <summary class="hub-lang-toggle">
                 {% include icone.html nome="languages" class="hub-lang-icon" %}
