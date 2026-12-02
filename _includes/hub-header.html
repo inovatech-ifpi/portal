@@ -38,7 +38,7 @@
               </ul>
             </details>
 
-            <a class="hub-action-btn primary" href="{{ ui.home | append: '#' | append: ui.collaborate_anchor | relative_url }}">
+            <a class="hub-action-btn primary" href="{% if page.url == ui.portfolio %}#{{ ui.collaborate_anchor }}{% else %}{{ ui.home | append: '#' | append: ui.collaborate_anchor | relative_url }}{% endif %}">
               <span>{{ ui.collaborate }}</span>
             </a>
           </div>

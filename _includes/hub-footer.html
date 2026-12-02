@@ -1,10 +1,14 @@
-    <!-- Rodapé Institucional Expandido -->
     <footer class="hub-footer" role="contentinfo">
+      <svg class="hub-footer-ponte" viewBox="0 0 340 360" aria-hidden="true" focusable="false">
+        <g class="hub-footer-ponte-cabos"><line x1="220" y1="0" x2="0" y2="360"/><line x1="220" y1="0" x2="37" y2="360"/><line x1="220" y1="0" x2="74" y2="360"/><line x1="220" y1="0" x2="111" y2="360"/><line x1="220" y1="0" x2="148" y2="360"/><line x1="220" y1="0" x2="185" y2="360"/><line x1="220" y1="0" x2="255" y2="360"/><line x1="220" y1="0" x2="292" y2="360"/><line x1="220" y1="0" x2="329" y2="360"/><line x1="220" y1="0" x2="366" y2="360"/></g>
+        <line class="hub-footer-ponte-mastro" x1="220" y1="0" x2="220" y2="360"/>
+      </svg>
       <div class="hub-container hub-footer-top">
         <div class="hub-footer-brand-col">
-          {% include imagem.html src="/assets/img/marcas/inovatech-logo-branca.png" alt="INOVATECH" class="hub-footer-official-logo" sizes="280px" %}
+          {% include linhas-nos.html class="hub-footer-rios" %}
+          {% include imagem.html src="/assets/img/marcas/inovatech-logo-branca.png" alt="INOVATECH" class="hub-footer-official-logo" sizes="250px" %}
           <p class="hub-footer-desc">{{ ui.footer_desc }}</p>
-          <div class="hub-footer-legal">Portaria 783/2026-GAB/REI/IFPI</div>
+          <p class="hub-footer-legal">Portaria 783/2026-GAB/REI/IFPI</p>
         </div>
         <div class="hub-footer-col"><h3 class="hub-footer-heading">{{ ui.footer_solutions }}</h3><ul class="hub-footer-links">
           {% for project in site.data.portal.projects %}<li><a href="{{ ui.portfolio | relative_url }}#{{ project.slug }}">{{ project.public_name }}</a></li>{% endfor %}

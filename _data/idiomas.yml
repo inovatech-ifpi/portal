@@ -14,7 +14,6 @@ pt:
   residency: Área da Residência
   collaborate: Colabore
   products: Soluções
-  stats_kicker: Resultados
   method_title: Como trabalhamos
   teams_kicker: Pessoas
   impact_title: O impacto
@@ -103,13 +102,20 @@ pt:
   close_image: Fechar visualização (Esc)
   image_dialog: Visualização ampliada
   image_hint: Ampliar
-  english_showcase: Vitrine institucional em inglês
   impact_subtitle: Impactando vidas com soluções para problemas reais
   impact_action: Conheça mais impactos
   carousel_prev: Anterior
   carousel_next: Próximo
   carousel_go_to: Ir para o item
   carousel_of: de
+  portfolio_title: Soluções para desafios públicos reais
+  portfolio_tracks: Frentes
+  portfolio_problem: O problema
+  portfolio_solution: A solução
+  portfolio_impact: O impacto
+  portfolio_info: Informações
+  portfolio_details: Ver solução e ficha técnica
+  portfolio_specs: Ficha técnica
 en:
   home: "/en/"
   portfolio: "/en/portfolio/"
@@ -125,7 +131,6 @@ en:
   residency: Residency area (PT)
   collaborate: Collaborate
   products: Solutions
-  stats_kicker: Results
   method_title: How we work
   teams_kicker: People
   impact_title: The impact
@@ -213,10 +218,17 @@ en:
   close_image: Close preview (Esc)
   image_dialog: Image preview
   image_hint: Enlarge
-  english_showcase: Institutional showcase in English
   impact_subtitle: Changing lives with solutions to real problems
   impact_action: See more impact
   carousel_prev: Previous
   carousel_next: Next
   carousel_go_to: Go to item
   carousel_of: of
+  portfolio_title: Solutions for real public challenges
+  portfolio_tracks: State tracks
+  portfolio_problem: The problem
+  portfolio_solution: The solution
+  portfolio_impact: The impact
+  portfolio_info: Details
+  portfolio_details: See solution and tech details
+  portfolio_specs: Tech stack

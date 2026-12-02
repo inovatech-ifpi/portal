@@ -7,6 +7,7 @@
       <div class="hub-hero-media">{% include imagem.html src="/assets/img/portfolio/foto-encontro-abertura.jpg" alt="" class="hub-hero-img" sizes="(min-width: 1220px) 1172px, 100vw" loading="eager" fetchpriority="high" %}</div>
       <p class="hub-hero-tag">{{ ui.hero_image_label }} · {{ facts.showcase_date }}</p>
       <div class="hub-hero-content">
+        {% include linhas-nos.html class="hub-hero-rios" %}
         <p class="hub-hero-kicker">{{ ui.hero_badge }}</p>
         <h1 id="hero-title" class="hub-hero-title">{{ ui.hero_title }}</h1>
         <p class="hub-hero-lead">{{ ui.hero_lead }}</p>
@@ -61,7 +62,7 @@
           <div class="hub-impact-text">
             <h3 id="impacto-{{ impact.project }}" class="hub-impact-name">{{ project.public_name }}{% if impacts.size > 1 %}<span class="sr-only"> ({{ forloop.index }} {{ ui.carousel_of }} {{ impacts.size }})</span>{% endif %}</h3>
             <p class="hub-impact-subtitle">{{ texto.subtitle }}</p>
-            <p class="hub-impact-scale">{{ texto.scale | replace: '%budget%', budget | replace: '%students%', facts.students | replace: '%aid_types%', facts.aid_types }}</p>
+            {% if texto.scale %}<p class="hub-impact-scale">{{ texto.scale | replace: '%budget%', budget | replace: '%students%', facts.students | replace: '%aid_types%', facts.aid_types }}</p>{% endif %}
             <p>{{ texto.problem }}</p>
             <p>{{ texto.solution }}</p>
             {% if texto.note %}<p class="hub-impact-note">{{ texto.note }}</p>{% endif %}
@@ -141,20 +142,4 @@
   </ul>
 </div></section>
 
-<section class="hub-section hub-section-channels" id="{{ ui.collaborate_anchor }}" aria-labelledby="cooperation-heading"><div class="hub-container">
-  {% include secao-cabecalho.html id="cooperation-heading" titulo=ui.contact_title texto=ui.contact_lead %}
-  <ul class="hub-channels">
-    {% for contact in site.data.portal.public_contacts %}
-      <li class="hub-channel">
-        {% case forloop.index %}
-          {% when 1 %}{% include icone.html nome="handshake" class="hub-channel-icon" traco="1.25" %}
-          {% when 2 %}{% include icone.html nome="sprout" class="hub-channel-icon" traco="1.25" %}
-          {% else %}{% include icone.html nome="piggy-bank" class="hub-channel-icon" traco="1.25" %}
-        {% endcase %}
-        <h3>{{ ui.contact_labels[forloop.index0] }}</h3>
-        <p>{{ ui.contact_descriptions[forloop.index0] }}</p>
-        <a class="hub-btn hub-channel-btn" href="mailto:{{ contact.email }}?subject={{ ui.contact_subjects[forloop.index0] | uri_escape }}">{{ ui.contact_actions[forloop.index0] }}</a>
-      </li>
-    {% endfor %}
-  </ul>
-</div></section>
+{% include canais.html %}

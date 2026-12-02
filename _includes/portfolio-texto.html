@@ -1,0 +1,2 @@
+{%- comment -%}Troca os marcadores de site.data.portal.cases; usa project, label, budget e sprint de portfolio.html.{%- endcomment -%}
+{{- include.t | replace: '%residents%', project.residents | replace: '%stage%', label.stage | replace: '%stack%', project.stack | replace: '%students%', site.data.portal.facts.students | replace: '%aid_types%', site.data.portal.facts.aid_types | replace: '%budget_total%', budget_total | replace: '%budget%', budget | replace: '%sprint%', sprint -}}

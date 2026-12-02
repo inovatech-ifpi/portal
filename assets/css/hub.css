@@ -358,6 +358,11 @@ a.hub-lang-option:hover { background: var(--azul-claro); color: var(--azul); }
   padding: 48px 45px 52px;
 }
 
+.hub-hero-rios {
+  width: 11rem;
+  margin: 0 0 1rem -0.5rem;
+}
+
 .hub-hero-kicker {
   margin: 0 0 12px;
   color: var(--azul-claro);
@@ -481,30 +486,6 @@ a.hub-lang-option:hover { background: var(--azul-claro); color: var(--azul); }
   .hub-hero-tag { top: 12px; right: 12px; font-size: 11px; }
   .hub-hero-stats { gap: 12px; }
   .hub-hero-stat { padding: 10px 16px; }
-}
-
-.hub-hero-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: rgba(184, 198, 242, 0.16);
-  border: 1px solid rgba(184, 198, 242, 0.35);
-  color: var(--azul-luz);
-  padding: 5px 14px;
-  border-radius: 99px;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  margin-bottom: 24px;
-}
-
-.hub-badge-dot {
-  width: 8px;
-  height: 8px;
-  background: var(--azul-luz);
-  border-radius: 50%;
-  display: inline-block;
-  box-shadow: 0 0 8px var(--azul-luz);
 }
 
 .hub-btn {
@@ -1188,25 +1169,36 @@ a.hub-lang-option:hover { background: var(--azul-claro); color: var(--azul); }
 .hub-carousel-dots {
   display: flex;
   justify-content: center;
-  gap: 8px;
-  margin-top: 24px;
+  margin-top: 1.5rem;
 }
 
+/* Botão de 24 px (alvo mínimo, WCAG 2.5.8); o ponto visível é o ::before. */
 .hub-carousel-dot {
   position: relative;
-  width: 12px;
-  height: 12px;
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
   padding: 0;
-  background: var(--linha-forte);
+  background: none;
   border: 0;
-  border-radius: 99px;
   cursor: pointer;
+  transition: width 0.2s;
+}
+
+.hub-carousel-dot::before {
+  content: "";
+  width: 0.75rem;
+  height: 0.75rem;
+  background: var(--linha-forte);
+  border-radius: 99px;
   transition: width 0.2s, background-color 0.2s;
 }
 
-.hub-carousel-dot::after { content: ""; position: absolute; inset: -16px -4px; }
+.hub-carousel-dot::after { content: ""; position: absolute; inset: -0.625rem 0; }
 
-.hub-carousel-dot[aria-current="true"] { width: 40px; background: var(--azul); }
+.hub-carousel-dot[aria-current="true"] { width: 3.25rem; }
+.hub-carousel-dot[aria-current="true"]::before { width: 2.5rem; background: var(--azul); }
 
 @media (max-width: 1359px) {
   .hub-carousel-prev { right: auto; left: 12px; }
@@ -1283,47 +1275,8 @@ a.hub-lang-option:hover { background: var(--azul-claro); color: var(--azul); }
 }
 
 /* ==========================================================================
-   SEÇÃO 9: COLABORE (ENGAGEMENT)
+   CONTATOS INSTITUCIONAIS (RODAPÉ)
    ========================================================================== */
-
-.hub-colabore-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
-  gap: 24px;
-  margin-bottom: 40px;
-}
-
-.hub-colabore-card {
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 12px;
-  padding: 28px;
-  display: flex;
-  flex-direction: column;
-}
-
-.hub-colabore-num {
-  font-size: 28px;
-  font-weight: 700;
-  color: var(--azul-luz);
-  margin-bottom: 12px;
-}
-
-.hub-colabore-card h3 {
-  font-family: var(--fonte-titulo);
-  font-size: 19px;
-  font-weight: 700;
-  color: #ffffff;
-  margin: 0 0 12px;
-}
-
-.hub-colabore-card p {
-  font-size: 13.5px;
-  line-height: 1.6;
-  color: #dbe3f3;
-  margin: 0 0 24px;
-  flex: 1;
-}
 
 .hub-contacts-list {
   display: flex;
@@ -1355,100 +1308,155 @@ a.hub-lang-option:hover { background: var(--azul-claro); color: var(--azul); }
    RODAPÉ EXPANDIDO DO HUB
    ========================================================================== */
 
+/* Grafismo "linhas e nós" (_includes/linhas-nos.html); cores para fundo escuro. */
+.hub-rios {
+  display: block;
+  height: auto;
+}
+
+.hub-rio {
+  fill: none;
+  stroke: var(--on-surface-deep-variant);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hub-rio-curva,
+.hub-rio-anel { fill: var(--surface-deep-high); }
+
+.hub-rio-curva {
+  stroke: var(--on-surface-deep-variant);
+  stroke-width: 3;
+}
+
+.hub-rio-anel {
+  stroke: var(--ponte-medio);
+  stroke-width: 2;
+}
+
+.hub-rio--poti,
+.hub-rio-curva--poti { stroke: var(--poti); }
+
+.hub-rio-no { fill: var(--corisco); }
+
+/* Fundo Deep Tech com o grafismo dos rios e a ponte estaiada (Identidade Visual v2). */
 .hub-footer {
-  background: #082113;
-  color: #c9ded0;
-  padding: 72px 0 32px;
-  border-top: 1px solid rgba(184, 198, 242, 0.2);
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(160deg, var(--surface-deep-high), var(--surface-deep));
+  color: var(--on-surface-deep-variant);
+  padding: 5rem 0 2.5rem;
 }
 
-.hub-footer strong {
-  color: #ffffff;
+.hub-footer-top,
+.hub-footer-bottom {
+  position: relative;
 }
 
-.hub-footer .dim {
-  color: #a6c0af;
+.hub-footer-ponte {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0;
+  width: 17rem;
+  height: 18rem;
+  pointer-events: none;
+}
+
+.hub-footer-ponte-cabos line {
+  stroke: var(--poti);
+  stroke-width: 1;
+  opacity: 0.35;
+}
+
+.hub-footer-ponte-mastro {
+  stroke: var(--ponte-claro);
+  stroke-width: 2;
+  opacity: 0.7;
 }
 
 .hub-footer-top {
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1.2fr;
-  gap: 40px;
-  margin-bottom: 48px;
+  grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr));
+  gap: 2.5rem;
+  padding-bottom: 3rem;
+}
+
+.hub-footer-rios {
+  width: 11rem;
+  max-width: 100%;
+  margin: 0 0 1rem -0.25rem;
+}
+
+.hub-footer-official-logo {
+  display: block;
+  width: 15.5rem;
+  max-width: 100%;
+  height: auto;
+  margin-bottom: 2rem;
 }
 
 .hub-footer-desc {
-  font-size: 13.5px;
-  line-height: 1.6;
-  color: #b0cbb8;
-  margin: 0 0 20px;
+  max-width: 25rem;
+  margin: 0 0 2rem;
+  font-size: 1.0625rem;
+  line-height: 1.5;
 }
 
 .hub-footer-legal {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  font-size: 11.5px;
-  color: var(--azul-luz);
+  margin: 0;
+  font-size: 0.8125rem;
 }
 
 .hub-footer-heading {
   font-family: var(--fonte-titulo);
-  font-size: 15px;
+  font-size: 1.125rem;
   font-weight: 700;
-  color: #ffffff;
-  margin: 0 0 16px;
-  letter-spacing: 0.02em;
+  color: var(--on-surface-deep);
+  margin: 0 0 1rem;
 }
 
 .hub-footer-links {
   list-style: none;
   padding: 0;
   margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  font-size: 13.5px;
+  font-size: 0.9375rem;
 }
 
-.hub-footer-links a {
-  color: #c0d8c8;
+.hub-footer-links a,
+.hub-footer .hub-contacts-list {
+  color: var(--on-surface-deep-variant);
   text-decoration: none;
-  transition: color 0.15s;
 }
 
 .hub-footer-links a:hover {
-  color: var(--azul-luz);
+  color: var(--on-surface-deep);
   text-decoration: underline;
 }
 
 .hub-footer-contact {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  font-size: 12.5px;
+  font-size: 0.9375rem;
   line-height: 1.45;
-  color: #b2ccba;
+  padding-top: 0.75rem;
 }
 
-.hub-footer-contact strong {
-  color: #ffffff;
-}
-
-.hub-footer-contact a {
-  color: var(--azul-luz);
+.hub-footer .hub-contacts-list strong,
+.hub-footer .hub-contacts-list a {
+  color: var(--on-surface-deep);
 }
 
 .hub-footer-bottom {
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  padding-top: 28px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 16px;
+  gap: 1rem 2rem;
   flex-wrap: wrap;
-  font-size: 12px;
+  padding-top: 2rem;
+  border-top: 1px solid color-mix(in srgb, var(--ponte-claro) 45%, transparent);
+  font-size: 0.9375rem;
 }
+
+.hub-footer-bottom p { margin: 0; }
 
 /* ==========================================================================
    RESPONSIVIDADE E ACESSIBILIDADE
@@ -1456,8 +1464,11 @@ a.hub-lang-option:hover { background: var(--azul-claro); color: var(--azul); }
 
 @media (max-width: 1023px) {
   .hub-footer-top {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+
+  .hub-footer-brand-col { grid-column: 1 / -1; }
+  .hub-footer-ponte { width: 11rem; height: 11.5rem; opacity: 0.6; }
 }
 
 @media (max-width: 640px) {
@@ -1513,36 +1524,20 @@ a.hub-lang-option:hover { background: var(--azul-claro); color: var(--azul); }
 
 body.hub-body :is(h1, h2, h3, h4) { font-weight: 800; }
 .hub-container { min-width: 0; }
-.hub-hero-badge { color: #fff; background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.35); }
 .hub-kicker, .hub-stat-number { color: var(--azul); }
 .hub-stats-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); }
 .hub-stat-stamp, .hub-stats-single-footer { font-size: 13px; }
 .hub-stat-stamp { color: var(--texto-3); }
-.hub-page-hero { background: var(--azul-escuro); }
-.hub-footer { background: var(--rodape); border-top: 4px solid #526ab7; }
-.hub-footer-official-logo { width: 280px; max-width: 100%; height: auto; border-radius: 0; margin-bottom: 20px; }
-.hub-footer-desc, .hub-footer-links a, .hub-footer-contact { color: #dae2f5; }
-.hub-footer-contact a, .hub-footer-legal { color: #fff; }
 .hub-contacts-list p { margin: 0 0 16px; }
-.hub-colabore-card { min-width: 0; }
 .hub-nav a:focus-visible, a:focus-visible, button:focus-visible { outline: 3px solid var(--foco); outline-offset: 4px; }
 .hub-footer a:focus-visible { outline-color: #fff; }
-.hub-section, .hub-case-card, #proximo-ciclo, #conteudo, .res-main h2 { scroll-margin-top: 104px; }
+.hub-section, .hub-folio-case, #proximo-ciclo, #conteudo, .res-main h2 { scroll-margin-top: 104px; }
 .hub-evidence { padding-top: 48px; padding-bottom: 64px; max-width: 960px; }
 .hub-evidence h1 { font-size: clamp(1.8rem, 4vw, 2.7rem); }
 .hub-evidence h2 { margin-top: 32px; }
 @media (max-width: 640px) {
   .hub-container { padding-left: 18px; padding-right: 18px; }
   .hub-btn { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
-}
-
-.hub-footer .hub-contacts-list {
-  color: #dae2f5;
-}
-
-.hub-footer .hub-contacts-list strong,
-.hub-footer .hub-contacts-list a {
-  color: #ffffff;
 }
 
 /* Alvos de toque de 44 px (A9): links e botões soltos. Links dentro de frase ficam de fora. */
