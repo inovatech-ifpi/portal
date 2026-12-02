@@ -3,8 +3,6 @@
 {% assign facts = site.data.portal.facts %}
 {% assign sprint = site.data.portal.cycle.current_sprint_label %}
 {% if lang == 'en' %}{% assign budget = facts.budget_en %}{% assign budget_total = facts.budget_en | remove: '/year' %}{% else %}{% assign budget = facts.budget_pt %}{% assign budget_total = facts.budget_pt | remove: '/ano' %}{% endif %}
-{% capture zoom_icon %}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>{% endcapture %}
-{% capture lock_icon %}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>{% endcapture %}
 
 <section class="hub-folio-hero" aria-labelledby="portfolio-title">
   <div class="hub-container hub-folio-hero-inner">
@@ -23,50 +21,41 @@
   </div>
 </section>
 
-<div class="hub-container hub-container--showroom hub-showroom-body">
-  <nav class="hub-showroom-nav mono" aria-label="{{ ui.portfolio_nav }}">
-    <span>{{ ui.portfolio_nav_title }}</span>
-    {% for case in site.data.portal.cases %}{% if case[lang].nav %}<a href="#{{ case.project }}">{{ case[lang].nav }}</a>{% endif %}{% endfor %}
-    <a href="#{{ ui.portfolio_cta_anchor }}">{{ ui.portfolio_cta_nav }}</a>
-  </nav>
-
-  {% for case in site.data.portal.cases %}
-    {% assign project = site.data.portal.projects | where: 'slug', case.project | first %}
-    {% assign label = project %}{% if lang == 'en' %}{% assign label = project.en %}{% endif %}
-    {% assign t = case[lang] %}
-    {% assign m = t.media %}
-    <article class="hub-case-card{% if case.class %} {{ case.class }}{% endif %}" id="{{ case.project }}">
-      {% if t.seal %}
-        <div class="hub-assurance-seal mono">
-          {{ lock_icon }}
-          <span>{{ t.seal | upcase }}</span>
-          <span class="seal-verified"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg> {{ t.seal_status }}</span>
+{% for case in site.data.portal.cases %}
+  {% assign project = site.data.portal.projects | where: 'slug', case.project | first %}
+  {% assign label = project %}{% if lang == 'en' %}{% assign label = project.en %}{% endif %}
+  {% assign t = case[lang] %}
+  <section class="hub-folio-case{% cycle '', ' hub-folio-case--claro' %}" id="{{ case.project }}" aria-labelledby="caso-{{ case.project }}">
+    <div class="hub-container">
+      <div class="hub-folio-card hub-folio-card--{{ case.project }}">
+        <div class="hub-folio-card-media">
+          {% assign img_alt = project.image_alt[lang] %}
+          <button type="button" class="hub-lightbox-trigger hub-folio-card-zoom" data-lightbox-src="{{ project.image | relative_url }}" aria-label="{{ ui.image_hint }}: {{ img_alt }}">
+            {% include imagem.html src=project.image alt=img_alt class="hub-folio-card-img" sizes="(min-width: 1220px) 557px, (min-width: 1024px) 48vw, 100vw" %}
+            <span class="hub-folio-card-hint">{% include icone.html nome="zoom-in" class="hub-folio-card-hint-icon" %}{{ ui.image_hint }}</span>
+          </button>
+          <span class="hub-folio-card-team">{{ project.residents }} {{ ui.fellows }}</span>
         </div>
-      {% endif %}
-
-      <header class="hub-case-card-head">
-        <div class="hub-case-badge-row mono">
-          <span class="badge-code">{{ t.tag | upcase }}</span>
-          {% capture status %}{% include portfolio-texto.html t=t.status %}{% endcapture %}
-          <span class="{% if case.restricted %}badge-status-restricted{% else %}badge-status{% endif %}">{{ status | upcase }}</span>
+        <div class="hub-folio-card-body">
+          <p class="hub-folio-card-code">{{ project.code }}</p>
+          <div class="hub-folio-card-head">
+            {% if t.kicker %}<p class="hub-folio-card-kicker">{{ t.kicker }}</p>{% endif %}
+            <h2 id="caso-{{ case.project }}" class="hub-folio-card-title">{{ t.name | default: project.public_name }}</h2>
+            <p class="hub-folio-card-subtitle">{{ label.subtitle }}</p>
+            {% if t.metrics %}
+              <dl class="hub-folio-card-metrics">
+                {% for metric in t.metrics %}
+                  <div class="hub-folio-card-metric"><dt>{{ metric.label }}</dt><dd>{% if metric.prefix %}<small>{{ metric.prefix }}</small> {% endif %}{% include portfolio-texto.html t=metric.value %}</dd></div>
+                {% endfor %}
+              </dl>
+            {% endif %}
+          </div>
         </div>
-        <h2>{{ t.title }}</h2>
+      </div>
+
+      <div class="hub-case-card">
         <p class="hub-case-demandante mono"><strong>{{ ui.portfolio_stakeholder }}</strong> {{ t.stakeholder }}</p>
         {% if case.handover %}<p class="dim">{{ project.handover[lang] }} · {{ facts.checked_at }}</p>{% endif %}
-      </header>
-
-      {% if t.metrics %}
-        <div class="hub-product-metrics">
-          {% for metric in t.metrics %}
-            <div class="hub-metric-tile">
-              <span class="hub-metric-val">{% include portfolio-texto.html t=metric.value %}</span>
-              <span class="hub-metric-lbl">{{ metric.label }}</span>
-            </div>
-          {% endfor %}
-        </div>
-      {% endif %}
-
-      <div class="hub-case-grid">
         <div class="hub-case-text">
           <div class="hub-case-block">
             <h3>{{ t.problem.title | default: ui.portfolio_problem }}</h3>
@@ -109,81 +98,26 @@
               </div>
             </div>
           {% endif %}
-        </div>
 
-        <div class="hub-case-media">
-          {% capture zoom_button %}
-            <button type="button" class="hub-lightbox-trigger" data-lightbox-src="{{ project.image | relative_url }}" data-lightbox-caption="{{ m.zoom }}" aria-label="{{ m.expand }}">
-              {% include imagem.html src=project.image alt=m.alt class="hub-case-img" sizes="(min-width: 1100px) 560px, 100vw" %}
-              <span class="hub-lightbox-zoom-hint mono">{{ zoom_icon }}<span>{{ ui.image_hint }}</span></span>
-            </button>
-          {% endcapture %}
-          {% case case.media %}
-            {% when 'browser' %}
-              <div class="hub-browser-frame">
-                <div class="hub-browser-bar">
-                  <div class="hub-browser-dots" aria-hidden="true">
-                    <span class="hub-browser-dot dot--red"></span>
-                    <span class="hub-browser-dot dot--yellow"></span>
-                    <span class="hub-browser-dot dot--green"></span>
-                  </div>
-                  <div class="hub-browser-url mono">
-                    <span class="url-lock" aria-hidden="true">🔒</span>
-                    <span>{{ m.bar }}</span>
-                  </div>
-                  <div class="hub-browser-actions" aria-hidden="true"><span>⟳</span></div>
-                </div>
-                <div class="hub-browser-screen">{{ zoom_button }}</div>
-              </div>
-            {% when 'mobile' %}
-              <div class="hub-mobile-suite-frame-wrapper">
-                <div class="hub-mobile-suite-frame">
-                  <div class="hub-mobile-suite-bar mono">
-                    <div class="hub-mobile-suite-badge">
-                      <span class="hub-badge-dot" aria-hidden="true"></span>
-                      <span>{{ m.bar | upcase }}</span>
-                    </div>
-                    <span style="color: #94a3b8; font-size: 10px;">{{ m.standard | upcase }}</span>
-                  </div>
-                  <div class="hub-mobile-suite-screen">{{ zoom_button }}</div>
-                </div>
-              </div>
-            {% when 'assurance' %}
-              <div class="hub-assurance-photo-frame">
-                <div class="hub-assurance-photo-header mono">
-                  <div class="hub-assurance-photo-header-left">{{ lock_icon }}<span>{{ m.bar | upcase }}</span></div>
-                  <div class="hub-assurance-photo-header-right"><span>{{ m.bar_status | upcase }}</span></div>
-                </div>
-                <div class="hub-assurance-photo-screen">{{ zoom_button }}</div>
-                <div class="hub-assurance-photo-footer mono">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                  <span>{{ m.footer }}</span>
-                </div>
-              </div>
-            {% else %}
-              {% assign img_alt = m.alt | default: project.image_alt[lang] %}
-              {% include imagem.html src=project.image alt=img_alt class="hub-case-img" sizes="(min-width: 1100px) 560px, 100vw" %}
-          {% endcase %}
-          {% if m.caption %}
-            <figcaption class="mono dim" style="padding: 0 4px; font-size: 11.5px; line-height: 1.45;{% if case.media == 'mobile' %} text-align: center;{% endif %}">{{ m.caption }}</figcaption>
-          {% endif %}
           <div class="hub-case-card-stats mono">
             {% for stat in t.stats %}<div><span>{{ stat.label }}:</span> {% include portfolio-texto.html t=stat.value %}</div>{% endfor %}
           </div>
         </div>
+
+        {% if t.actions %}
+          {% assign emails = '' | split: '' %}
+          {% for id in t.actions.contacts %}{% assign contact = site.data.portal.public_contacts | where: 'id', id | first %}{% assign emails = emails | push: contact.email %}{% endfor %}
+          <div class="hub-case-actions">
+            <a href="mailto:{{ emails | join: ',' }}?subject={{ t.actions.subject | uri_escape }}" class="hub-case-action-btn primary mono"><span>{{ t.actions.primary }}</span></a>
+            <a href="#{{ ui.portfolio_cta_anchor }}" class="hub-case-action-btn secondary mono"><span>{{ t.actions.secondary }}</span></a>
+          </div>
+        {% endif %}
       </div>
+    </div>
+  </section>
+{% endfor %}
 
-      {% if t.actions %}
-        {% assign emails = '' | split: '' %}
-        {% for id in t.actions.contacts %}{% assign contact = site.data.portal.public_contacts | where: 'id', id | first %}{% assign emails = emails | push: contact.email %}{% endfor %}
-        <div class="hub-case-actions">
-          <a href="mailto:{{ emails | join: ',' }}?subject={{ t.actions.subject | uri_escape }}" class="hub-case-action-btn primary mono"><span>{{ t.actions.primary }}</span></a>
-          <a href="#{{ ui.portfolio_cta_anchor }}" class="hub-case-action-btn secondary mono"><span>{{ t.actions.secondary }}</span></a>
-        </div>
-      {% endif %}
-    </article>
-  {% endfor %}
-
+<div class="hub-container hub-container--showroom hub-showroom-body">
   <section class="hub-showroom-cta-box" id="{{ ui.portfolio_cta_anchor }}">
     <div class="hub-showroom-cta-head">
       <p class="hub-kicker">{{ ui.portfolio_cta_kicker }}</p>

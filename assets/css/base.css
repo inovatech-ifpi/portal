@@ -29,6 +29,27 @@
   --on-surface-deep-variant: #d8e0fa;
   --surface-deep-container: #afb6d4;
   --on-surface-deep-container: #0e1430;
+  /* Cards do portfólio, um conjunto por projeto (slug); escuros nos dois temas. */
+  --surface-sgae: #08321a;
+  --on-surface-sgae: #ffffff;
+  --surface-sgae-container: #53aa96;
+  --on-surface-sgae-container: #02190c;
+  --surface-conecta: #283300;
+  --on-surface-conecta: #ffffff;
+  --surface-conecta-container: #d3fa52;
+  --on-surface-conecta-container: #283300;
+  --surface-spia: #0a1651;
+  --on-surface-spia: #ffffff;
+  --surface-spia-container: #1e2f7f;
+  --on-surface-spia-container: #ffffff;
+  --surface-flix: #2b5032;
+  --on-surface-flix: #ffffff;
+  --surface-flix-container: #1a7f4c;
+  --on-surface-flix-container: #ffffff;
+  --surface-caderneta-tea: #0f1a48;
+  --on-surface-caderneta-tea: #ffffff;
+  --surface-caderneta-tea-container: #195bc0;
+  --on-surface-caderneta-tea-container: #ffffff;
   --ponte-claro: #afb6d4;
   --ponte-medio: #7f87ae;
 }

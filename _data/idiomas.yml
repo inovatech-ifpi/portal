@@ -112,15 +112,12 @@ pt:
   carousel_of: de
   portfolio_title: Soluções para desafios públicos reais
   portfolio_tracks: Frentes
-  portfolio_nav: Navegação rápida do portfólio
-  portfolio_nav_title: "IR PARA:"
   portfolio_stakeholder: "Demandante Institucional:"
   portfolio_problem: O Gargalo Público
   portfolio_solution: A Solução de Engenharia
   portfolio_scale: Escalabilidade em Rede
   portfolio_specs: Ficha Técnica & Arquitetura
   portfolio_cta_anchor: proximo-ciclo
-  portfolio_cta_nav: 05. Como Participar
   portfolio_cta_kicker: Oportunidades & Expansão
   portfolio_cta_title: Como cooperar com o INOVATECH
   portfolio_cta_lead: "A primeira fase comprovou o método, a velocidade e o rigor técnico das entregas. O ciclo atual abre oportunidades para três modalidades de engajamento institucional:"
@@ -243,15 +240,12 @@ en:
   carousel_of: of
   portfolio_title: Solutions for real public challenges
   portfolio_tracks: State tracks
-  portfolio_nav: Quick track navigation
-  portfolio_nav_title: "JUMP TO:"
   portfolio_stakeholder: "Institutional Stakeholder:"
   portfolio_problem: The Public Sector Bottleneck
   portfolio_solution: The Engineered Solution
   portfolio_scale: Scalability Beyond Campus
   portfolio_specs: Technical Specifications & Architecture
   portfolio_cta_anchor: engagement
-  portfolio_cta_nav: 05. International Collaboration
   portfolio_cta_kicker: Global Engagement Models
   portfolio_cta_title: Collaborate with INOVATECH
   portfolio_cta_lead: "Phase 1 proved that the public residency model builds real, production-ready software on schedule and within budget. We invite international and institutional partners to engage across three tracks:"

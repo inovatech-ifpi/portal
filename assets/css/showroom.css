@@ -7,7 +7,6 @@
 /* Hero do portfólio */
 .hub-folio-hero {
   padding: 32px 0 64px;
-  background: var(--superficie);
 }
 
 .hub-folio-hero-inner {
@@ -116,6 +115,180 @@
   .hub-folio-hero-stat { min-height: 0; padding: 10px 12px; }
   .hub-folio-hero-stat dd { font-size: 24px; }
   .hub-folio-hero-stat dt { font-size: 14px; }
+}
+
+/* Caso do portfólio: seção com o card colorido do projeto */
+.hub-folio-case {
+  padding: 96px 0;
+  background: var(--papel);
+}
+
+.hub-folio-case--claro { background: var(--superficie); }
+
+.hub-folio-card {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  min-height: 408px;
+  padding: 20px;
+  background: var(--card);
+  border-radius: 20px;
+  color: var(--on-card);
+}
+
+.hub-folio-card--sgae { --card: var(--surface-sgae); --on-card: var(--on-surface-sgae); --card-container: var(--surface-sgae-container); --on-card-container: var(--on-surface-sgae-container); }
+.hub-folio-card--conecta { --card: var(--surface-conecta); --on-card: var(--on-surface-conecta); --card-container: var(--surface-conecta-container); --on-card-container: var(--on-surface-conecta-container); }
+.hub-folio-card--spia { --card: var(--surface-spia); --on-card: var(--on-surface-spia); --card-container: var(--surface-spia-container); --on-card-container: var(--on-surface-spia-container); }
+.hub-folio-card--flix { --card: var(--surface-flix); --on-card: var(--on-surface-flix); --card-container: var(--surface-flix-container); --on-card-container: var(--on-surface-flix-container); }
+.hub-folio-card--caderneta-tea { --card: var(--surface-caderneta-tea); --on-card: var(--on-surface-caderneta-tea); --card-container: var(--surface-caderneta-tea-container); --on-card-container: var(--on-surface-caderneta-tea-container); }
+
+.hub-folio-card-media {
+  position: relative;
+  min-height: 368px;
+  overflow: hidden;
+  background: var(--card-container);
+  border-radius: 8px;
+}
+
+.hub-folio-card-media .img-otimizada,
+.hub-folio-card-img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hub-folio-card-img { object-fit: cover; object-position: top center; transition: transform 0.3s ease; }
+
+.hub-folio-card .hub-folio-card-zoom { position: absolute; inset: 0; }
+.hub-folio-card-zoom:hover .hub-folio-card-img { transform: scale(1.015); }
+.hub-folio-card-zoom:focus-visible { outline: 3px solid var(--on-card); outline-offset: -3px; border-radius: inherit; }
+
+.hub-folio-card-hint {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  background: var(--vidro-fundo);
+  -webkit-backdrop-filter: var(--vidro-desfoque);
+  backdrop-filter: var(--vidro-desfoque);
+  border-radius: 8px;
+  color: var(--texto);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.hub-folio-card-hint-icon { width: 14px; height: 14px; }
+
+.hub-folio-card-team {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 4px 12px;
+  background: var(--vidro-fundo);
+  -webkit-backdrop-filter: var(--vidro-desfoque);
+  backdrop-filter: var(--vidro-desfoque);
+  border-radius: 8px;
+  color: var(--texto);
+  font-size: 14px;
+  pointer-events: none;
+}
+
+.hub-folio-card-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  min-width: 0;
+  padding-top: 18px;
+}
+
+.hub-folio-card-code,
+.hub-folio-card-kicker {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.hub-folio-card-kicker { margin-bottom: 4px; font-size: 18px; }
+
+.hub-folio-card .hub-folio-card-title {
+  display: block;
+  margin: 0 0 12px;
+  font-family: var(--fonte-titulo);
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--on-card);
+  text-transform: none;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
+
+.hub-folio-card-title::after { display: none; }
+
+.hub-folio-card-subtitle {
+  margin: 0 0 24px;
+  font-family: var(--fonte-titulo);
+  font-size: clamp(1.3rem, 2.4vw, 2rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.hub-folio-card-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+}
+
+.hub-folio-card-metric {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  min-width: 128px;
+  padding: 5px 10px;
+  background: var(--card-container);
+  border-radius: 6px;
+  color: var(--on-card-container);
+}
+
+.hub-folio-card-metric dd {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 900;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.hub-folio-card-metric small { font-size: 0.85em; }
+
+.hub-folio-card-metric dt {
+  font-size: .8rem;
+  line-height: 1.3;
+}
+
+.hub-folio-case .hub-case-card { margin: 32px 0 0; }
+
+@media (max-width: 1023px) {
+  .hub-folio-case { padding: 64px 0; }
+  .hub-folio-card { grid-template-columns: 1fr; min-height: 0; }
+  .hub-folio-card-media { min-height: 280px; }
+  .hub-folio-card-body { padding: 0 4px 4px; }
+}
+
+@media (max-width: 640px) {
+  .hub-folio-case { padding: 40px 0; }
+  .hub-folio-card { padding: 12px; gap: 16px; border-radius: 16px; }
+  .hub-folio-card-media { min-height: 200px; }
+  .hub-folio-card .hub-folio-card-title { font-size: clamp(2rem, 10vw, 2.4rem); }
+  .hub-folio-card-metric { min-width: 0; flex: 1 1 auto; padding: 8px 12px; }
+  .hub-folio-card-metric dd { font-size: 13px; }
+  .hub-folio-card-metric dt { font-size: 14px; }
 }
 
 .hub-showroom-body {
