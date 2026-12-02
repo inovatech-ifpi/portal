@@ -48,6 +48,10 @@
                   <div class="hub-folio-card-metric"><dt>{{ metric.label }}</dt><dd>{% if metric.prefix %}<small>{{ metric.prefix }}</small> {% endif %}{% include portfolio-texto.html t=metric.value %}</dd></div>
                 {% endfor %}
               </dl>
+            {% elsif t.highlights %}
+              <ul class="hub-folio-card-highlights">
+                {% for item in t.highlights %}<li>{{ item }}</li>{% endfor %}
+              </ul>
             {% endif %}
           </div>
         </div>

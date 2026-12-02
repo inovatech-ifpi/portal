@@ -522,6 +522,7 @@ leadership:
   role: Apoio de Tecnologia da Informação
   inst: IFPI Campus Teresina Central
   en: Information Technology Support
+# Carrossel de Impacto da home e bloco "O impacto" do portfólio; scale é opcional.
 impacts:
 - project: sgae
   pt:
@@ -544,6 +545,32 @@ impacts:
     before: Huge spreadsheets and manual review
     after: Traceable workflow for allocation, payroll and auditing
     note: Scale of the stakeholder programme; not measured savings.
+- project: conecta
+  pt:
+    subtitle: Portaria e famílias conectadas ao campus
+    problem: O campus controlava a portaria com um programa fechado, difícil de integrar, e os responsáveis pelos estudantes do ensino médio não tinham um canal digital com a escola.
+    solution: Com o Conecta CATCE, as famílias passaram a receber comunicados oficiais e a falar com o campus por um canal digital próprio, e a gestão de acesso ganhou uma base aberta para integrar a portaria aos sistemas do IFPI.
+    before: Controle de acesso fechado e nenhum canal com as famílias
+    after: App para responsáveis e portaria pronta para integração
+  en:
+    subtitle: Gatehouse and families connected to the campus
+    problem: The campus ran its gatehouse on closed software that was hard to integrate, and guardians of high school students had no digital channel with the school.
+    solution: With Conecta CATCE, families now receive official bulletins and reach the campus through a dedicated digital channel, and access management gained an open foundation to connect the gatehouse to IFPI systems.
+    before: Closed access control and no channel to families
+    after: Guardian app and a gatehouse ready for integration
+- project: flix
+  pt:
+    subtitle: Uma porta de entrada para o conteúdo do IFPI
+    problem: Cursos, pesquisas e projetos do IFPI estavam espalhados em redes sociais e sistemas fechados, sem um lugar único para famílias e futuros estudantes conhecerem a instituição.
+    solution: Com o Projeto Flix, cursos, projetos e conteúdos do IFPI ganharam uma porta de entrada única, com cadastro feito pelos próprios gestores.
+    before: Conteúdo espalhado em redes sociais e sistemas fechados
+    after: Catálogo único, navegável por campus e área
+  en:
+    subtitle: A single entry point to IFPI content
+    problem: IFPI courses, research and projects were scattered across social media and closed systems, with no single place for families and prospective students to explore the institution.
+    solution: With Projeto Flix, IFPI courses, projects and content gained a single entry point, curated by the managers themselves.
+    before: Content scattered across social media and closed systems
+    after: A single catalog, browsable by campus and field
 # Estudos de caso do portfólio (_includes/portfolio.html), na ordem da página; a cor de cada card vem de --surface-<project> em base.css.
 # Marcadores nos textos: %residents% %stage% %stack% (do projeto), %students% %aid_types% %budget% %budget_total% (de facts), %sprint%.
 cases:
@@ -624,13 +651,10 @@ cases:
   pt:
     name: Conecta CATCE
     kicker: Catraka
-    metrics:
-    - value: Acesso
-      label: Gestão de Portaria
-    - value: Integração
-      label: Portaria em Evolução
-    - value: GOV.BR
-      label: Design System Oficial
+    highlights:
+    - Design System GOV.BR
+    - App para famílias
+    - Portaria integrável
     problem:
       text:
       - O Campus Central já utilizava um controle proprietário em aplicação desktop nas portarias. Suas limitações de integração dificultavam conectar a gestão de acessos a outras aplicações institucionais.
@@ -651,10 +675,6 @@ cases:
       value: Pais, responsáveis e alunos
     - label: Escalabilidade
       value: Controle de portaria e comunicação com famílias são desafios comuns na rede federal; outros campi podem avaliar a implantação.
-    impact:
-      solution: Com o Conecta CATCE, as famílias passaram a receber comunicados oficiais e a falar com o campus por um canal digital próprio, e a gestão de acesso ganhou uma base aberta para integrar a portaria aos sistemas do IFPI.
-      before: Controle de acesso fechado e nenhum canal com as famílias
-      after: App para responsáveis e portaria pronta para integração
     actions:
       contacts:
       - coordination
@@ -665,13 +685,10 @@ cases:
   en:
     name: Conecta CATCE
     kicker: Catraka
-    metrics:
-    - value: Access
-      label: Access Management
-    - value: Integration
-      label: Turnstile Integration in Progress
-    - value: GOV.BR
-      label: Official Federal Standard
+    highlights:
+    - GOV.BR Design System
+    - App for families
+    - Integration-ready gatehouse
     problem:
       text:
       - The campus already used a proprietary desktop application for access control. Its integration limitations made it difficult to connect gatehouse management to other institutional applications.
@@ -692,10 +709,6 @@ cases:
       value: Parents, guardians and students
     - label: Scalability
       value: Gate control and guardian communication are shared challenges across federal campuses, which can assess deployment.
-    impact:
-      solution: With Conecta CATCE, families now receive official bulletins and reach the campus through a dedicated digital channel, and access management gained an open foundation to connect the gatehouse to IFPI systems.
-      before: Closed access control and no channel to families
-      after: Guardian app and a gatehouse ready for integration
     actions:
       contacts:
       - coordination
@@ -705,13 +718,10 @@ cases:
       secondary: Discuss integrations
 - project: spia
   pt:
-    metrics:
-    - value: Disponibilidade
-      label: Requisito Operacional
-    - value: Rastreabilidade
-      label: Trilha Criptográfica LGPD
-    - value: Sigilo Legal
-      label: Protocolo SSP-PI
+    highlights:
+    - Sigilo SSP-PI
+    - Trilha de auditoria
+    - Alta disponibilidade
     problem:
       title: O contexto e a missão institucional
       text:
@@ -743,13 +753,10 @@ cases:
       primary: Cooperação institucional em GovTech
       secondary: Conversar sobre cooperação
   en:
-    metrics:
-    - value: Availability
-      label: Operational Requirement
-    - value: Traceability
-      label: Cryptographic LGPD Trail
-    - value: State Clearance
-      label: Public Safety Secrecy
+    highlights:
+    - SSP-PI confidentiality
+    - Audit trail
+    - High availability
     problem:
       title: The mission-critical context
       text:
@@ -782,13 +789,10 @@ cases:
       secondary: Discuss cooperation
 - project: flix
   pt:
-    metrics:
-    - value: Multi-Campus
-      label: Escopo da Rede IFPI
-    - value: Gestão Autônoma
-      label: Autonomia para Gestores
-    - value: Low-Bandwidth
-      label: Otimizado para Mobile
+    highlights:
+    - Toda a rede IFPI
+    - Gestão pelos campi
+    - Leve no celular
     problem:
       text:
       - O Instituto Federal produz um volume expressivo de projetos de pesquisa, extensões comunitárias, aulas abertas e iniciativas institucionais. Contudo, essa produção ficava dispersa em diferentes canais de redes sociais, diretórios de arquivos e sistemas acadêmicos fechados.
@@ -809,10 +813,6 @@ cases:
       value: Comunidade acadêmica e sociedade
     - label: Escalabilidade
       value: Cada campus pode gerir sua própria série de cursos e pesquisas no mesmo catálogo, com governança editorial definida.
-    impact:
-      solution: Com o Projeto Flix, cursos, projetos e conteúdos do IFPI ganharam uma porta de entrada única, com cadastro feito pelos próprios gestores.
-      before: Conteúdo espalhado em redes sociais e sistemas fechados
-      after: Catálogo único, navegável por campus e área
     actions:
       contacts:
       - coordination
@@ -821,13 +821,10 @@ cases:
       primary: Solicitar demonstração do catálogo
       secondary: Conversar sobre expansão
   en:
-    metrics:
-    - value: Multi-Campus
-      label: Federal Network Scope
-    - value: Self-Service CMS
-      label: Direct Faculty Curation
-    - value: Low-Bandwidth
-      label: Optimized for Mobile
+    highlights:
+    - The whole IFPI network
+    - Managed by each campus
+    - Light on mobile
     problem:
       text:
       - Public vocational and higher-education institutions generate extraordinary educational, scientific, and cultural media assets. However, this content remains scattered across disparate social media accounts, internal file servers, and administrative portals.
@@ -848,10 +845,6 @@ cases:
       value: Academic community and society
     - label: Scalability
       value: Each campus can manage its own series of courses and research in the same catalog, with defined editorial governance.
-    impact:
-      solution: With Projeto Flix, IFPI courses, projects and content gained a single entry point, curated by the managers themselves.
-      before: Content scattered across social media and closed systems
-      after: A single catalog, browsable by campus and field
     actions:
       contacts:
       - coordination
@@ -861,6 +854,10 @@ cases:
       secondary: Discuss expansion
 - project: caderneta-tea
   pt:
+    highlights:
+    - Família, escola e saúde
+    - Protótipo em Sprint 0
+    - Apoio, não diagnóstico
     problem:
       title: O desafio
       text:
@@ -879,6 +876,10 @@ cases:
       before: Informações do cuidado dispersas entre família, escola e saúde
       after: Registro único e longitudinal de apoio ao cuidado
   en:
+    highlights:
+    - Family, school and health
+    - Sprint 0 prototype
+    - Support, not diagnosis
     problem:
       title: The challenge
       text:

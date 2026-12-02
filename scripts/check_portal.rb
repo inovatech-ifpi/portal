@@ -68,7 +68,7 @@ slugs = projects.map { |project| project.fetch("slug") }
 portal_data.fetch("impacts", []).each do |impact|
   errors << "impacto de projeto inexistente: #{impact['project']}" unless slugs.include?(impact.fetch("project"))
   %w[pt en].each do |lang|
-    %w[subtitle scale problem solution before after].each do |field|
+    %w[subtitle problem solution before after].each do |field|
       errors << "impacto #{impact['project']} sem #{lang}.#{field}" if impact.dig(lang, field).to_s.strip.empty?
     end
   end

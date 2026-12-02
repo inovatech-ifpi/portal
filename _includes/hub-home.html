@@ -61,7 +61,7 @@
           <div class="hub-impact-text">
             <h3 id="impacto-{{ impact.project }}" class="hub-impact-name">{{ project.public_name }}{% if impacts.size > 1 %}<span class="sr-only"> ({{ forloop.index }} {{ ui.carousel_of }} {{ impacts.size }})</span>{% endif %}</h3>
             <p class="hub-impact-subtitle">{{ texto.subtitle }}</p>
-            <p class="hub-impact-scale">{{ texto.scale | replace: '%budget%', budget | replace: '%students%', facts.students | replace: '%aid_types%', facts.aid_types }}</p>
+            {% if texto.scale %}<p class="hub-impact-scale">{{ texto.scale | replace: '%budget%', budget | replace: '%students%', facts.students | replace: '%aid_types%', facts.aid_types }}</p>{% endif %}
             <p>{{ texto.problem }}</p>
             <p>{{ texto.solution }}</p>
             {% if texto.note %}<p class="hub-impact-note">{{ texto.note }}</p>{% endif %}
