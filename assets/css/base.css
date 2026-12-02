@@ -6,7 +6,6 @@
   --azul-escuro: #162459;
   --azul-claro: #edf2f9;
   --azul-luz: #b8c6f2;
-  --rodape: #080f26;
   --papel: #f5f7fb;
   --superficie: #ffffff;
   --texto: #0d1730;
@@ -25,6 +24,7 @@
   --vidro-desfoque: blur(10px);
   /* Superfície escura nos dois temas (Deep Tech, Identidade Visual v2) e o que vai sobre ela. */
   --surface-deep: #0e1430;
+  --surface-deep-high: #161d4a;
   --on-surface-deep: #ffffff;
   --on-surface-deep-variant: #d8e0fa;
   --surface-deep-container: #afb6d4;
@@ -62,6 +62,9 @@
   --outline-caderneta-tea: #5b9bff;
   --ponte-claro: #afb6d4;
   --ponte-medio: #7f87ae;
+  /* Grafismos da Identidade Visual v2: trilha (Azul Poti) e nó (Amarelo Corisco). */
+  --poti: #51b3ff;
+  --corisco: #f2c230;
 }
 
 /* Fontes servidas pelo próprio portal (sem domínios externos no caminho crítico).
