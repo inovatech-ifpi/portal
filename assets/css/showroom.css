@@ -4,68 +4,118 @@
    SHOWROOM TECNOLÓGICO (PORTFÓLIO EXPANDIDO)
    ========================================================================== */
 
-.hub-page-hero {
-  background: var(--azul-escuro);
-  color: #ffffff;
-  padding: 64px 0 48px;
-  border-bottom: 1px solid rgba(184, 198, 242, 0.2);
+/* Hero do portfólio */
+.hub-folio-hero {
+  padding: 32px 0 64px;
+  background: var(--superficie);
 }
 
-.hub-page-hero h1,
-.hub-page-hero h2,
-.hub-page-hero h3,
-.hub-page-hero h4,
-.hub-page-hero strong {
-  color: #ffffff;
-}
-
-.hub-page-hero .dim {
-  color: #c9d3f2;
-}
-
-.hub-page-title {
-  font-family: var(--fonte-titulo);
-  font-size: clamp(2rem, 4.5vw, 3.2rem);
-  font-weight: 700;
-  line-height: 1.15;
-  margin: 12px 0 18px;
-  letter-spacing: -0.02em;
-  color: #ffffff;
-}
-
-.hub-page-lead {
-  font-size: 1.15rem;
-  line-height: 1.6;
-  color: #dae2f5;
-  max-width: 860px;
-  margin: 0 0 32px;
-}
-
-.hub-stats-ribbon {
+.hub-folio-hero-inner {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 14px;
-  background: rgba(8, 15, 38, 0.7);
-  border: 1px solid rgba(184, 198, 242, 0.25);
-  border-radius: 8px;
-  padding: 16px 20px;
+  grid-template-columns: minmax(0, 1fr) 406px;
+  gap: 20px;
 }
 
-.ribbon-item {
+.hub-folio-hero-card,
+.hub-folio-hero-art {
+  background: var(--surface-deep);
+  border-radius: 14px;
+}
+
+.hub-folio-hero-card {
+  min-height: 443px;
+  padding: 48px 45px 32px;
+  color: var(--on-surface-deep);
+}
+
+.hub-folio-hero-title {
+  max-width: 620px;
+  margin: 0 0 24px;
+  font-family: var(--fonte-titulo);
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--on-surface-deep);
+}
+
+.hub-folio-hero-lead {
+  max-width: 680px;
+  margin: 0;
+  color: var(--on-surface-deep-variant);
+  font-size: 1.2rem;
+  line-height: 1.4;
+}
+
+.hub-folio-hero-art { position: relative; }
+
+.hub-ponte {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+
+.hub-ponte-claro { fill: var(--ponte-claro); }
+.hub-ponte-medio { fill: var(--ponte-medio); }
+.hub-ponte-faixa { fill: var(--azul); }
+
+.hub-folio-hero-stats {
+  position: absolute;
+  right: -24px;
+  bottom: -27px;
+  left: -24px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 0;
+}
+
+.hub-folio-hero-stat {
   display: flex;
-  flex-direction: column;
-  gap: 2px;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  min-height: 90px;
+  padding: 16px 20px;
+  background: color-mix(in srgb, var(--surface-deep-container) 85%, transparent);
+  -webkit-backdrop-filter: var(--vidro-desfoque);
+  backdrop-filter: var(--vidro-desfoque);
+  border-radius: 10px;
+  color: var(--on-surface-deep-container);
 }
 
-.ribbon-num {
-  font-size: 24px;
-  font-weight: 700;
-  color: var(--azul-luz);
+.hub-folio-hero-stat dd {
+  margin: 0;
+  font-family: var(--fonte-titulo);
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.1;
 }
 
-.ribbon-label {
-  font-size: 11.5px;
-  color: #c9d3f2;
+.hub-folio-hero-stat dt {
+  font-size: 17px;
+  line-height: 1.3;
+}
+
+@media (max-width: 1023px) {
+  .hub-folio-hero { padding-bottom: 40px; }
+  .hub-folio-hero-inner { grid-template-columns: 1fr; gap: 12px; }
+  .hub-folio-hero-card { min-height: 0; padding: 40px 32px; }
+  .hub-folio-hero-art { background: none; }
+  .hub-ponte { display: none; }
+  .hub-folio-hero-stats { position: static; }
+  .hub-folio-hero-stat { background: var(--surface-deep-container); }
+}
+
+@media (max-width: 640px) {
+  .hub-folio-hero { padding-top: 12px; }
+  .hub-folio-hero-card { padding: 32px 20px; border-radius: 14px; }
+  .hub-folio-hero-title { font-size: clamp(2rem, 9vw, 2.4rem); margin-bottom: 20px; }
+  .hub-folio-hero-lead { font-size: 1rem; }
+  .hub-folio-hero-stats { gap: 8px; }
+  .hub-folio-hero-stat { min-height: 0; padding: 10px 12px; }
+  .hub-folio-hero-stat dd { font-size: 24px; }
+  .hub-folio-hero-stat dt { font-size: 14px; }
 }
 
 .hub-showroom-body {
@@ -1299,7 +1349,6 @@ body.has-lightbox-open {
 
 /* Ajustes de identidade do showroom. */
 .hub-case-grid > *, .hub-case-text, .hub-case-media { min-width: 0; }
-.hub-stats-ribbon { grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); }
 .hub-colabore-action, .hub-case-action-btn { max-width: 100%; }
 .hub-case-action-btn, .hub-colabore-card .hub-btn { white-space: normal; overflow-wrap: anywhere; }
 .hub-case-text code { white-space: normal; overflow-wrap: anywhere; }
@@ -1314,7 +1363,6 @@ body.has-lightbox-open {
   .hub-case-actions { flex-direction: column; }
   .hub-assurance-seal, .hub-assurance-photo-header { flex-wrap: wrap; gap: 8px; }
   .hub-assurance-photo-header-left, .hub-assurance-photo-header-right { min-width: 0; }
-  .hub-stats-ribbon { padding: 16px; }
 }
 
 /* Alvos de toque de 44 px (A9). */

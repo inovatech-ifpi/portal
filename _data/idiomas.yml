@@ -110,9 +110,8 @@ pt:
   carousel_next: Próximo
   carousel_go_to: Ir para o item
   carousel_of: de
-  portfolio_badge: Showroom GovTech · IFPI & Piauí Gov Tech
-  portfolio_title: Soluções de Engenharia Aplicada em Produção
-  portfolio_lead: Na Residência INOVATECH, o residente constrói produto. Cada solução parte de um setor público demandante, com regulamento e usuários reais, e combina implantação, evolução contínua e formalização da transferência aos setores demandantes.
+  portfolio_title: Soluções para desafios públicos reais
+  portfolio_tracks: Frentes
   portfolio_nav: Navegação rápida do portfólio
   portfolio_nav_title: "IR PARA:"
   portfolio_stakeholder: "Demandante Institucional:"
@@ -242,9 +241,8 @@ en:
   carousel_next: Next
   carousel_go_to: Go to item
   carousel_of: of
-  portfolio_badge: International Edition · IFPI & Piauí Gov Tech
-  portfolio_title: Sovereign GovTech Solutions Engineered for Real Impact
-  portfolio_lead: At the INOVATECH Tech Residency, fellows build software products. Every solution addresses an authentic public bottleneck, operates under real regulations, and combines institutional deployment, continuous development and documentary handover.
+  portfolio_title: Solutions for real public challenges
+  portfolio_tracks: State tracks
   portfolio_nav: Quick track navigation
   portfolio_nav_title: "JUMP TO:"
   portfolio_stakeholder: "Institutional Stakeholder:"

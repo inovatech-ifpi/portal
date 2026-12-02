@@ -66,6 +66,10 @@ uma cor, ela entra como token, com nome em português e contraste conferido.
 | `--alerta` / `--alerta-claro` | avisos | 4,8:1 |
 | `--foco` | contorno de foco do teclado | — |
 | `--vidro-fundo` / `--vidro-desfoque` | vidro fosco sobre imagem ou conteúdo | texto `--texto` ≥ 8:1 sobre as fotos da home |
+| `--surface-deep` `#0e1430` | superfície escura nos dois temas (Deep Tech): hero do portfólio | — |
+| `--on-surface-deep` / `--on-surface-deep-variant` | texto principal / secundário sobre `--surface-deep` | 18,1:1 / 13,7:1 |
+| `--surface-deep-container` / `--on-surface-deep-container` | cartões claros sobre a superfície escura (números do hero) | 9,0:1; 6,8:1 no vidro sobre o card |
+| `--ponte-claro` / `--ponte-medio` | cores da ilustração da ponte estaiada | decorativo |
 
 Tipografia: `--fonte-titulo` (Montserrat 800) em títulos, `--fonte-corpo` (Plus Jakarta Sans) no
 texto e `--fonte-mono` (IBM Plex Mono) **só** para dados, datas e códigos. Verde, mono em menus e

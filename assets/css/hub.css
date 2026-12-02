@@ -483,21 +483,6 @@ a.hub-lang-option:hover { background: var(--azul-claro); color: var(--azul); }
   .hub-hero-stat { padding: 10px 16px; }
 }
 
-.hub-hero-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: rgba(184, 198, 242, 0.16);
-  border: 1px solid rgba(184, 198, 242, 0.35);
-  color: var(--azul-luz);
-  padding: 5px 14px;
-  border-radius: 99px;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  margin-bottom: 24px;
-}
-
 .hub-badge-dot {
   width: 8px;
   height: 8px;
@@ -1513,12 +1498,10 @@ a.hub-lang-option:hover { background: var(--azul-claro); color: var(--azul); }
 
 body.hub-body :is(h1, h2, h3, h4) { font-weight: 800; }
 .hub-container { min-width: 0; }
-.hub-hero-badge { color: #fff; background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.35); }
 .hub-kicker, .hub-stat-number { color: var(--azul); }
 .hub-stats-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); }
 .hub-stat-stamp, .hub-stats-single-footer { font-size: 13px; }
 .hub-stat-stamp { color: var(--texto-3); }
-.hub-page-hero { background: var(--azul-escuro); }
 .hub-footer { background: var(--rodape); border-top: 4px solid #526ab7; }
 .hub-footer-official-logo { width: 280px; max-width: 100%; height: auto; border-radius: 0; margin-bottom: 20px; }
 .hub-footer-desc, .hub-footer-links a, .hub-footer-contact { color: #dae2f5; }

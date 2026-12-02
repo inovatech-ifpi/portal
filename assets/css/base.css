@@ -23,6 +23,14 @@
   /* Vidro fosco: usar os dois juntos (background + backdrop-filter). */
   --vidro-fundo: color-mix(in srgb, var(--superficie) 70%, transparent);
   --vidro-desfoque: blur(10px);
+  /* Superfície escura nos dois temas (Deep Tech, Identidade Visual v2) e o que vai sobre ela. */
+  --surface-deep: #0e1430;
+  --on-surface-deep: #ffffff;
+  --on-surface-deep-variant: #d8e0fa;
+  --surface-deep-container: #afb6d4;
+  --on-surface-deep-container: #0e1430;
+  --ponte-claro: #afb6d4;
+  --ponte-medio: #7f87ae;
 }
 
 /* Fontes servidas pelo próprio portal (sem domínios externos no caminho crítico).

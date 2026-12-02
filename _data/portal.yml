@@ -1089,6 +1089,7 @@ cases:
 facts:
   projects: 7  # 4 sistemas no IFPI (SGAE, Flix, Conecta CATCE, Catraka) + 3 frentes estaduais (SPIA Maestro, Caderneta TEA, Plataforma Estadual de IA); mesma contagem do pitch à ETIPI (01/12/2026)
   residents: 15
+  state_tracks: 3  # SPIA Maestro, Caderneta TEA e Plataforma Estadual de IA
   weekly_hours: 20
   tracks: 5
   systems: 3
