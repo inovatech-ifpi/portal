@@ -16,5 +16,6 @@ header_pages:
   - links.md
 exclude:
   - README.md
+  - LICENSE
   - scripts
   - dev

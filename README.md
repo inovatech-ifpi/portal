@@ -2,6 +2,17 @@
 
 Portal institucional e área da residência: https://inovatech-ifpi.github.io/portal/
 
+## Overview (English)
+
+Open-source bilingual (PT/EN) institutional portal and residency hub for **INOVATECH** — the Technological Residency in Applied Software Engineering at the **Federal Institute of Piauí (IFPI, Campus Teresina Central)** in partnership with **Piauí Gov Tech**.
+
+- **Live site:** https://inovatech-ifpi.github.io/portal/
+- **Stack:** Jekyll (GitHub Pages), data-driven YAML (`_data/portal.yml`, `_data/idiomas.yml`), containerized local preview (`dev/Containerfile`), and automated CI checks in Ruby/Nokogiri (`scripts/check_portal.rb`, `scripts/check_site.rb`) validating canonical data, bilingual parity, local links, anchors, WebP images, and metadata.
+- **Purpose:** Serves both as the public showcase for student-resident cohorts building public-interest digital solutions and as an open, CI-verified reference repository for Git, pull-request reviews, and accessible static-site engineering.
+- **License:** MIT (see [`LICENSE`](LICENSE); third-party icon credits below).
+
+---
+
 - **Conteúdo:** páginas Markdown na raiz e templates em `templates/`.
 - **Layouts:** `hub.html` para a vitrine PT/EN; `default.html` e `page.html` para as páginas da Residência. Os dois usam o mesmo cabeçalho e rodapé (`_includes/hub-header.html` e `hub-footer.html`); a Residência acrescenta a subnavegação em abas, definida em `_data/navegacao.yml`.
 - **Dados canônicos:** `_data/portal.yml` concentra semana, marcos, projetos, tecnologias, contagens, recortes dos indicadores, contatos institucionais e prazos. `_data/idiomas.yml` contém textos da interface; `_data/squads.yml` relaciona equipes, fotos e texto alternativo; `_data/imagens.yml` é gerado e não se edita à mão.
@@ -138,6 +149,10 @@ encaixe a regra numa dessas.
 
 > **Dica:** se o `check_site.rb` passar rápido demais num terminal com locale ASCII, confira a
 > versão do script — ele força UTF-8 e falha se alguma página chegar vazia ao parse.
+
+## Licença
+
+O código-fonte, templates, scripts de validação e documentação deste repositório são distribuídos sob a licença **MIT** (consulte o arquivo [`LICENSE`](LICENSE)). Marcas institucionais dos parceiros pertencem aos respectivos titulares e os ícones seguem os créditos abaixo.
 
 ## Créditos
 
